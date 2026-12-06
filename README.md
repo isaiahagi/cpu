@@ -58,6 +58,7 @@
   <li><a href="papers/01-memory-bandwidth-limits.md">Why small AI models are slow on ordinary CPUs: a memory bandwidth study</a></li>
   <li><a href="papers/02-eight-model-benchmark.md">Speed, memory use, and accuracy of eight small language models on a Ryzen 7 5700G</a></li>
   <li><a href="papers/03-context-slowdown-profiling.md">Where does the time go when a language model reads a long context? Per-operation timing on a CPU</a></li>
+  <li><a href="papers/04-flash-attention-off-speedup.md">A setting that speeds up long context on a CPU: turning flash attention off</a></li>
 </ol>
 <p>Scripts are in <a href="benchmarks">benchmarks</a>, the timing patch is in <a href="patches">patches</a>, and all raw and summary results are in <a href="results">results</a>.</p><h2>documentation</h2>
 <p><a href="RESEARCH.md">RESEARCH.md</a> — literature review, mathematical limitations and experimental hypotheses.</p>

@@ -48,7 +48,7 @@ tokens per second is at most W divided by B
 
 This is an upper limit. Real programs are slower.
 
-Here is the limit for different amounts of data read per token, using the memory speeds we measured later in this paper.
+Here is the limit for different amounts of data read per token, at two memory speeds. The 40 GB/s column is close to what we measured later in this paper (41.7 GB/s at best). We never measured 45 GB/s. It is a better case that we did not reach.
 
 | Bytes read per token | at 40 GB/s | at 45 GB/s |
 |---|---|---|
@@ -66,7 +66,7 @@ Let R be the factor by which we must cut the data read per token. For a model of
 
 R = (T x S) / W
 
-For a 3 GB model, a target of 40 tokens per second, and W = 45 GB/s, R is about 2.7. We need to cut the reading by more than half. For a 4 GB model and a target of 50, R is about 4.4.
+For a 3 GB model, a target of 40 tokens per second, and W = 45 GB/s, R is about 2.7. We need to cut the reading by more than half. For a 4 GB model and a target of 50, R is about 4.4. With the 41.7 GB/s we really measured, these become about 2.9 and 4.8.
 
 ### 3.3 Guessing ahead
 
@@ -100,7 +100,7 @@ Take a 4-bit model as the plain case and call its cost 1.0. Suppose we keep an 8
 
 ### 4.1 How we measured
 
-We wrote a small C program called membw. It reads a large block of memory using 256-bit vector instructions and counts how many bytes per second it gets. We used a 1 GiB block, 20 timed passes after 3 warm-up passes, and we placed each thread on its own core. We ran the whole test three times.
+We wrote a small C program called membw. It reads a large block of memory using 256-bit vector instructions and counts how many bytes per second it gets. We used a 1 GiB block, 20 timed passes after 3 warm-up passes, and we placed each thread on its own core for up to 8 threads. At 12 and 16 threads, two threads had to share a core. We ran the whole test three times.
 
 ### 4.2 Results
 
@@ -116,13 +116,13 @@ The table shows reading speed in GB/s. Each number is the average of three runs.
 | 8 | 25.2 |
 | 16 | 23.3 |
 
-We then ran a 60 second test with 3 threads. The average was 41.7 GB/s and the lowest second was 38.4 GB/s. There was no slow drop over time. This is about 81 percent of the best possible 51.2 GB/s.
+We then ran a 60 second test with 3 threads. The three launches of the shorter test gave 37.6 GB/s at 3 threads, so the 60 second run was about 10 percent higher, and we do not know why. The average of the 60 second run was 41.7 GB/s and the lowest second was 38.4 GB/s. There was no slow drop over time. This is about 81 percent of the best possible 51.2 GB/s.
 
 ### 4.3 A surprise
 
 The speed went down when we used more threads. We did not expect this. We tried different ways of splitting the memory between threads, different starting offsets, and several streams per thread. The pattern stayed the same, so it is not a simple mistake in how we split the work.
 
-Later we ran a real language model program called llama.cpp. With 5 threads it read about 37 GB/s of weights from a 2 GB model (we worked this out from its speed and the file size). That is more than our own test got with 5 threads (29 GB/s). So the drop in our test does not show a limit for real programs. We do not know the cause. We can only say that about 41.7 GB/s is the best number we have seen, and we use it as our speed limit.
+Later we ran a real language model program called llama.cpp. With 5 threads it read about 31 to 37 GB/s of weights from a 2 GB model (we worked this out from its speed and the file size). Different tests gave 15.3 to 18.4 tokens per second for the same setting, which is where the range comes from. That is more than our own test got with 5 threads (29 GB/s). So the drop in our test does not show a limit for real programs. We do not know the cause. We can only say that about 41.7 GB/s is the best number we have seen, and we use it as our speed limit.
 
 ## 5. Ways around the limit
 
@@ -130,7 +130,7 @@ We read papers and checked some of their numbers ourselves. Not every number we 
 
 **Using fewer weights per token.** A mixture-of-experts model has many small expert blocks and uses only a few for each token. The SmallThinker paper (arXiv:2507.20984) describes a model with 4 billion weights. Its name says it uses about 0.6 billion of them for each token. The paper reports 108 tokens per second on an Intel i9-14900K computer with Q4_0 weights. The paper does not say what memory that computer used, so we cannot compare the number directly with ours. We measured this model on our own computer in a separate paper.
 
-**Storing facts in tables.** The Engram paper (arXiv:2601.07372) adds a large lookup table to a model. A lookup reads only a few rows of a table per token, so it costs very little bandwidth. At equal active size the paper reports a score of 60.4 on the MMLU test, compared with 57.4 for the same model without the table. This was tested on large models and graphics cards, not on small models on CPUs.
+**Storing facts in tables.** The Engram paper (arXiv:2601.07372) adds a large lookup table to a model. A lookup reads only a few rows of a table per token, so it costs very little bandwidth. At equal total size and equal compute the paper reports a score of 60.4 on the MMLU test, compared with 57.4 for the same model without the table. This was tested on large models and graphics cards, not on small models on CPUs.
 
 **Skipping weights that are not needed.** Some weights are multiplied by zero or by tiny numbers. The SpQt paper (arXiv:2511.04477) points out a problem. Weights are stored in blocks, and a block can only be skipped if every number in it is skippable. For a model with blocks of 256 numbers, they report that only 0.18 to 0.28 percent of the bytes could be skipped even when half of the activations were zero. They fix this by changing how the blocks are laid out. They tested it on graphics processors, not CPUs.
 
@@ -146,7 +146,7 @@ When the model checks k guessed tokens in one pass, each token may pick differen
 
 | Tokens checked together | 1 | 2 | 3 | 4 | 6 | 8 |
 |---|---|---|---|---|---|---|
-| Relative bytes read | 1.0 | 1.6 | 2.2 | 2.6 | 3.4 | 4.0 |
+| Relative bytes read | 1.0 | 1.6 | 2.1 | 2.6 | 3.4 | 4.0 |
 
 This used an example where 30 percent of the bytes are shared by every token (for example the attention weights) and 70 percent are experts. We made up those shares. Real models pick experts that overlap from one token to the next, so real numbers should be smaller. We did not measure the overlap. If it is high, the problem is small. If it is low, checking 4 tokens could cost more than 2.5 times as much as checking one, and the gain from guessing could be gone.
 
@@ -174,4 +174,3 @@ On our computer the memory can deliver about 38 to 42 GB/s. At that speed a 2 to
 5. ML-SpecQD paper. arXiv:2503.13565.
 6. ZipNN paper. arXiv:2411.05239.
 7. llama.cpp, release b13024. https://github.com/ggml-org/llama.cpp
-8. Chips and Cheese, article on AMD Zen 4 memory (reports a Ryzen 9 5950X reading just above 50 GB/s with DDR4-3600). https://chipsandcheese.com/p/amds-zen-4-part-2-memory-subsystem-and-conclusion

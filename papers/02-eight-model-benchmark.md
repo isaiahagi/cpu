@@ -6,7 +6,7 @@ Date: December 2026
 
 ## Abstract
 
-We tested eight small language models, each 0.5 to 2.7 GB in size, on one desktop processor with no graphics card. For each model we measured how fast it writes text, how much memory it uses, and how well it does on math, coding, and instruction following. One model was much faster than the rest. SmallThinker-4B-A0.6B wrote 61 tokens per second with an empty context, which is 4 to 5 times faster than the normal 3 to 4 billion weight models. It does this by using only about 0.6 billion of its 4 billion weights for each token. Two ternary models (Bonsai-2 2B and 4B) were about twice as fast as same-shaped 4-bit models. But the 2B one reached only 61 percent of the memory speed we measured, while its 4-bit twin reached 75 percent. So its speed may be limited by something other than memory. Every model got slower when we gave it 2048 tokens of earlier text. The drop ranged from 4 percent to 37 percent, and SmallThinker had the biggest drop. The accuracy tests are small (30 questions per test), so we can only say which models are clearly good or clearly bad. One model, the community BitNet file, produced nonsense and scored almost zero. We do not know why.
+We tested eight small language models, each 0.5 to 2.7 GB in size, on one desktop processor with no graphics card. For each model we measured how fast it writes text, how much memory it uses, and how well it does on math, coding, and instruction following. One model was much faster than the rest. SmallThinker-4B-A0.6B wrote 61 tokens per second with an empty context, which is 4 to 7 times faster than the normal 3 to 4 billion weight models. It does this by using only about 0.6 billion of its 4 billion weights for each token. Two ternary models (Bonsai-2 2B and 4B) were about twice as fast as same-shaped 4-bit models. But the 2B one reached only 61 percent of the memory speed we measured, while its 4-bit twin reached 75 percent. Part of that gap comes from the thread count (the ternary model needed 8 threads), and we do not know what limits it. Most models got slower when we gave them 2048 tokens of earlier text. The drop ranged from 5 percent to 37 percent. SmallThinker and BitNet had the biggest drops, and we cannot tell them apart. The accuracy tests are small (30 questions per test), so we can only say which models are clearly good or clearly bad. One model, the community BitNet file, produced nonsense and scored almost zero. We do not know why.
 
 ## 1. Introduction
 
@@ -68,7 +68,7 @@ We used `llama-bench`, the test tool that comes with llama.cpp. We measured two 
 
 We ran each test at two context depths. Depth 0 means the model starts with nothing. Depth 2048 means the model has already read 2048 tokens before it starts writing. This simulates a chat that has already gone on for a while.
 
-We first ran each model with 1, 2, 3, 4, 5, 6, 8, 12, and 16 threads to find the best thread count. Then we ran the main tests with that thread count and again with 8 threads. Each test setting was run with 5 repeats. The program was started again for every thread count and every depth, because when we put two depths in one launch, the depth 0 numbers were noisy. We report the mean, the median, and the standard deviation (SD) of the 5 repeats. Note that the 5 repeats happen inside one launch, so this SD does not include differences between launches. We only measured launch-to-launch differences in the tests of Paper 3.
+We first ran each model once with 1, 2, 3, 4, 5, 6, 8, 12, and 16 threads, in rising order, to find the best thread count. This sweep wrote 64 tokens (tg64) with 5 repeats, and all nine thread counts were in one launch. Some of the best-thread picks are within noise. Then we ran the main tests with that thread count and again with 8 threads. Each test setting was run with 5 repeats. The program was started again for every thread count and every depth, because when we put two depths in one launch, the depth 0 numbers were noisy. We report the mean, the median, and the standard deviation (SD) of the 5 repeats. Note that the 5 repeats happen inside one launch, so this SD does not include differences between launches. We only measured launch-to-launch differences in the tests of Paper 3.
 
 ### 3.3 Memory use
 
@@ -82,9 +82,9 @@ We used three common tests.
 - **HumanEval** has Python coding tasks. We ran the model's code against the tests, with a 15 second time limit. This guard is not a safe sandbox, but the tasks are well known.
 - **IFEval** has instructions with checkable rules, like "write at least 300 words" or "do not use commas". We used Google's official checker and report the strict prompt-level score.
 
-For each test, we used the first 30 questions from a fixed, shuffled order (a seed of 0 for GSM8K and IFEval; HumanEval in its normal order). We used llama-server with greedy decoding, so the same question gets the same answer. We turned the "thinking" mode off for models that have one. Outputs were cut off at 1024 tokens (GSM8K), 768 tokens (HumanEval), and 1280 tokens (IFEval). A cut-off answer is scored as it is, which usually means it is counted wrong. We report how many answers were cut off.
+For each test, we used the first 30 questions from a fixed, shuffled order (a seed of 0 for GSM8K and IFEval; HumanEval in its normal order). We used llama-server with greedy decoding (temperature 0) and 6 requests running at once. Bonsai-2 2B's GSM8K and HumanEval files come from an earlier, longer run of the same script, and we use their first 30 items. Its IFEval comes from the later 30-item run. We turned the "thinking" mode off for models that have one. Outputs were cut off at 1024 tokens (GSM8K), 768 tokens (HumanEval), and 1280 tokens (IFEval). A cut-off answer is scored as it is, which usually means it is counted wrong. We report how many answers were cut off.
 
-With 30 questions the result is not precise. We give the 95 percent Wilson interval for each score. For example, 26 of 30 correct is 87 percent, but the interval is 70 to 95 percent. Two models whose intervals overlap should not be ranked against each other.
+With 30 questions the result is not precise. We give the 95 percent Wilson interval for each score. For example, 26 of 30 correct is 87 percent, but the interval is 70 to 95 percent. Two models whose intervals overlap should not be ranked this way. Where the same 30 questions were given to both models, we also use a paired test (exact McNemar), which is better at telling two models apart.
 
 We planned a longer test (the full test sets), but we cut it to 30 questions each to finish the first round in a few hours. We saved the progress of the long test, so it can be resumed.
 
@@ -92,7 +92,7 @@ We planned a longer test (the full test sets), but we cut it to 30 questions eac
 
 ### 4.1 Best thread count
 
-More threads did not always help. Most of the models were fastest with 4 to 6 threads, and went down at 12 and 16 threads. Only the two Bonsai models were fastest at 8 threads. This fits what we saw in Paper 1, where memory read speed peaked at 2 to 3 threads and fell after that.
+More threads did not always help. Most of the models were fastest with 4 to 6 threads, and went down at 12 and 16 threads. Only the two Bonsai models were fastest at 8 threads. This looks a bit like what we saw in Paper 1, where memory read speed peaked at 2 to 3 threads and fell after that, but the two are not the same.
 
 ### 4.2 Generation and prompt speed
 
@@ -107,13 +107,14 @@ More threads did not always help. Most of the models were fastest with 4 to 6 th
 | Bonsai-2 4B | 8 | 19.9 (20.3) | 0.8 | 17.5 | 12 percent | 44 |
 | Llama 3.2 3B | 5 | 15.3 (15.5) | 0.6 | 11.4 | 25 percent | 112 |
 | Qwen3 4B | 6 | 11.7 (11.7) | 0.9 | 8.6 | 27 percent | 101 |
-| Qwen3.5 4B | 6 | 9.0 (9.3) | 1.0 | 8.6 | 4 percent | 98 |
+| Qwen3.5 4B | 6 | 9.0 (9.3) | 1.0 | 8.6 | 5 percent | 98 |
 
 What we see:
 
 - Only SmallThinker passed 40 tokens per second at empty context with a model of about 2.5 GB. Bonsai-2 2B passed 40 too, but it is a 0.55 GB model.
 - The best result at 2048 tokens of context was 38 tokens per second (SmallThinker). No model reached 40 at that depth.
 - SmallThinker and Bonsai-2 2B have a very small SD (0.2 and 0.4). The speeds of Qwen3 4B and Qwen3.5 4B vary more from repeat to repeat (SD about 1 token per second, which is about 10 percent). Numbers that close together should not be ranked.
+- **Each number in Table 2 comes from one launch, and other launches of the same setting gave different results.** For Llama 3.2 3B at 5 threads we measured 15.3 here, 17.65 in the five launches of the Paper 3 build check, and 18.4 in the thread sweep. For SmallThinker we measured 60.9 here and 63.0 in the Paper 3 build check (ranges 60.7 to 61.2 and 62.0 to 64.1). So the real launch-to-launch spread is up to about 15 percent for Llama and 3 percent for SmallThinker, much bigger than the SD of the repeats in the table. With Llama at 17.65, its share in Table 4 would be about 85 percent, and SmallThinker would be about 3.5 times faster than it, not 4.0. Use the speed numbers as rough values.
 - The prompt speed (pp512) does not follow the generation speed. Bonsai-2 4B has the slowest prompt speed (44 tokens per second) even though it is the smallest 4B file. We think the 2-bit kernel is slow when it does many tokens at once, but we have not tested this.
 
 ### 4.3 Speed ratios
@@ -129,7 +130,7 @@ These are calculated from Table 2 (depth 0).
 
 ### 4.4 The slowdown with context
 
-The drop at 2048 tokens of context is in the sixth column of Table 2. The two Qwen3.5 models slowed down the least (8 and 4 percent). SmallThinker, BitNet, and Bonsai-2 2B slowed down the most (28 to 37 percent). We did not measure why the Qwen3.5 models slow down so little. Paper 3 looks at the cause of the slowdown in SmallThinker in detail.
+The drop at 2048 tokens of context is in the sixth column of Table 2. The two Qwen3.5 models slowed down the least (8 and 5 percent). The 5 percent for Qwen3.5 4B has a 95 percent interval of about -5 to 15 percent, because its empty-context speed varied a lot, so a real drop is not shown for it at 6 threads. At 8 threads its drop was about 11 percent. SmallThinker, BitNet, and Bonsai-2 2B slowed down the most (28 to 37 percent). A percent drop is a poor way to compare models with very different speeds, so we also give the added time per token in Paper 3 for SmallThinker. We did not measure why the Qwen3.5 models slow down so little. Paper 3 looks at the cause of the slowdown in SmallThinker in detail.
 
 We also ran SmallThinker at a depth of 8192. It dropped to 18.2 tokens per second (median 18.8, SD 1.0), which is 70 percent below the empty-context speed. We did not run the other models at 8192, because of the time limit.
 
@@ -170,11 +171,11 @@ For a dense model, we can calculate an effective speed: the file size times the 
 | Qwen3.5 4B | 2.74 | 9.0 | 24.7 | 59 percent |
 | Bonsai-2 4B | 1.21 | 19.9 | 24.1 | 58 percent |
 
-The 4-bit models (Llama, Qwen3, Qwen3.5) reached 59 to 75 percent of the memory limit. The effective speed is an estimate. Some of the file is the embedding table, which is only partly read for each token, so the real read volume is a little less than the file size. Because of this, these percentages are, if anything, a bit low.
+The 4-bit models (Llama, Qwen3, Qwen3.5) reached 59 to 75 percent of the memory limit. The effective speed is an estimate. Some of the file is the embedding table, which is only partly read for each token, so the real read volume is a little less than the file size. Because of this, the real read rate is a little lower than the table says, and these percentages are upper limits.
 
-The two Bonsai-2 models reached 61 and 58 percent. Bonsai-2 2B is 1.9 times faster than Qwen3.5 2B, but its file is 2.3 times smaller. So it got less speed from the smaller size than the size alone would suggest, and its share of the memory limit (61 percent) is lower than that of Qwen3.5 2B (75 percent). Our guess is that the 2-bit code uses more processor time per byte, but we did not profile it, so this is only a guess. The 4B pair does not show this gap. Bonsai-2 4B is 2.2 times faster and its file is 2.3 times smaller, and both 4B models reach only about 59 percent. So the low share may also come from the Qwen3.5 4B design and not from the bit size. We did not test this.
+The two Bonsai-2 models reached 61 and 58 percent. Bonsai-2 2B is 1.9 times faster than Qwen3.5 2B, but its file is 2.3 times smaller. So it got less speed from the smaller size than the size alone would suggest, and its share of the memory limit (61 percent) is lower than that of Qwen3.5 2B (75 percent at 4 threads). The comparison is not fully fair, because Bonsai-2 2B needed 8 threads. At 8 threads Qwen3.5 2B reaches about 64 percent, so most of the gap goes away. That the Bonsai needs 8 threads does weakly support the guess below. Our guess is that the 2-bit code uses more processor time per byte, but we did not profile it, so this is only a guess. The 4B pair does not show this gap. Bonsai-2 4B is 2.2 times faster and its file is 2.3 times smaller, and both 4B models reach only about 59 percent. So the low share may also come from the Qwen3.5 4B design and not from the bit size. We did not test this.
 
-SmallThinker cannot be put in this table, because it does not read its whole file for each token. In Paper 3, we timed the weight multiplications inside SmallThinker, and they ran at 36 to 38 GB/s. That is about 86 to 91 percent of our measured limit. So SmallThinker is also close to the memory limit when it reads weights. Its speed comes from reading less data for each token, not from reading it faster.
+The BitNet row is a measurement of a file that outputs nonsense (see Section 6.2), so read it with care. SmallThinker cannot be put in this table, because it does not read its whole file for each token. In Paper 3, we timed the weight multiplications inside SmallThinker with our own timer build, and they ran at 36 to 38 GB/s. That is about 86 to 91 percent of our measured limit. So SmallThinker is also close to the memory limit when it reads weights. Its speed comes from reading less data for each token, not from reading it faster.
 
 ## 6. Accuracy results
 
@@ -210,24 +211,25 @@ We did not run any test to tell these two apart. We have not tried a different B
 
 With 30 questions per test, only large differences are clear.
 
-- The 4B-class models (Qwen3.5 4B, Qwen3 4B, Bonsai-2 4B) and Llama 3.2 3B are above the 2B models on math. The Llama result on instruction following (63 percent) is the lowest of the working models.
+- The two Qwen 4B models scored higher than both 2B models on math (paired test, p about 0.01). Bonsai-2 4B and Llama 3.2 3B also scored higher, but the test is too small to be sure. Llama and Bonsai-2 2B had the lowest instruction scores (63 and 67 percent), which are too close to rank.
 - Within the 4B group, the intervals overlap on every test, so we cannot rank them.
 - SmallThinker scored lower than Qwen3 4B on math (77 against 93 percent). The intervals overlap (59 to 88 and 79 to 98), so this is a hint and not a result. It scored as well as the best models on coding, and about as well on instructions.
-- Bonsai-2 and Qwen3.5 of the same size scored about the same. At 2B the scores were 70, 60, and 67 percent for Bonsai-2 and 67, 63, and 77 percent for Qwen3.5. At 4B, Qwen3.5 was a little higher on two tests, but the intervals overlap a lot. So we see no clear loss of accuracy from the 2-bit format at these sizes, but our test is too small to rule out a loss of 10 points or so.
+- Bonsai-2 and Qwen3.5 of the same size scored about the same. At 2B the scores were 70, 60, and 67 percent for Bonsai-2 and 67, 63, and 77 percent for Qwen3.5. At 4B, Qwen3.5 was a little higher on two tests, but the intervals overlap a lot. But our test cannot rule out a gap of 20 points or more. Also, the two are different models, so this does not measure the effect of 2-bit storage alone.
 
 ## 7. What differences seem to matter
 
 This is our reading of the results. The evidence is mixed in quality, as noted.
 
-1. **Using fewer weights per token mattered most for speed.** SmallThinker is 4 to 5 times faster than dense models of the same file size (measured). Its accuracy is in the same range as dense models (weak evidence, because of the small test).
+1. **Using fewer weights per token mattered most for speed.** SmallThinker is 4.0 times faster than Llama 3.2 3B (a smaller file), and 5 to 7 times faster than the two dense models of about the same file size (measured, one launch each). Its accuracy is in the same range as dense models (weak evidence, because of the small test).
 2. **Fewer bits helped, but less than the size suggests for the 2B model.** The ternary Bonsai-2 models were 1.9 and 2.2 times faster than same-shaped 4-bit models, and the files were about 2.3 times smaller (measured). The 2B model read at 61 percent of the memory limit, against 75 percent for its 4-bit twin, so something other than memory may limit it (our guess is the code for 2-bit weights, not tested). The 4B pair showed no such gap.
-3. **Context length costs a lot of speed for some models, and little for others.** The drop at 2048 tokens ranged from 4 to 37 percent (measured). This is the main reason SmallThinker's lead shrinks at longer context (61 to 38 tokens per second at 2048, and 18 at 8192).
-4. **The 4-bit models reached 59 to 75 percent of the memory limit.** There is some room left, but not a lot.
+3. **Context length costs a lot of speed for some models, and little for others.** The drop at 2048 tokens ranged from 5 to 37 percent (measured). This is the main reason SmallThinker's lead shrinks at longer context (61 to 38 tokens per second at 2048, and 18 at 8192).
+4. **The 4-bit models reached 59 to 75 percent of the memory limit.** These are upper limits, so the real share is a bit lower. There is some room left, but not a lot.
 
 ## 8. Limits of this study
 
 - We tested one computer. Results on another processor or other memory may be different.
 - The accuracy tests have only 30 questions each. The intervals are wide (about 30 points). We cannot rank models whose scores are close.
+- Each speed number comes from one launch (see Section 4.2), and the real launch-to-launch spread is much larger than the SD shown.
 - We used greedy decoding and turned off thinking. A model that is better with thinking mode on may be underrated here.
 - We tested one file per model. Other quantizations of the same model could behave differently.
 - The BitNet accuracy result is a failure of unknown cause, not a score.
@@ -240,7 +242,7 @@ This is our reading of the results. The evidence is mixed in quality, as noted.
 
 On this computer, the fastest way we found to get close to our goal with today's models is to use a mixture-of-experts model. SmallThinker writes 61 tokens per second with an empty context, and 38 at 2048 tokens. The goal of 40 to 50 tokens per second at a realistic context length is not met yet. The speed at 8192 tokens (18) is far below the goal.
 
-The 2-bit ternary models are about twice as fast as same-shaped 4-bit models, and we saw no clear loss of accuracy at 30 questions per test. The 2B one uses a smaller share of the memory speed than its 4-bit twin, which suggests its code could be improved, but we have not checked this.
+The 2-bit ternary models are about twice as fast as same-shaped 4-bit models, and they scored about the same as their 4-bit twins at 30 questions per test. That test cannot rule out a gap of 20 points or more. The 2B one uses a smaller share of the memory speed than its 4-bit twin, which suggests its code could be improved, but we have not checked this.
 
 The next step is the slowdown with context. Paper 3 shows where the time goes for SmallThinker at longer context.
 
