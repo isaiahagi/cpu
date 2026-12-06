@@ -1,0 +1,14 @@
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 4, "variant": "base", "depth": 0, "samples": [45.1306, 48.0194, 53.6824]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 4, "variant": "base", "depth": 512, "samples": [49.9293, 48.8619, 43.4643]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 4, "variant": "base", "depth": 2048, "samples": [28.1628, 30.2519, 30.8462]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 4, "variant": "base", "depth": 4096, "samples": [24.296, 24.033, 25.1773]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 4, "variant": "base", "depth": 8192, "samples": [15.8826, 16.7885, 18.1553]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 4, "variant": "fa0", "depth": 0, "samples": [49.848, 55.5743, 54.0628]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 4, "variant": "fa0", "depth": 512, "samples": [51.0206, 45.7133, 43.6375]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 4, "variant": "fa0", "depth": 2048, "samples": [45.9867, 45.7837, 38.8012]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 4, "variant": "fa0", "depth": 4096, "samples": [31.7156, 34.0958, 32.705]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 4, "variant": "fa0", "depth": 8192, "samples": [25.2678, 24.2953, 23.2069]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 2, "variant": "base", "depth": 0, "samples": [44.189, 43.6639, 42.7899]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 2, "variant": "base", "depth": 2048, "samples": [26.6464, 27.5377, 27.9194]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 8, "variant": "base", "depth": 0, "samples": [51.3658, 50.5729, 50.33]}
+{"model": "smallthinker-4b-a0.6b-q4_0", "threads": 8, "variant": "base", "depth": 2048, "samples": [36.4035, 36.239, 34.9815]}

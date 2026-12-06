@@ -1,0 +1,12 @@
+models/
+tools/
+.venv/
+__pycache__/
+*.pyc
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.gguf
+benchmarks/quality/data/
+benchmarks/quality/instruction_following_eval/
