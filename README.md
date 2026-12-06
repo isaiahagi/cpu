@@ -1,4 +1,4 @@
-# CPU
+# Crack the Code to CPUs - Local LLMs.
 
 This week I'm trying to crack the code where actual good LLMs can run on PCs that have problems like this:
 
