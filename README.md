@@ -52,7 +52,14 @@
     <tr><td>Hypothesis validation and original optimizations</td><td>Planned</td></tr>
     <tr><td>Reproducible cross-hardware evaluation</td><td>Planned</td></tr>
   </tbody>
-</table><h2>documentation</h2>
+</table><h2>papers</h2>
+<p>Plain-language write-ups of what we measured so far. Licensed CC BY 4.0, see <a href="LICENSE-PAPERS.md">LICENSE-PAPERS.md</a>.</p>
+<ol>
+  <li><a href="papers/01-memory-bandwidth-limits.md">Why small AI models are slow on ordinary CPUs: a memory bandwidth study</a></li>
+  <li><a href="papers/02-eight-model-benchmark.md">Speed, memory use, and accuracy of eight small language models on a Ryzen 7 5700G</a></li>
+  <li><a href="papers/03-context-slowdown-profiling.md">Where does the time go when a language model reads a long context? Per-operation timing on a CPU</a></li>
+</ol>
+<p>Scripts are in <a href="benchmarks">benchmarks</a>, the timing patch is in <a href="patches">patches</a>, and all raw and summary results are in <a href="results">results</a>.</p><h2>documentation</h2>
 <p><a href="RESEARCH.md">RESEARCH.md</a> — literature review, mathematical limitations and experimental hypotheses.</p>
 <p>BENCHMARKS.md — detailed benchmark methodology and results (in progress).</p><h2>contributing</h2>
 <p>Interested in CPU inference, quantization or low-level optimization? Reproducible benchmarks, research feedback and technical discussions are welcome. Include hardware specifications, model and quantization details, backend version, thread count and test conditions when reporting results.</p><hr>
