@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="274" viewBox="0 0 932 274" font-family="Consolas, Menlo, monospace" font-size="13">
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/><rect width="100%" height="22" rx="8" fill="#161b22"/>
+<circle cx="14" cy="11" r="5" fill="#ff5f56"/><circle cx="32" cy="11" r="5" fill="#ffbd2e"/><circle cx="50" cy="11" r="5" fill="#27c93f"/>
+<text x="70" y="15" fill="#8b949e" font-size="11">ling-3.0-tiny-q4km - CPU only (-ngl 0) - rendered from results/proof/ling-3.0-tiny-q4km.log.txt</text>
+<text x="12" y="40" fill="#7ee787" xml:space="preserve">$ llama-completion -m Ling-3.0-tiny-Q4_K_M.gguf -p &quot;Explain in two sentences why memory bandwidth limits how fast a language model can wri</text>
+<text x="12" y="58" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="12" y="76" fill="#c9d1d9" xml:space="preserve">system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | </text>
+<text x="12" y="94" fill="#ffa657" xml:space="preserve">common_perf_print: prompt eval time =    1114.12 ms /    20 tokens (   55.71 ms per token,    17.95 tokens per second)</text>
+<text x="12" y="112" fill="#ffa657" xml:space="preserve">common_perf_print:        eval time =    3906.07 ms /    95 runs   (   41.12 ms per token,    24.32 tokens per second)</text>
+<text x="12" y="130" fill="#c9d1d9" xml:space="preserve">common_perf_print:       total time =    5060.23 ms /   115 tokens</text>
+<text x="12" y="148" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="12" y="166" fill="#79c0ff" xml:space="preserve">--- generated text ---</text>
+<text x="12" y="184" fill="#c9d1d9" xml:space="preserve">We are given: &quot;in two sentences why memory bandwidth limits how fast a language model can write text on a CPU.&quot; </text>
+<text x="12" y="202" fill="#c9d1d9" xml:space="preserve">We need to explain in two sentences. The key is to connect memory bandwidth to the speed of text generation on a</text>
+<text x="12" y="220" fill="#c9d1d9" xml:space="preserve"> CPU. Explanation: Memory bandwidth is the rate at which data can be read from or written to memory. In a langua</text>
+<text x="12" y="238" fill="#c9d1d9" xml:space="preserve">ge model, the model weights (parameters) are stored in memory. To generate text, the model</text>
+<text x="12" y="256" fill="#c9d1d9" xml:space="preserve"></text>
+</svg>

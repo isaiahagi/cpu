@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="292" viewBox="0 0 932 292" font-family="Consolas, Menlo, monospace" font-size="13">
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/><rect width="100%" height="22" rx="8" fill="#161b22"/>
+<circle cx="14" cy="11" r="5" fill="#ff5f56"/><circle cx="32" cy="11" r="5" fill="#ffbd2e"/><circle cx="50" cy="11" r="5" fill="#27c93f"/>
+<text x="70" y="15" fill="#8b949e" font-size="11">lfm2.5-8b-a1b-q4_0 - CPU only (-ngl 0) - rendered from results/proof/lfm2.5-8b-a1b-q4_0.log.txt</text>
+<text x="12" y="40" fill="#7ee787" xml:space="preserve">$ llama-completion -m LFM2.5-8B-A1B-Q4_0.gguf -p &quot;Explain in two sentences why memory bandwidth limits how fast a language model can write</text>
+<text x="12" y="58" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="12" y="76" fill="#c9d1d9" xml:space="preserve">system_info: n_threads = 4 (n_threads_batch = 4) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | </text>
+<text x="12" y="94" fill="#ffa657" xml:space="preserve">common_perf_print: prompt eval time =    1332.02 ms /    21 tokens (   63.43 ms per token,    15.77 tokens per second)</text>
+<text x="12" y="112" fill="#ffa657" xml:space="preserve">common_perf_print:        eval time =    3322.98 ms /    95 runs   (   34.98 ms per token,    28.59 tokens per second)</text>
+<text x="12" y="130" fill="#c9d1d9" xml:space="preserve">common_perf_print:       total time =    4745.83 ms /   116 tokens</text>
+<text x="12" y="148" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="12" y="166" fill="#79c0ff" xml:space="preserve">--- generated text ---</text>
+<text x="12" y="184" fill="#c9d1d9" xml:space="preserve">Because memory bandwidth limits how fast a language model can write text on a CPU. That&#x27;s the same as saying &quot;A </text>
+<text x="12" y="202" fill="#c9d1d9" xml:space="preserve">is B&quot; where A is the memory bandwidth and B is the speed of writing text. So the statement is a tautology. It is</text>
+<text x="12" y="220" fill="#c9d1d9" xml:space="preserve"> not a valid explanation because it doesn&#x27;t explain why memory bandwidth limits the speed. It is a circular reas</text>
+<text x="12" y="238" fill="#c9d1d9" xml:space="preserve">oning. Therefore, the correct answer is to explain why memory bandwidth limits the speed of writing text on a CP</text>
+<text x="12" y="256" fill="#c9d1d9" xml:space="preserve">U,</text>
+<text x="12" y="274" fill="#c9d1d9" xml:space="preserve"></text>
+</svg>

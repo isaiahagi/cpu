@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="292" viewBox="0 0 932 292" font-family="Consolas, Menlo, monospace" font-size="13">
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/><rect width="100%" height="22" rx="8" fill="#161b22"/>
+<circle cx="14" cy="11" r="5" fill="#ff5f56"/><circle cx="32" cy="11" r="5" fill="#ffbd2e"/><circle cx="50" cy="11" r="5" fill="#27c93f"/>
+<text x="70" y="15" fill="#8b949e" font-size="11">inkling-2-mini-iq2xxs - CPU only (-ngl 0) - rendered from results/proof/inkling-2-mini-iq2xxs.log.txt</text>
+<text x="12" y="40" fill="#7ee787" xml:space="preserve">$ llama-completion -m Inkling-2-Mini-UD-IQ2_XXS.gguf -p &quot;Explain in two sentences why memory bandwidth limits how fast a language model ca</text>
+<text x="12" y="58" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="12" y="76" fill="#c9d1d9" xml:space="preserve">system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | </text>
+<text x="12" y="94" fill="#ffa657" xml:space="preserve">common_perf_print: prompt eval time =   13486.85 ms /    20 tokens (  674.34 ms per token,     1.48 tokens per second)</text>
+<text x="12" y="112" fill="#ffa657" xml:space="preserve">common_perf_print:        eval time =   16890.50 ms /    95 runs   (  177.79 ms per token,     5.62 tokens per second)</text>
+<text x="12" y="130" fill="#c9d1d9" xml:space="preserve">common_perf_print:       total time =   30450.76 ms /   115 tokens</text>
+<text x="12" y="148" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="12" y="166" fill="#79c0ff" xml:space="preserve">--- generated text ---</text>
+<text x="12" y="184" fill="#c9d1d9" xml:space="preserve">sobes.tech AI Answer from AI Memory bandwidth limits the speed at which data can be read from and written to mem</text>
+<text x="12" y="202" fill="#c9d1d9" xml:space="preserve">ory. In the case of a language model on a CPU, the model needs to constantly read weights and intermediate data </text>
+<text x="12" y="220" fill="#c9d1d9" xml:space="preserve">from memory to perform calculations. If the bandwidth is low, the CPU will spend more time waiting for data to a</text>
+<text x="12" y="238" fill="#c9d1d9" xml:space="preserve">rrive, slowing down the generation of text. Thus, the speed of writing text is limited by the speed of data tran</text>
+<text x="12" y="256" fill="#c9d1d9" xml:space="preserve">sfer</text>
+<text x="12" y="274" fill="#c9d1d9" xml:space="preserve"></text>
+</svg>

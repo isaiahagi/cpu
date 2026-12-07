@@ -1,0 +1,38 @@
+# run 2026-12-06T23:01:38  exit code 0
+$ llama-completion -m Ling-3.0-tiny-Q4_K_M.gguf -p "Explain in two sentences why memory bandwidth limits how fast a language model can write text on a CPU." -n 96 -t 6 -ngl 0 --temp 0
+
+---- messages printed while loading and running (stderr) ----
+0.00.057.737 I llama_completion: llama backend init
+0.00.057.746 I llama_completion: load the model and apply lora adapter, if any
+0.00.431.025 W load: special_eos_id is not in special_eog_ids - the tokenizer config may be incorrect
+0.09.178.969 I cmn          init: llama threadpool init, n_threads = 6
+0.09.841.941 I 
+0.09.841.966 I system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.09.841.967 I 
+0.09.843.210 I sampler seed: 4294967295
+0.09.843.672 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.09.844.185 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+0.09.844.192 I generate: n_ctx = 131072, n_batch = 2048, n_predict = 96, n_keep = 0
+0.09.844.192 I 
+0.14.900.961 I common_perf_print:    sampling time =      33.20 ms
+0.14.900.962 I common_perf_print:    samplers time =      13.70 ms /   116 tokens
+0.14.900.963 I common_perf_print:        load time =    9477.68 ms
+0.14.900.965 I common_perf_print: prompt eval time =    1114.12 ms /    20 tokens (   55.71 ms per token,    17.95 tokens per second)
+0.14.900.966 I common_perf_print:        eval time =    3906.07 ms /    95 runs   (   41.12 ms per token,    24.32 tokens per second)
+0.14.900.967 I common_perf_print:       total time =    5060.23 ms /   115 tokens
+0.14.900.969 I common_perf_print: unaccounted time =       6.85 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.14.900.969 I common_perf_print:    graphs reused =         94
+0.14.900.970 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)
+
+---- text the model wrote (stdout) ----
+
+
+We are given: "in two sentences why memory bandwidth limits how fast a language model can write text on a CPU."
+
+We need to explain in two sentences. The key is to connect memory bandwidth to the speed of text generation on a CPU.
+
+Explanation: Memory bandwidth is the rate at which data can be read from or written to memory. In a language model, the model weights (parameters) are stored in memory. To generate text, the model

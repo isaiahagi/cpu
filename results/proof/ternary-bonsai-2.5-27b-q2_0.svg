@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="292" viewBox="0 0 932 292" font-family="Consolas, Menlo, monospace" font-size="13">
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/><rect width="100%" height="22" rx="8" fill="#161b22"/>
+<circle cx="14" cy="11" r="5" fill="#ff5f56"/><circle cx="32" cy="11" r="5" fill="#ffbd2e"/><circle cx="50" cy="11" r="5" fill="#27c93f"/>
+<text x="70" y="15" fill="#8b949e" font-size="11">ternary-bonsai-2.5-27b-q2_0 - CPU only (-ngl 0) - rendered from results/proof/ternary-bonsai-2.5-27b-q2_0.log.txt</text>
+<text x="12" y="40" fill="#7ee787" xml:space="preserve">$ llama-completion -m Ternary-Bonsai-2.5-27B-Q2_0.gguf -p &quot;Explain in two sentences why memory bandwidth limits how fast a language model </text>
+<text x="12" y="58" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="12" y="76" fill="#c9d1d9" xml:space="preserve">system_info: n_threads = 6 (n_threads_batch = 6) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | </text>
+<text x="12" y="94" fill="#ffa657" xml:space="preserve">common_perf_print: prompt eval time =   25266.98 ms /    21 tokens ( 1203.19 ms per token,     0.83 tokens per second)</text>
+<text x="12" y="112" fill="#ffa657" xml:space="preserve">common_perf_print:        eval time =   25315.30 ms /    95 runs   (  266.48 ms per token,     3.75 tokens per second)</text>
+<text x="12" y="130" fill="#c9d1d9" xml:space="preserve">common_perf_print:       total time =   50704.51 ms /   116 tokens</text>
+<text x="12" y="148" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="12" y="166" fill="#79c0ff" xml:space="preserve">--- generated text ---</text>
+<text x="12" y="184" fill="#c9d1d9" xml:space="preserve">&lt;think&gt; The user asks me to explain in two sentences why memory bandwidth limits how fast a language model can w</text>
+<text x="12" y="202" fill="#c9d1d9" xml:space="preserve">rite text on a CPU. Let me think about this carefully. When a language model generates text on a CPU, the bottle</text>
+<text x="12" y="220" fill="#c9d1d9" xml:space="preserve">neck is typically memory bandwidth. Here&#x27;s why: 1. During inference (text generation), the model needs to load w</text>
+<text x="12" y="238" fill="#c9d1d9" xml:space="preserve">eights from memory for each token generated. The computation per token is relatively small (a few matrix multipl</text>
+<text x="12" y="256" fill="#c9d1d9" xml:space="preserve">ications), but the weights</text>
+<text x="12" y="274" fill="#c9d1d9" xml:space="preserve"></text>
+</svg>

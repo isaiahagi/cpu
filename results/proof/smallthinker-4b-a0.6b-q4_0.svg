@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="274" viewBox="0 0 932 274" font-family="Consolas, Menlo, monospace" font-size="13">
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/><rect width="100%" height="22" rx="8" fill="#161b22"/>
+<circle cx="14" cy="11" r="5" fill="#ff5f56"/><circle cx="32" cy="11" r="5" fill="#ffbd2e"/><circle cx="50" cy="11" r="5" fill="#27c93f"/>
+<text x="70" y="15" fill="#8b949e" font-size="11">smallthinker-4b-a0.6b-q4_0 - CPU only (-ngl 0) - rendered from results/proof/smallthinker-4b-a0.6b-q4_0.log.txt</text>
+<text x="12" y="40" fill="#7ee787" xml:space="preserve">$ llama-completion -m SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf -p &quot;Explain in two sentences why memory bandwidth limits how fast a languag</text>
+<text x="12" y="58" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="12" y="76" fill="#c9d1d9" xml:space="preserve">system_info: n_threads = 4 (n_threads_batch = 4) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | </text>
+<text x="12" y="94" fill="#ffa657" xml:space="preserve">common_perf_print: prompt eval time =     100.53 ms /    21 tokens (    4.79 ms per token,   208.89 tokens per second)</text>
+<text x="12" y="112" fill="#ffa657" xml:space="preserve">common_perf_print:        eval time =    1357.27 ms /    75 runs   (   18.10 ms per token,    55.26 tokens per second)</text>
+<text x="12" y="130" fill="#c9d1d9" xml:space="preserve">common_perf_print:       total time =    1484.32 ms /    96 tokens</text>
+<text x="12" y="148" fill="#c9d1d9" xml:space="preserve"></text>
+<text x="12" y="166" fill="#79c0ff" xml:space="preserve">--- generated text ---</text>
+<text x="12" y="184" fill="#c9d1d9" xml:space="preserve">considering the limitations of the CPU&#x27;s memory hierarchy and the model&#x27;s architecture.** Memory bandwidth refer</text>
+<text x="12" y="202" fill="#c9d1d9" xml:space="preserve">s to the rate at which data can be read from or written to the CPU&#x27;s memory. For a language model, this is const</text>
+<text x="12" y="220" fill="#c9d1d9" xml:space="preserve">rained by the CPU&#x27;s architecture, which has limited cache and main memory, and the model&#x27;s own memory requiremen</text>
+<text x="12" y="238" fill="#c9d1d9" xml:space="preserve">ts, which can exceed the available bandwidth. [end of text]</text>
+<text x="12" y="256" fill="#c9d1d9" xml:space="preserve"></text>
+</svg>
