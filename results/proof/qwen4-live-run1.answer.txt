@@ -1,0 +1,20 @@
+PROMPT: In plain words, why can a normal PC with no graphics card run a 35-billion-parameter AI model? Then write a short Python function that tells whether a number is prime.
+
+ANSWER:
+## Why a Normal PC Can Run a 35B-Parameter Model
+
+Think of it like this: a 35-billion-parameter model is like a library of books, but you don't need to read every page at once.
+
+**1. It's not all loaded at the same time.**
+The model's weights (the "books") are stored on your hard drive. When you ask a question, the computer only pulls in the parts it needs, computes them, and spits out an answer. It's like a librarian fetching one book at a time instead of hauling the entire library into your living room.
+
+**2. Quantization shrinks the model.**
+Instead of storing each number as a full 32-bit value, you can compress them to 4-bit or 8-bit values. This is like squeezing a big file into a ZIP — it takes up way less space and barely changes the quality. A 35B model in 4-bit might only need ~20 GB of storage.
+
+**3. You're not training it.**
+Training requires massive GPU power because you're constantly doing math on billions of numbers simultaneously. But *running* (inference) is much lighter — you're just doing one forward pass per question.
+
+**4. Your CPU is surprisingly capable.**
+Modern CPUs can do billions of simple operations per second. They're just slower than GPUs at the kind of parallel math GPUs excel at, but for sequential tasks like text generation, they get the job done — just more slowly.
+
+**The trade
