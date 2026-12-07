@@ -16,9 +16,9 @@
 
 Our target is a sustained **40–50+ tokens per second** from models with 2–4 GB of weights, without a noticeable loss in reasoning, coding or instruction following.
 
-**Where we are (2026-12-07).** The unmodified model (SmallThinker-4B-A0.6B) writes about 64 tokens/s with an empty chat. Changes to its output head reach 68 to 76 tokens/s, at a cost that ranges from a small shift of the answers (tiered head, +8%) to miswritten identifiers when copying text (pruned head, +20%). N-gram speculation in `llama-server` reaches 112 to 139 tokens/s, but only on answers that reproduce their prompt; free text is not faster. No setting reaches 100 tokens/s for one ordinary chat. The total of many requests at once does: 106 to 111 tokens/s with 8 and about 150 with 16, at 10 to 15 tokens/s each ([how, and what did not get there](docs/REACHING_100.md)). The results below say what each number rests on, and [docs/SPEED_LEVERS.md](docs/SPEED_LEVERS.md) puts every lever next to its cost.
+**Where we are (2026-12-07).** The unmodified model (SmallThinker-4B-A0.6B) writes about 64 tokens/s with an empty chat. Changes to its output head reach 66 to 76 tokens/s, at a cost that ranges from a small shift of the answers (tiered head, +8%) to miswritten identifiers when copying text (pruned head, +20%). N-gram speculation in `llama-server` reaches 112 to 139 tokens/s of writing speed on answers that reproduce or quote their prompt; answers that copy less gain less, and free text is not faster. With the same method, Qwen2.5-Coder-1.5B wrote 110 to 145 tokens/s on four of six code-edit tasks (77 to 92 counting the time to read the file), but got only one of the six edits exactly right ([paper 6](papers/06-qwen-coder-edit-speculation.md)). No setting we tested reaches 100 tokens/s for one ordinary chat. The total of many requests at once does: 106 to 111 tokens/s with 8 and about 150 with 16, at 10 to 15 tokens/s each ([how, and what did not get there](docs/REACHING_100.md)). The results below say what each number rests on, and [docs/SPEED_LEVERS.md](docs/SPEED_LEVERS.md) puts every lever next to its cost.
 
-We measure first and optimize second. Every measured number in this repository comes with the command that produced it, the raw data and the conditions it was measured under, with a few exceptions that are listed in [docs/HOW_WE_MEASURE.md](docs/HOW_WE_MEASURE.md). A number that was calculated and not measured is labelled as calculated.
+We measure first and optimize second. Every measured number in this repository comes with the command that produced it, the raw data and the conditions it was measured under, with some exceptions, noted in [docs/HOW_WE_MEASURE.md](docs/HOW_WE_MEASURE.md) and on the result pages. A number that was calculated and not measured is labelled as calculated.
 
 We look at memory bandwidth, mixture-of-experts models, sparse activation, ternary weights, CPU kernels and speculative decoding.
 
@@ -65,6 +65,12 @@ We look at memory bandwidth, mixture-of-experts models, sparse activation, terna
    - **What the answers were.** On the code and Luau prompts the model did not make the requested change: its answer (the same with and without speculation) reproduced the input, which is the best case for drafting. Answers that did make a requested change gained less: 1.15 times for the one code rename (on another build), 1.3 to 1.5 times for the JSON edit, -38 to +7 percent for a refactor. The official program's gain on the requested code and Luau edits was not measured.
    - **Cost.** Where the text was unchanged it costs no answer quality. On the official program `ngram-mod` kept every text and was never harmful on the six prompts (on the research session's own v2 build it changed two texts); `ngram-simple` appended " (120 words)" to the summary in every request, and a refactor that renames identifiers got slower with it: -5.8% with the PC's own setting and -38% with a wide draft.
    - **Limits.** One model, six prompts written for the test, 4 requests per cell. Do not combine it with the pruned head: the pair was slower than speculation alone on four of six prompts. A server speed figure needs the prompt type and the setting written next to it. ([all levers on one page](docs/SPEED_LEVERS.md))
+16. **Many requests at once pass 100 tokens/s in total, not for each one.** SmallThinker wrote 106 to 111 tokens/s in total with 8 requests (about 14.5 each) and 149 to 152 with 16 (about 10 each), against 50.7 with one request in the same run (8 threads, 3 launches each, no speculation, prompt reading included).
+   - **Cost.** The context is shared out (2,048 tokens per request with 8, 1,024 with 16 in our setup), only 2 of the 32 answers in a batched launch matched the one-request answers byte for byte, and none was graded. ([how](docs/REACHING_100.md))
+17. **On code edits, a small Qwen model passes 100 tokens/s of writing speed, and often gets the edit wrong.** Qwen2.5-Coder-1.5B with `ngram-simple` wrote 110 to 145 tokens/s on four of six edit tasks in all three runs, against 28 without it (one run each); the other two tasks reached 86 to 92, against 21.
+   - **What you wait.** Counting the time to read the prompt, the four fast tasks came to 77 to 92 tokens/s. The one correct edit took 17.2 seconds instead of 61.6.
+   - **Correctness.** Only one of the six edits was exactly right. On the 30-question tests the model scored 14, 27, 15 (math, code, instructions).
+   - **A bigger model.** Qwen2.5-Coder-3B got two edits right and stayed below 80 tokens/s. Its licence allows non-commercial use only. ([paper 6](papers/06-qwen-coder-edit-speculation.md))
 
 ## benchmarks
 
@@ -130,7 +136,7 @@ On this quieter machine the empty-chat speed of the official build is 63.3, high
 
 #### speed levers on SmallThinker (Phase 3, 4 threads, empty chat)
 
-Each row is from its own blocked run, and the original in that run (in brackets) was not equally fast in every run (60.5 to 62.7; 63.7 on average in the quiet runs), so compare each speed with its own bracket, not with the first row. All gains listed passed our rule for "clear". [All levers, their costs and what was not tested](docs/SPEED_LEVERS.md).
+Each row is from its own blocked run, and the original in that run (in brackets) was not equally fast in every run (60.5 to 62.7; 63.7 on average in the quiet runs), so compare each speed with its own bracket, not with the first row. The gains in the `llama-bench` rows passed our rule for "clear". The speculation row is `llama-server` on written prompts, with its own originals, and its free-essay change is not clear. [All levers, their costs and what was not tested](docs/SPEED_LEVERS.md).
 
 | Change | Speed (tokens/s), original in the same run in brackets | Gain in its run | What it costs |
 |---|---|---|---|
@@ -141,7 +147,22 @@ Each row is from its own blocked run, and the original in that run (in brackets)
 | pruned output head (65,536 of 152k rows) | 73.7 (61.8), 75.7 (62.0) and 75.2 (62.7); about 70 in a real chat | +19.2%, +22.0%, +19.9% | tokens outside the list can never be written; two of 90 test questions look lost |
 | 3 experts per token | 68.4 (60.5) | +13% | fails the answer-shift rule |
 | 2 experts per token | 76.5 (60.5) | +26% | fails the answer-shift rule |
-| n-gram speculation (`llama-server --spec-type ngram-mod`) | code rewrite 133.0 (56.5), Luau edit 117.8 (57.2), JSON edit 73.4 (56.3), summary 122.2 (56.7), free essay 60.6 (59.7); with `ngram-simple` 138.5, 131.4, 82.7 | +135%, +106%, +30%, +116%, +1.5% | no quality cost where the text is unchanged; never harmful with `ngram-mod` on the official program; `ngram-simple` changed the summary text and slowed a refactor by 6% |
+| n-gram speculation (`llama-server --spec-type ngram-mod`) | code prompt, echoed 133.0 (56.5), Luau prompt, echoed 117.8 (57.2), JSON edit 73.4 (56.3), summary 122.2 (56.7), free essay 60.6 (59.7); with `ngram-simple` 138.5, 131.4, 82.7 | +135%, +106%, +30%, +116%, +1.5% | no quality cost where the text is unchanged; never harmful with `ngram-mod` on the official program; `ngram-simple` changed the summary text and slowed a refactor by 6% |
+
+#### code edits with Qwen2.5-Coder (n-gram speculation, writing speed)
+
+Each task asks for one small change in a Python file and the whole file back. `-t 4 -tb 8`, official llama.cpp b13024; "on" is `--spec-type ngram-simple --spec-ngram-simple-size-n 8 --spec-ngram-simple-size-m 128` (not the default sizes), three runs; "off" is one run. "Writing speed" leaves out the time to read the prompt ([paper 6](papers/06-qwen-coder-edit-speculation.md), [raw results](benchmarks/session2/exp_100q/confirm/results.jsonl)).
+
+| Task | 1.5B off | 1.5B on | 1.5B edit right? | 3B off | 3B on | 3B edit right? |
+|---|---|---|---|---|---|---|
+| rename a variable (prompts) | 27.7 | 137 | yes | 14.6 | 74 to 75 | yes |
+| add a last line | 27.9 | 141 to 145 | no | 14.9 | 78 | no |
+| change one number | 28.0 | 137 to 139 | no | 14.9 | 74 to 76 | yes |
+| add a first line | 27.6 | 110 to 111 | no | 14.6 | 41 to 42 | no |
+| rename a function | 21.3 | 91 to 92 | no | 12.0 | 29 | no |
+| rename a variable (order) | 21.3 | 86 to 90 | no | 12.0 | 44 | no |
+
+<sub>Two launches began with the machine more than 30% busy: the one that gave all six 1.5B "off" values (36%), and one 3B "on" launch (60%).</sub>
 
 ## hardware
 
@@ -179,13 +200,18 @@ The integrated graphics chip shares the processor's memory, which is the likely 
 
 You need Windows, a recent AVX2 processor, the llama.cpp b13024 CPU build, and the model files. Close other programs first.
 
-The scripts assume this folder layout, which is not in the repository (see `.gitignore`): `models/` for model files, `tools/llama.cpp-b13024/` for the official CPU build, `tools/src/llama.cpp-b13024/` for the unpacked source, and `.venv/` with cmake and ninja (the kernel build also needs Visual Studio 2022 Community). The scripts in [benchmarks/setup](benchmarks/setup) download the models from Hugging Face and check their SHA256.
+The scripts assume this folder layout, which is not in the repository (see `.gitignore`): `models/` for model files, `tools/llama.cpp-b13024/` for the official CPU build, `tools/src/llama.cpp-b13024/` for the unpacked source, and `.venv/` with cmake and ninja (the kernel build also needs Visual Studio 2022 Community). The scripts in [benchmarks/setup](benchmarks/setup) download most of the models from Hugging Face and check their SHA256; Llama-3.2-3B, Qwen3-4B and Qwen2.5-Coder are not covered.
 
 ```powershell
 # memory speed (build once with: cl /O2 /arch:AVX2 membw.c)
 benchmarks\membw\membw.exe --modes read --threads 3 --mib 1024 --passes 20
 
-# blocked, randomized A/B speed test of two settings (specs are declared before the run)
+# the attention kernel (needed by the next test): copy the unpacked source, patch the copy, build it
+Copy-Item -Recurse tools\src\llama.cpp-b13024 tools\src\llama.cpp-b13024-gqa
+git apply -p2 --directory=tools/src/llama.cpp-b13024-gqa patches\ggml-cpu-fa-gqa-decode.patch
+powershell benchmarks\phase3\build_gqa.ps1
+
+# blocked, randomized A/B speed test of settings (specs are declared before the run)
 python benchmarks\phase3\speed_ab.py benchmarks\phase3\spec_kernel_st.json
 
 # speed of a list of models with the same method (quick thread test, then blocked timing)
@@ -201,11 +227,8 @@ python benchmarks\phase3\kld_compare.py text
 python benchmarks\phase3\kld_compare.py base models\MODEL.gguf TAG
 python benchmarks\phase3\kld_compare.py cmp models\OTHER.gguf TAG LABEL -- --flash-attn off
 
-# the second research session's experiments (pruned and tiered head, speculation sweep, skip timing): see benchmarks\session2\README.md
-
-# the attention kernel: apply the patch to the unpacked source copy, then build it
-git apply -p2 patches\ggml-cpu-fa-gqa-decode.patch
-powershell benchmarks\phase3\build_gqa.ps1
+# the second research session's experiments (pruned and tiered head, speculation sweep, skip timing,
+# parallel requests, code edits with Qwen2.5-Coder): see benchmarks\session2\README.md
 ```
 
 ## roadmap
@@ -220,10 +243,11 @@ powershell benchmarks\phase3\build_gqa.ps1
 | Long-context speed-up by turning flash attention off | Complete; the answers move by about the noise level (at its edge) |
 | New attention kernel for long context | Built, passed every test we ran, and measured: +34% at 2048 tokens, +73% at 8192; second-model check done; answers inside the noise level (tested up to 512 tokens of context) |
 | Reading fewer bytes per token (output head, experts, neuron skip) | Measured: pruned head +19 to +22% (but it miscopies identifiers), tiered head +8%, fewer experts fail the answer-shift rule, the neuron-skip prototype is not faster ([all levers](docs/SPEED_LEVERS.md)) |
-| N-gram speculation (`llama-server`) on mixture-of-experts models | Measured on six prompts: 112 to 139 tokens/s where the answer reproduces its prompt, little or nothing elsewhere ([results](results/session2_speculation.md)); a test on edits the model really makes and draft-model speculation are not done |
+| N-gram speculation (`llama-server`) | SmallThinker, six prompts: 112 to 139 tokens/s where the answer reproduces its prompt, little or nothing on free text ([results](results/session2_speculation.md)). Qwen2.5-Coder, six edit tasks: over 100 tokens/s of writing speed on four with the 1.5B, one edit correct ([paper 6](papers/06-qwen-coder-edit-speculation.md)). Edits on ordinary source files and draft-model speculation are not tested |
+| 100 tokens/s ([page](docs/REACHING_100.md)) | Reached in total with 8 or more requests at once, and in writing speed on some copy-heavy answers; not for one ordinary chat |
 | Wider survey of recent open models, CPU only | Speed measured for nine more models, including Qwen4-35B-A3B; 30-question answer checks done for four of them, a 10-question quiz for the two biggest |
-| Models that are smart, fast, small and light together (an app or MCP server stays open) | Outlined, not started |
-| Training and fine-tuning on a CPU only ([page](docs/TRAINING_ON_CPU.md)) | Literature research done; no training run or timed yet |
+| Models that are smart, fast, small and light together (an app or MCP server stays open) | Planned, not started |
+| Training and fine-tuning on a CPU only ([page](docs/TRAINING_ON_CPU.md)) | Literature research done; nothing trained or timed yet |
 | Reproducible cross-hardware evaluation | Planned |
 
 ## papers
@@ -237,7 +261,7 @@ Plain-language write-ups of what we measured. Licensed CC BY 4.0, see [LICENSE-P
 5. [A faster attention step for long context on a CPU: our own kernel for one-token generation](papers/05-new-attention-kernel.md)
 6. [Past 100 tokens per second on a CPU with a Qwen model, for one kind of work: code edits](papers/06-qwen-coder-edit-speculation.md)
 
-Scripts are in [benchmarks](benchmarks), patches in [patches](patches), and all raw and summary results in [results](results) (start with the [index](results/README.md)).
+Scripts are in [benchmarks](benchmarks), patches in [patches](patches), and raw and summary results in [results](results) (start with the [index](results/README.md)), except the 100 tokens/s and code-edit runs, whose data is in [benchmarks/session2](benchmarks/session2).
 
 ## documentation
 
