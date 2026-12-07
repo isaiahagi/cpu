@@ -40,6 +40,11 @@ Every number in the papers comes from a file in this folder. Summaries are writt
 | [phase3_kernel_correctness.md](phase3_kernel_correctness.md) | The tests we ran on the new long-context attention kernel: llama.cpp's own flash-attention tests, a float64 comparison, and whole-model answer comparisons. Logs in [phase3_kernel_tests](phase3_kernel_tests). |
 | [phase3_fa_off_kld.md](phase3_fa_off_kld.md) | How far flash attention off moves the model's answers (at the edge of the noise level). |
 | [phase3_head_kld.md](phase3_head_kld.md) | What happens to the answers if the output head is stored with fewer bits. |
+| [phase3_head_fast2.md](phase3_head_fast2.md), [phase3_head_fast.md](phase3_head_fast.md) | Speed of the output head in 5.5 and 4.5 bits: the repeat run (used) and the first run (disturbed by other work, not used). |
+| [phase3_knobs_fast.md](phase3_knobs_fast.md) | Thread, priority and polling settings for `llama-bench`: no clear change in a short run. |
+| [phase3_quality_heads.md](phase3_quality_heads.md) | Answers on 30 questions per test with the output head in 5.5 and 4.5 bits, question by question. |
+| [phase3_quality_pruned_head.md](phase3_quality_pruned_head.md) | Answers on 30 questions per test with the pruned and the tiered output head, with a control that switches the head off. |
+| [phase3_quality_small.md](phase3_quality_small.md) | Answers of the four smaller new models on 30 questions per test. |
 | [phase3_sparsity_routing.md](phase3_sparsity_routing.md) | How many expert neurons are switched off in SmallThinker and how much neighbouring tokens reuse the same experts. |
 | [phase3_pc_noise.md](phase3_pc_noise.md) | Other programs on the PC cut the measured memory read speed by 40 to 48 percent. |
 | [phase3_st_threads.md](phase3_st_threads.md) | SmallThinker at 3, 4, 5 and 6 threads, with an empty chat and with 2048 tokens of chat (official llama.cpp, quiet PC): 4 threads gave the highest speed at an empty chat (64.5 tokens/s), 5 threads at 2048 tokens (+6 percent over 4); the file says which differences are clear. |
@@ -49,6 +54,21 @@ Every number in the papers comes from a file in this folder. Summaries are writt
 | [phase3_quality_probe.md](phase3_quality_probe.md) | A 10-question math quiz for Qwen4-35B-A3B (10 right) and Inkling 2 Mini (9 right), next to the same questions answered by the paper 2 models. |
 | [proof](proof) | Real CPU-only runs: the full log of each run, an image drawn from the log, and real screenshots of a live Qwen4-35B-A3B answer with a stats window ([how to read them](../docs/RUN_ON_CPU.md)). |
 
+## phase 3: second research session (ways to read fewer bytes per token)
+
+A second research session worked on speed levers for SmallThinker: fewer experts per token, a pruned and a tiered output head, real-prompt speed against `llama-bench`, and a replay of skipping switched-off neurons. Its pages are plain-language experiment reports with every number labelled MEASURED, CALCULATED or CLAIMED. All levers, with their costs, are summarised in [../docs/SPEED_LEVERS.md](../docs/SPEED_LEVERS.md); every file of the package is listed in [../benchmarks/session2/INDEX.md](../benchmarks/session2/INDEX.md), the scripts and build notes are in [../benchmarks/session2](../benchmarks/session2) and the patches in [../patches](../patches).
+
+| File | What it shows |
+|---|---|
+| [session2_topk.md](session2_topk.md), [session2_topk_launches.md](session2_topk_launches.md) | Three or two experts per token instead of four: faster (+13 and +26 percent) and fails the answer-shift rule. |
+| [session2_prune.md](session2_prune.md), [session2_prune_launches.md](session2_prune_launches.md) | The pruned output head (65,536 of 151,936 rows kept): +19 to +22 percent, how the kept lists were built, and the top-token coverage. |
+| [session2_tier.md](session2_tier.md), [session2_tier_launches.md](session2_tier_launches.md) | The tiered output head (65,536 exact rows and a 2-bit tail), the checks that the patch changes no number when the head is off, and the counted timing run: +8.2 percent in `llama-bench`, +5.1 percent in real text. |
+| [session2_gap.md](session2_gap.md), [session2_gap_launches.md](session2_gap_launches.md) | Speed on a real prompt against `llama-bench`, for the original and the pruned file. |
+| [session2_sparse.md](session2_sparse.md) | A replay of skipping the switched-off neurons in the expert up matrices: the row-wise skip passes its rule (calculated +5 to +6 percent), the group-of-8 skip fails. A prototype op was checked for exactness, not timed: exact against a dense op in the same layout, mean KL 0.0052 against the stock program. |
+| [session2_head.md](session2_head.md) | Offline output-head and expert studies, including the exact fallback that certified nothing. |
+| [session2_calc.md](session2_calc.md) | First-principles arithmetic of bytes per token against tokens per second. |
+| [session2_sources.md](session2_sources.md) | Third-party text sources, their licences, attribution lines, what is withheld and why, and the unapproved build-time download. |
+
 ## raw
 
-[raw](raw) holds one line per program launch (`*_launches.jsonl`), per-model quality answers (`quality_*`), memory tests (`membw_*`) and the Phase 3 measurements (`phase3_*`). Each speed line records the model, context length, thread count, every repeat, the start and end time and, in Phase 3, the whole-machine processor load just before the launch. Launches made after the Phase 3 kernel runs also record the program, the flags and the `GGML_FA_*` switches in effect; the earlier kernel runs do not (the cell names, such as `stock` and `fa0`, are in the spec file and the results table). The Phase 3 speed-test launch files are added here as each test finishes. Times in the memory files are UTC; elsewhere they are local time.
+[raw](raw) holds one line per program launch (`*_launches.jsonl`), per-model quality answers (`quality_*`, with `quality_draft_counts.json`), memory tests (`membw_*`), the Phase 3 measurements (`phase3_*`) and the second research session's data (`session2_*` folders). Each speed line records the model, context length, thread count, every repeat, the start and end time and, in Phase 3, the whole-machine processor load just before the launch. Launches made after the Phase 3 kernel runs also record the program, the flags and the `GGML_FA_*` switches in effect; the earlier kernel runs do not (the cell names, such as `stock` and `fa0`, are in the spec file and the results table). The Phase 3 speed-test launch files are added here as each test finishes. Times in the memory files are UTC; elsewhere they are local time.
