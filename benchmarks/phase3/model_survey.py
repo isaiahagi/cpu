@@ -5,7 +5,8 @@ Step 2. Writes a speed_ab spec (blocked, randomized, 3 blocks, 3 repeats per lau
 benchmarks/phase3/speed_ab.py on it. The same program, the same random-order rules and the same statistics as every other Phase 3 speed test.
 Models that cannot be loaded are reported and skipped (a model that does not run is a result too).
 
-usage: model_survey.py NAME model1.gguf[:flags] model2.gguf ...        (paths relative to the project folder; flags such as -fa 0 are optional)
+usage: model_survey.py NAME ITEM1 ITEM2 ...
+       ITEM = path.gguf[;depths=0,2048][;flags=-fa 0]     (paths relative to the project folder; slow models can be limited to depth 0 with ;depths=0)
 """
 import json, os, re, subprocess, sys
 
@@ -29,7 +30,11 @@ def main():
     name = sys.argv[1]
     cells, report = [], []
     for item in sys.argv[2:]:
-        model, _, flags = item.partition(":")
+        parts = item.split(";")
+        model = parts[0]
+        opts = dict(p.split("=", 1) for p in parts[1:] if "=" in p)
+        flags = opts.get("flags", "")
+        depths = [int(x) for x in opts["depths"].split(",")] if "depths" in opts else None
         cid = re.sub(r"[^A-Za-z0-9._-]+", "-", os.path.basename(model).replace(".gguf", ""))
         t, info = sweep(model)
         if t is None:
@@ -38,7 +43,10 @@ def main():
             continue
         report.append(f"{cid}: thread sweep tok/s {info} -> best {t}")
         print(report[-1], flush=True)
-        cells.append({"id": cid, "model": model.replace("\\", "/"), "threads": t, "args": flags.split() if flags else []})
+        cell = {"id": cid, "model": model.replace("\\", "/"), "threads": t, "args": flags.split() if flags else []}
+        if depths is not None:
+            cell["depths"] = depths
+        cells.append(cell)
     spec = {"name": name, "threads": 4, "depths": [0, 2048], "blocks": 3, "reps": 3, "n_gen": 128, "seed": 41,
             "engine": "tools/llama.cpp-b13024/llama-bench.exe", "cells": cells, "compare": []}
     sp = os.path.join(HERE, f"spec_{name}.json")

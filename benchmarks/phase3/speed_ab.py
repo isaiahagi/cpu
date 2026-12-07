@@ -72,14 +72,18 @@ def launch(cell, depth, reps):
     return json.loads(txt)[0], t0, datetime.datetime.now(), load
 
 
+def cell_depths(c):
+    return CELLS[c].get("depths", DEPTHS)  # a cell may list its own depths (slow models skip the long contexts)
+
+
 def plan(rng):
     seq = []
-    combos = [(c, d) for c in CELLS for d in DEPTHS]
+    combos = [(c, d) for c in CELLS for d in cell_depths(c)]
     for b in range(1, BLOCKS + 1):
         warm = sorted({(CELLS[c].get("engine", SPEC["engine"]), CELLS[c]["model"]) for c in CELLS})
         for eng, model in warm:
             cell = next(c for c in CELLS if CELLS[c]["model"] == model and CELLS[c].get("engine", SPEC["engine"]) == eng)
-            seq.append((b, 0, cell, max(DEPTHS), True))
+            seq.append((b, 0, cell, max(cell_depths(cell)), True))
         order = combos[:]
         rng.shuffle(order)
         for p, (c, d) in enumerate(order, 1):
