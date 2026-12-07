@@ -1,0 +1,47 @@
+# made 2026-12-06T23:33:19 on the test PC
+
+## The program used for every CPU-only run in this repository: the official llama.cpp release b13024, file llama-b13024-bin-win-cpu-x64.zip, unpacked unchanged.
+
+$ llama-server.exe --version
+version: 1.1.1-dev (build 13024, commit 2ed8d0971)
+built with Clang 22.1.8 for Windows x86_64
+
+$ llama-server.exe --list-devices
+Available devices:
+  (none)
+
+## Libraries in the program folder (names only; a graphics backend would appear here as ggml-vulkan, ggml-cuda, ggml-hip, ggml-opencl or ggml-sycl)
+
+  ggml-base.dll
+  ggml-cpu-alderlake.dll
+  ggml-cpu-cannonlake.dll
+  ggml-cpu-cascadelake.dll
+  ggml-cpu-cooperlake.dll
+  ggml-cpu-haswell.dll
+  ggml-cpu-icelake.dll
+  ggml-cpu-ivybridge.dll
+  ggml-cpu-piledriver.dll
+  ggml-cpu-sandybridge.dll
+  ggml-cpu-sapphirerapids.dll
+  ggml-cpu-skylakex.dll
+  ggml-cpu-sse42.dll
+  ggml-cpu-x64.dll
+  ggml-cpu-zen4.dll
+  ggml-rpc.dll
+  ggml.dll
+  libomp.dll
+  llama-batched-bench-impl.dll
+  llama-bench-impl.dll
+  llama-cli-impl.dll
+  llama-common.dll
+  llama-completion-impl.dll
+  llama-fit-params-impl.dll
+  llama-perplexity-impl.dll
+  llama-quantize-impl.dll
+  llama-server-impl.dll
+  llama.dll
+  mtmd.dll
+
+## The server command line of the live Qwen4 demo (benchmarks/phase3/live_demo/run_demo.ps1)
+
+llama-server.exe -m models\qwen4\Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf -t 6 -c 4096 -np 1 --port 8099 --host 127.0.0.1 --no-webui -ngl 0
