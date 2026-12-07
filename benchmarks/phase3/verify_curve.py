@@ -24,14 +24,12 @@ import datetime, json, os, random, statistics as st, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 ENG = os.path.join(ROOT, "tools", "llama.cpp-b13024", "llama-batched-bench.exe")
-MODELS = {  # name: (file, threads) threads = best count from paper 2
-    "smallthinker-4b-a0.6b-q4_0": ("SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", 4),
-    "llama3.2-3b-q4km": ("Llama-3.2-3B-Instruct-Q4_K_M.gguf", 5),
-    "qwen3-4b-q4km": ("Qwen3-4B-Instruct-Q4_K_M.gguf", 6),
-    "qwen3.5-2b-q4km": ("Qwen3.5-2B-Q4_K_M.gguf", 4),
-    "qwen3.5-4b-q4km": ("Qwen3.5-4B-Q4_K_M.gguf", 6),
-    "bonsai2-2b-q2_0": ("Ternary-Bonsai-2-2B-Q2_0.gguf", 8),
-    "bonsai2-4b-q2_0": ("Ternary-Bonsai-2-4B-Q2_0.gguf", 8),
+MODELS = {  # name: (file, threads) threads = best count from paper 2 or from the Phase 3 survey
+    "smallthinker-4b-a0.6b-q4_0": ("SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", 4),   # mixture of experts, 4 of 32 experts per token
+    "lfm2.5-8b-a1b-q4_0": ("LFM2.5-8B-A1B-Q4_0.gguf", 4),                           # mixture of experts
+    "ling-3.0-tiny-q4km": ("Ling-3.0-tiny-Q4_K_M.gguf", 6),                          # mixture of experts
+    "llama3.2-3b-q4km": ("Llama-3.2-3B-Instruct-Q4_K_M.gguf", 5),                    # dense
+    "qwen3-4b-q4km": ("Qwen3-4B-Instruct-Q4_K_M.gguf", 6),                           # dense
 }
 NS = [1, 2, 3, 4, 5, 6, 8]
 PL_LIST = [1] + NS + NS  # first 1 is the throwaway warm-up row

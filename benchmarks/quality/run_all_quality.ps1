@@ -15,7 +15,15 @@ $set = @(
   @('llama3.2-3b-q4km',          'Llama-3.2-3B-Instruct-Q4_K_M.gguf'),
   @('qwen3-4b-inst-q4km',        'Qwen3-4B-Instruct-Q4_K_M.gguf'),
   @('bonsai2-4b-q2_0',           'Ternary-Bonsai-2-4B-Q2_0.gguf'),
-  @('qwen3.5-4b-q4km',           'Qwen3.5-4B-Q4_K_M.gguf')
+  @('qwen3.5-4b-q4km',           'Qwen3.5-4B-Q4_K_M.gguf'),
+  # Phase 3 survey models (run these with -NGsm 30 -NHe 30 -NIfeval 30, the same 30 questions as in paper 2)
+  @('lfm2.5-8b-a1b-q4_0',        'LFM2.5-8B-A1B-Q4_0.gguf'),
+  @('ling-3.0-tiny-q4km',        'Ling-3.0-tiny-Q4_K_M.gguf'),
+  @('lfm3-1.7b-q4km',            'LFM3-1.7B-Q4_K_M.gguf'),
+  @('gemma-4-e2b-q4km',          'gemma-4-E2B-it-Q4_K_M.gguf'),
+  # the two large models run at about 8 to 9 tokens per second: run them with -Tasks gsm8k -NGsm 10 -Slots 1 (a small probe, not a full evaluation)
+  @('qwen4-35b-a3b-iq1s',        'qwen4\Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf'),
+  @('inkling-2-mini-iq2xxs',     'Inkling-2-Mini-UD-IQ2_XXS.gguf')
 )
 $want = if ($Models) { $Models -split ',' } else { @() }
 foreach ($m in $set) {
