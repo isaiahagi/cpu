@@ -35,17 +35,18 @@ Every number in the papers comes from a file in this folder. Summaries are writt
 |---|---|
 | [phase3_kernel_speed.md](phase3_kernel_speed.md), [phase3_kernel_st.md](phase3_kernel_st.md) | Speed of the new attention kernel on SmallThinker: old code, new kernel, flash attention off and the official build, at empty, 2048 and 8192 tokens (the second file lists every launch). |
 | [phase3_kernel_llama_speed.md](phase3_kernel_llama_speed.md), [phase3_kernel_llama.md](phase3_kernel_llama.md) | The same test on a second model, Llama 3.2 3B. |
-| [phase3_kernel_threads.md](phase3_kernel_threads.md) | The old code and the new kernel at 4, 5 and 6 threads with 2048 tokens of chat: the gain holds (+33 to +36 percent). |
+| [phase3_kernel_threads.md](phase3_kernel_threads.md) | The old code and the new kernel at 4, 5 and 6 threads with 2048 tokens of chat: the gain was 33 to 36 percent at each thread count. |
 | [phase3_kl_controls.md](phase3_kl_controls.md) | One rule applied to every answer-shift result (new kernel, flash attention off, output heads) on one common text, with thread-count controls. |
 | [phase3_kernel_correctness.md](phase3_kernel_correctness.md) | The tests we ran on the new long-context attention kernel: llama.cpp's own flash-attention tests, a float64 comparison, and whole-model answer comparisons. Logs in [phase3_kernel_tests](phase3_kernel_tests). |
 | [phase3_fa_off_kld.md](phase3_fa_off_kld.md) | How far flash attention off moves the model's answers (at the edge of the noise level). |
 | [phase3_head_kld.md](phase3_head_kld.md) | What happens to the answers if the output head is stored with fewer bits. |
 | [phase3_sparsity_routing.md](phase3_sparsity_routing.md) | How many expert neurons are switched off in SmallThinker and how much neighbouring tokens reuse the same experts. |
 | [phase3_pc_noise.md](phase3_pc_noise.md) | Other programs on the PC cut the measured memory read speed by 40 to 48 percent. |
-| [phase3_st_threads.md](phase3_st_threads.md) | SmallThinker at 3, 4, 5 and 6 threads, with an empty chat and with 2048 tokens of chat (official llama.cpp, quiet PC): 4 threads are best at an empty chat (64.5 tokens/s), 5 at 2048 tokens. |
+| [phase3_st_threads.md](phase3_st_threads.md) | SmallThinker at 3, 4, 5 and 6 threads, with an empty chat and with 2048 tokens of chat (official llama.cpp, quiet PC): 4 threads gave the highest speed at an empty chat (64.5 tokens/s), 5 threads at 2048 tokens (+6 percent over 4); the file says which differences are clear. |
 | [phase3_survey_table.md](phase3_survey_table.md), [phase3_survey.md](phase3_survey.md), [phase3_survey_thread_sweep.md](phase3_survey_thread_sweep.md) | Speed of seven models (six new ones and SmallThinker as the reference) with the same method: summary table, every launch, and the quick thread test that picked each thread count. |
 | [phase3_survey_big_table.md](phase3_survey_big_table.md), [phase3_survey_big.md](phase3_survey_big.md), [phase3_survey_big_thread_sweep.md](phase3_survey_big_thread_sweep.md) | The same for the three big models: Qwen4-35B-A3B, Inkling 2 Mini and Ternary-Bonsai-27B (empty chat only, 64 tokens, 2 repeats per launch). |
 | [phase3_survey_old_table.md](phase3_survey_old_table.md), [phase3_survey_old.md](phase3_survey_old.md), [phase3_survey_old_thread_sweep.md](phase3_survey_old_thread_sweep.md) | The eight models of paper 2 measured again on the quiet PC (empty chat, the thread counts of paper 2). |
+| [phase3_quality_probe.md](phase3_quality_probe.md) | A 10-question math quiz for Qwen4-35B-A3B (10 right) and Inkling 2 Mini (9 right), next to the same questions answered by the paper 2 models. |
 | [proof](proof) | Real CPU-only runs: the full log of each run, an image drawn from the log, and real screenshots of a live Qwen4-35B-A3B answer with a stats window ([how to read them](../docs/RUN_ON_CPU.md)). |
 
 ## raw

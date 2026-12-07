@@ -22,9 +22,13 @@ Plain-language meanings of the words used in the papers and results.
 | **flash attention** | A way to do the attention step as one combined operation. In llama.cpp on this CPU it was slower than doing it in three steps at long context for the models we tried, and a little faster with an empty chat. |
 | **kernel** | The small, heavily optimized program that does one operation (for example attention) on the processor. |
 | **prefetch** | Asking the processor to start loading the next piece of data from memory while it still works on the current piece, so it does not have to wait. |
-| **thread** | One worker running in parallel. We find that 4 to 8 threads are best on this 16-thread processor. |
+| **thread** | One worker running in parallel. On this 16-thread processor the fastest models we tested ran fastest with 4 to 8 threads (more is not better, because memory speed is the limit). |
 | **llama.cpp** | The open program we use to run models on the CPU. |
 | **GGUF** | The file format llama.cpp reads. |
+| **GB and GiB** | A GB is 1,000,000,000 bytes; a GiB is 1,073,741,824 bytes (7 percent more). File sizes on Hugging Face are in GB, and Windows shows memory in GiB, so we write both where they are compared (a 21.3 GB file is 19.8 GiB). |
+| **UD-IQ1_S, IQ2_XXS, Q4_K_M, Q2_0 (file names)** | Names of storage formats that give each weight a few bits. The smaller the number in the name, the smaller the file and the more the model is compressed; "UD" is Unsloth's prefix for its own mix of formats. We did not inspect the bit mix inside the UD files. |
+| **lookup table (in a model)** | A big table of numbers that the model only reads one row from for each token, instead of using all of it. Qwen4-35B-A3B and Gemma-4-E2B have one (from their model cards). |
+| **Vulkan** | A way for programs to use a graphics chip. Ollama can use it to run a model on the integrated graphics chip. |
 | **speculative decoding** | Guessing several tokens ahead cheaply and checking all the guesses at once. The checked text is the same as normal decoding apart from rounding. |
 | **perplexity** | How surprised a model is by a text. Lower is better. |
 | **KL divergence** | How far one model's next-word probabilities are from another's (0 means identical). We use it to see if a change alters the answers. |
