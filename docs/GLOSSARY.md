@@ -5,11 +5,11 @@ Plain-language meanings of the words used in the papers and results.
 | Word | Meaning |
 |---|---|
 | **token** | A piece of text, about three quarters of a word. Models read and write tokens. |
-| **tokens per second (tok/s)** | How many tokens the model writes each second. 40 to 50 feels like fast typing. |
-| **decode** | Writing the answer one token at a time. This is the part we measure. (Reading the prompt is "prefill".) |
+| **tokens per second (tok/s)** | How many tokens the model writes each second. People read at about 5 tokens per second, so 40 to 50 is roughly 8 to 10 times faster than reading. |
+| **decode** | Writing the answer one token at a time. This is the main speed we measure. (Reading the prompt is "prefill"; we measure that too, but less.) |
 | **context / chat length** | How much earlier text the model has in view. "2048 tokens of context" is about 1500 words. |
 | **weights** | The numbers inside the model that were learned in training. Their total size is the size of the model file. |
-| **memory bandwidth** | How many gigabytes per second the processor can read from RAM. Writing one token means reading the weights it needs, so this sets the speed. |
+| **memory bandwidth** | How many gigabytes per second the processor can read from RAM. Writing one token means reading the weights it needs, so this sets the speed ceiling. |
 | **quantization (4-bit, Q4_K_M, ...)** | Storing each weight with fewer bits so the file is smaller and faster to read. Fewer bits can cost quality. |
 | **dense model** | A model that uses all of its weights for every token. |
 | **mixture of experts (MoE)** | A model made of many small expert blocks. For each token it uses only a few of them (SmallThinker uses 4 of 32), so it reads far fewer bytes per token than its file size suggests. |
@@ -18,14 +18,16 @@ Plain-language meanings of the words used in the papers and results.
 | **attention** | The step where the model looks back at all earlier tokens. It gets slower as the chat gets longer. |
 | **KV cache** | The memory where the model keeps what it needs from earlier tokens for the attention step. |
 | **grouped-query attention (GQA)** | Several query heads share one stored key and value head, which makes the KV cache smaller. SmallThinker has 12 query heads sharing 2. |
-| **flash attention** | A way to do the attention step as one combined operation. In llama.cpp on this CPU it turned out slower than doing it in three steps. |
+| **flash attention** | A way to do the attention step as one combined operation. In llama.cpp on this CPU it was slower than doing it in three steps at long context for the models we tried, and a little faster with an empty chat. |
 | **kernel** | The small, heavily optimized program that does one operation (for example attention) on the processor. |
 | **thread** | One worker running in parallel. We find that 4 to 8 threads are best on this 16-thread processor. |
 | **llama.cpp** | The open program we use to run models on the CPU. |
 | **GGUF** | The file format llama.cpp reads. |
-| **speculative decoding** | Guessing several tokens ahead cheaply and checking all the guesses at once. The checked text is the same as normal decoding. |
+| **speculative decoding** | Guessing several tokens ahead cheaply and checking all the guesses at once. The checked text is the same as normal decoding apart from rounding. |
 | **perplexity** | How surprised a model is by a text. Lower is better. |
 | **KL divergence** | How far one model's next-word probabilities are from another's (0 means identical). We use it to see if a change alters the answers. |
 | **top word agreement** | How often two versions of a model pick the same most likely next word. |
 | **blocked, randomized test** | A timing test where each setting is run in every block in a random order, so slow drifts do not favour one setting. |
+| **Welch interval** | A range that probably contains the true difference between two groups of measurements. If it does not contain zero, the difference is probably real. |
+| **rank test (exact Mann-Whitney)** | A check of whether one group of measurements is systematically higher than another, using only their order. |
 | **MEASURED / CALCULATED / CLAIMED** | We ran it / arithmetic from measured numbers / someone else says so and we did not check. |
