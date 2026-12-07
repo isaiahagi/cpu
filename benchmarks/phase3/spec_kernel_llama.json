@@ -1,0 +1,16 @@
+{
+  "name": "kernel_llama",
+  "threads": 5,
+  "depths": [0, 2048],
+  "blocks": 4,
+  "reps": 3,
+  "n_gen": 128,
+  "seed": 22,
+  "engine": "tools/build/gqa/bin/llama-bench.exe",
+  "cells": [
+    {"id": "stock", "model": "models/Llama-3.2-3B-Instruct-Q4_K_M.gguf", "env": {"GGML_FA_GQA": "0"}},
+    {"id": "gqa", "model": "models/Llama-3.2-3B-Instruct-Q4_K_M.gguf", "env": {"GGML_FA_GQA": "1"}},
+    {"id": "fa0", "model": "models/Llama-3.2-3B-Instruct-Q4_K_M.gguf", "args": ["-fa", "0"], "env": {"GGML_FA_GQA": "0"}}
+  ],
+  "compare": [["stock", "gqa"], ["fa0", "gqa"], ["stock", "fa0"]]
+}

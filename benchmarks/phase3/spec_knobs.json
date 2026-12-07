@@ -1,0 +1,19 @@
+{
+  "name": "knobs",
+  "threads": 4,
+  "depths": [0, 2048],
+  "blocks": 5,
+  "reps": 3,
+  "n_gen": 128,
+  "seed": 12,
+  "engine": "tools/llama.cpp-b13024/llama-bench.exe",
+  "cells": [
+    {"id": "base", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf"},
+    {"id": "poll100", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", "args": ["--poll", "100"]},
+    {"id": "poll0", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", "args": ["--poll", "0"]},
+    {"id": "prio2", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", "args": ["--prio", "2"]},
+    {"id": "pin-even", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", "args": ["-C", "0x55", "--cpu-strict", "1"]},
+    {"id": "pin+prio2+poll100", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", "args": ["-C", "0x55", "--cpu-strict", "1", "--prio", "2", "--poll", "100"]}
+  ],
+  "compare": [["base", "poll100"], ["base", "poll0"], ["base", "prio2"], ["base", "pin-even"], ["base", "pin+prio2+poll100"]]
+}

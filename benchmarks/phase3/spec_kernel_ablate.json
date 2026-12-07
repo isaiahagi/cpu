@@ -1,0 +1,16 @@
+{
+  "name": "kernel_ablate",
+  "threads": 4,
+  "depths": [2048, 8192],
+  "blocks": 4,
+  "reps": 3,
+  "n_gen": 128,
+  "seed": 23,
+  "engine": "tools/build/gqa/bin/llama-bench.exe",
+  "cells": [
+    {"id": "gqa", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", "env": {"GGML_FA_GQA": "1"}},
+    {"id": "gqa-novalid", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", "env": {"GGML_FA_GQA": "1", "GGML_FA_GQA_VALID": "0"}},
+    {"id": "gqa-nopf", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", "env": {"GGML_FA_GQA": "1", "GGML_FA_GQA_PF": "0"}}
+  ],
+  "compare": [["gqa", "gqa-novalid"], ["gqa", "gqa-nopf"]]
+}
