@@ -1,0 +1,44 @@
+# results
+
+Every number in the papers comes from a file in this folder. Summaries are written for people; the raw data they were made from is in [raw](raw). Files are listed in the order of the project phases.
+
+## environment and method
+
+| File | What it shows |
+|---|---|
+| [environment.md](environment.md) | The test computer (processor, memory, power plan) and what else was running when the project started. |
+| [build_info.md](build_info.md) | The exact llama.cpp source, compiler and flags of our self-built test programs. |
+| [parity_gate.md](parity_gate.md) | Check that our self-built program runs within 5 percent of the official llama.cpp build, so the two can be compared. |
+
+## phase 1: memory speed and eight models (papers 1 and 2)
+
+| File | What it shows |
+|---|---|
+| [membw_summary.md](membw_summary.md) | How fast the processor can read memory with 1 to 16 threads (best: about 41.7 GB/s). |
+| [speed_stats.md](speed_stats.md), [speed_stats.csv](speed_stats.csv), [summary.csv](summary.csv) | Tokens per second for the eight models at many thread counts and context lengths. |
+| [quality_summary_n30.md](quality_summary_n30.md) | Scores of the eight models on the first 30 questions of GSM8K, HumanEval and IFEval. |
+
+## phase 2: long context (papers 3 and 4)
+
+| File | What it shows |
+|---|---|
+| [opprof_summary.md](opprof_summary.md) | Time per operation inside one generated token (empty context, 2048 and 8192 tokens). The attention step is where the added time goes. |
+| [context_probe.md](context_probe.md) | Speed against context length for three models. |
+| [fa_confirmation.md](fa_confirmation.md), [phase2_ctx_test.md](phase2_ctx_test.md) | Flash attention on against off, blocked and randomized. |
+| [phase2_thread_test.md](phase2_thread_test.md) | Whether more threads remove the extra time at long context. |
+| [phase2_generalize.md](phase2_generalize.md) | Flash attention off on two other models. |
+| [phase2_accuracy_fa0.md](phase2_accuracy_fa0.md) | Question-level answers with flash attention on and off. |
+
+## phase 3: new kernel, quality checks and the model survey
+
+| File | What it shows |
+|---|---|
+| [phase3_kernel_correctness.md](phase3_kernel_correctness.md) | Proof that the new long-context attention kernel is correct: 6218 of 6218 library tests, a float64 comparison, and whole-model answer comparisons. Logs in [phase3_kernel_tests](phase3_kernel_tests). |
+| [phase3_fa_off_kld.md](phase3_fa_off_kld.md) | How far flash attention off moves the model's answers (the same as changing the thread count). |
+| [phase3_head_kld.md](phase3_head_kld.md) | What happens to the answers if the output head is stored with fewer bits. |
+| [phase3_sparsity_routing.md](phase3_sparsity_routing.md) | How many expert neurons are switched off in SmallThinker and how much neighbouring tokens reuse the same experts. |
+| [phase3_pc_noise.md](phase3_pc_noise.md) | Other programs on the PC cut the memory read speed by about 40 percent. |
+
+## raw
+
+[raw](raw) holds one line per program launch (`*_launches.jsonl`), per-model quality answers (`quality_*`), memory tests (`membw_*`) and the Phase 3 measurements (`phase3_*`). Each speed line records the program, model, flags, context length, thread count, every repeat, the start and end time and, in Phase 3, the whole-machine processor load just before the launch. Times in the memory files are UTC; elsewhere they are local time.
