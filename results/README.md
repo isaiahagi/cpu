@@ -37,11 +37,11 @@ Every number in the papers comes from a file in this folder. Summaries are writt
 | [phase3_kernel_llama_speed.md](phase3_kernel_llama_speed.md), [phase3_kernel_llama.md](phase3_kernel_llama.md) | The same test on a second model, Llama 3.2 3B. |
 | [phase3_kl_controls.md](phase3_kl_controls.md) | One rule applied to every answer-shift result (new kernel, flash attention off, output heads) on one common text, with thread-count controls. |
 | [phase3_kernel_correctness.md](phase3_kernel_correctness.md) | The tests we ran on the new long-context attention kernel: llama.cpp's own flash-attention tests, a float64 comparison, and whole-model answer comparisons. Logs in [phase3_kernel_tests](phase3_kernel_tests). |
-| [phase3_fa_off_kld.md](phase3_fa_off_kld.md) | How far flash attention off moves the model's answers (slightly more than the noise level). |
+| [phase3_fa_off_kld.md](phase3_fa_off_kld.md) | How far flash attention off moves the model's answers (at the edge of the noise level). |
 | [phase3_head_kld.md](phase3_head_kld.md) | What happens to the answers if the output head is stored with fewer bits. |
 | [phase3_sparsity_routing.md](phase3_sparsity_routing.md) | How many expert neurons are switched off in SmallThinker and how much neighbouring tokens reuse the same experts. |
 | [phase3_pc_noise.md](phase3_pc_noise.md) | Other programs on the PC cut the measured memory read speed by 40 to 48 percent. |
 
 ## raw
 
-[raw](raw) holds one line per program launch (`*_launches.jsonl`), per-model quality answers (`quality_*`), memory tests (`membw_*`) and the Phase 3 measurements (`phase3_*`). Each speed line records the program, model, flags, context length, thread count, every repeat, the start and end time and, in Phase 3, the whole-machine processor load just before the launch. The Phase 3 speed-test launch files are added here as each test finishes. Times in the memory files are UTC; elsewhere they are local time.
+[raw](raw) holds one line per program launch (`*_launches.jsonl`), per-model quality answers (`quality_*`), memory tests (`membw_*`) and the Phase 3 measurements (`phase3_*`). Each speed line records the model, context length, thread count, every repeat, the start and end time and, in Phase 3, the whole-machine processor load just before the launch. Launches made after the Phase 3 kernel runs also record the program, the flags and the `GGML_FA_*` switches in effect; the earlier kernel runs do not (the cell names, such as `stock` and `fa0`, are in the spec file and the results table). The Phase 3 speed-test launch files are added here as each test finishes. Times in the memory files are UTC; elsewhere they are local time.
