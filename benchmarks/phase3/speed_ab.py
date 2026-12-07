@@ -69,7 +69,8 @@ def launch(cell, depth, reps):
         txt, err = fo.read(), fe.read()
         if r.returncode != 0 or not txt.strip():
             raise SystemExit(f"launch failed ({cell}, depth {depth}, code {r.returncode}): {err[-600:]}")
-    return json.loads(txt)[0], t0, datetime.datetime.now(), load
+    # the effective GGML_FA_* switches (from the cell, or inherited from the parent shell) are recorded with every launch, so they show in the data
+    return json.loads(txt)[0], t0, datetime.datetime.now(), load, {k: v for k, v in sorted(env.items()) if k.startswith("GGML_FA")}
 
 
 def cell_depths(c):
@@ -103,10 +104,11 @@ if MODE == "run":
     seqn = 0
     with open(OUT, "a", encoding="utf-8") as f:
         for (b, pos, cell, depth, warm) in plan(rng):
-            j, t0, t1, load = launch(cell, depth, 1 if warm else REPS)
+            j, t0, t1, load, fa_env = launch(cell, depth, 1 if warm else REPS)
             seqn += 1
             sm = j["samples_ts"]
             f.write(json.dumps({"run_id": RUN_ID, "seq": seqn, "block": b, "position": pos, "warmup": warm, "cell": cell, "depth": depth, "threads": CELLS[cell].get("threads", THREADS),
+                                "engine": CELLS[cell].get("engine", SPEC["engine"]), "args": CELLS[cell].get("args", []), "fa_env": fa_env,
                                 "start": t0.isoformat(timespec="seconds"), "end": t1.isoformat(timespec="seconds"), "cpu_load_before": load,
                                 "flash_attn": j.get("flash_attn"), "type_k": j.get("type_k"), "type_v": j.get("type_v"), "n_depth": j.get("n_depth"), "n_threads": j.get("n_threads"),
                                 "build_commit": j.get("build_commit"), "model_filename": os.path.basename(j.get("model_filename", "")), "samples": sm,
@@ -141,7 +143,7 @@ loads = [r["cpu_load_before"] for r in meas if r.get("cpu_load_before") is not N
 if loads:
     md.append(f"\nCPU load of the whole machine just before each measured launch (percent): median {st.median(loads):.0f}, max {max(loads):.0f}. Launches with load above 30: {[r['seq'] for r in meas if (r.get('cpu_load_before') or 0) > 30] or 'none'}.")
 bad = [r["seq"] for r in rows if r["n_depth"] != r["depth"] or r["n_threads"] != r["threads"]]
-md.append(f"Flag check: launches whose reported depth or thread count did not match the request: {bad if bad else 'none'}. flash_attn values seen: {sorted({str(r['flash_attn']) for r in rows})}. build_commit seen: {', '.join(sorted({str(r['build_commit']) for r in rows}))}.\n")
+md.append(f"Flag check: launches whose reported depth or thread count did not match the request: {bad if bad else 'none'}. flash_attn values seen: {sorted({str(r['flash_attn']) for r in rows})}. build_commit seen: {', '.join(sorted({str(r['build_commit']) for r in rows}))}. GGML_FA_* switches in effect (per launch, as recorded): {sorted({json.dumps(r.get('fa_env', 'not recorded'), sort_keys=True) for r in rows})}.\n")
 md += ["### Every launch (warm-ups marked)\n", "| seq | block | pos | warmup | cell | depth | start | repeats | median | load |", "|---|---|---|---|---|---|---|---|---|---|"]
 for r in rows:
     md.append(f"| {r['seq']} | {r['block']} | {r['position']} | {'yes' if r['warmup'] else ''} | {r['cell']} | {r['depth']} | {r['start']} | {', '.join(f'{x:.1f}' for x in r['samples'])} | {r['median']:.2f} | {r.get('cpu_load_before')} |")
