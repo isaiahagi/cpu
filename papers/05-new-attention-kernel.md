@@ -8,7 +8,7 @@ Date: December 2026
 
 Paper 3 found that the slowdown at longer context is almost all in one step, the attention step. That step read memory at about 7 GB/s, while the steps that read the model weights ran at 36 to 38 GB/s. Paper 4 showed that turning flash attention off helps, but it only swaps one slow code path for another. Here we wrote our own attention kernel for one-token generation. It converts each stored key and value row once and uses it for all the query heads that share it. It works on blocks of 16 tokens, prefetches the next block, and gives the threads only the cached tokens that are in use. We checked it with llama.cpp's own tests and a float64 comparison of our own, then measured its speed in a blocked, randomized test on a quiet machine.
 
-SmallThinker-4B-A0.6B went from 38.8 to 52.0 tokens per second with 2048 tokens of context (34 percent faster, interval 22 to 46 percent) and from 18.9 to 32.8 with 8192 tokens (73 percent faster, interval 58 to 89 percent). With an empty context there was no clear change (61.7 to 63.4). Against the unmodified official build, which was 4 and 13 percent faster than our own build's old code at 2048 and 8192 tokens, the new kernel is 1.29 and 1.53 times as fast. Against turning flash attention off, it was 17 percent faster at 8192 tokens (clear) and about 10 percent faster at 2048 tokens (not clear). By our calculation the attention step now reads the cache at about 18 to 20 GB/s instead of about 7. For Llama 3.2 3B, which has a smaller sharing ratio, the gain at 2048 tokens was 15.5 percent (interval 13.3 to 17.8 percent), about the same as turning flash attention off. In a test with contexts of up to 512 tokens, the model's answers moved by no more than they move when the old code runs with a different thread count. The mean KL divergence was 0.0042 to 0.0045 for the new kernel and 0.0045 to 0.0046 for the thread-count controls, so the new kernel is inside the noise level of this model. Flash attention off was at the edge of it (0.0053). At 2048 tokens SmallThinker now reaches our goal of 40 to 50 or more tokens per second (turning flash attention off had already reached it), and at 8192 tokens it writes 33.
+SmallThinker-4B-A0.6B went from 38.8 to 52.0 tokens per second with 2048 tokens of context (34 percent faster, interval 22 to 46 percent) and from 18.9 to 32.8 with 8192 tokens (73 percent faster, interval 58 to 89 percent). With an empty context there was no clear change (61.7 to 63.4). Against the unmodified official build, which was 4 and 13 percent faster than our own build's old code at 2048 and 8192 tokens, the new kernel is 1.29 and 1.53 times as fast. Against turning flash attention off, it was 17 percent faster at 8192 tokens (clear) and about 10 percent faster at 2048 tokens (not clear). By our calculation the attention step now reads the cache at about 18 to 20 GB/s instead of about 7. For Llama 3.2 3B, which has a smaller sharing ratio, the gain at 2048 tokens was 15.5 percent (interval 13.3 to 17.8 percent), about the same as turning flash attention off. In a repeat at 2048 tokens the gain over the old code was 33 to 36 percent with 4, 5 and 6 threads. In a test with contexts of up to 512 tokens, the model's answers moved by no more than they move when the old code runs with a different thread count. The mean KL divergence was 0.0042 to 0.0045 for the new kernel and 0.0045 to 0.0046 for the thread-count controls, so the new kernel is inside the noise level of this model. Flash attention off was at the edge of it (0.0053). At 2048 tokens SmallThinker now reaches our goal of 40 to 50 or more tokens per second (turning flash attention off had already reached it), and at 8192 tokens it writes 33.
 
 ## 1. Introduction
 
@@ -94,7 +94,7 @@ The step is still at about half the 37 GB/s of the weight steps. If it reached t
 
 ### 5.4 Another model
 
-We repeated the test with Llama 3.2 3B (Q4_K_M, 5 threads), which has 24 query heads and 8 stored heads, so 3 query heads share each stored head instead of 6. The method and program were the same, with an empty context and 2048 tokens (8192 tokens was not run because the model reads its prompt too slowly). The load of the whole machine was at most 12 percent.
+We repeated the test with Llama 3.2 3B (Q4_K_M, 5 threads), which has 24 query heads and 8 stored heads, so 3 query heads share each stored head instead of 6. The method and program were the same, with an empty context and 2048 tokens (8192 tokens was not run because the model reads its prompt too slowly). The load of the whole machine was at most 12 percent. The results are in Table 2.
 
 **Table 2. Llama 3.2 3B, tokens per second.** The columns mean the same as in Table 1.
 
@@ -113,7 +113,7 @@ The attention step got 1.9 times faster in Llama against 2.9 times in SmallThink
 
 We measured how far the model's next-token probabilities move with KL divergence (0 means identical). The text was one common text of 12,288 tokens in 24 pieces of 512 tokens. We ran one token per batch, in one program, against a reference that is the old code with 8 threads. The two controls run the old code with 4 and 3 threads, which only changes the order in which partial sums are added.
 
-We judged every change by one rule (`results/phase3_kl_controls.md`). A change is inside the noise level if its mean KL is not above the larger control mean plus two standard errors (0.00508) and its median is not above 1.5 times the larger control median (0.00187). We wrote this rule down after we had seen the results of all the rows it judges, except the final head rows. The flash-attention-off result was already known when we picked the two thresholds. So it is one yardstick applied the same way to every row, not a rule fixed before the data.
+We judged every change by one rule (`results/phase3_kl_controls.md`). A change is inside the noise level if its mean KL is not above the larger control mean plus two standard errors (0.00508) and its median is not above 1.5 times the larger control median (0.00187). We wrote this rule down after we had seen the results of all the rows it judges, except the final head rows. The flash-attention-off result was already known when we picked the two thresholds. So it is one yardstick applied the same way to every row, not a rule fixed before the data. Table 3 shows the results.
 
 **Table 3. Answer shift on the common text.**
 
@@ -141,9 +141,17 @@ Flash attention off is at the edge of the noise level. Its mean (0.00526) is sli
 | 2048 tokens | 38.4 | 48.1 | 52.0 |
 | 8192 tokens | about 18 | 29.2 | 32.8 |
 
-The numbers come from different runs and different machine conditions. Papers 2 and 4 did not record the machine load, so other programs may have been running, and Paper 5 was measured on a quiet machine. Table 4 also mixes the official build with our own build. So differences of a few percent between columns should not be read as results. The large gains at 2048 and 8192 tokens are inside the same-run comparison in Table 1.
+Table 4 puts the three papers side by side. The numbers come from different runs and different machine conditions. Papers 2 and 4 did not record the machine load, so other programs may have been running, and Paper 5 was measured on a quiet machine. Table 4 also mixes the official build with our own build. So differences of a few percent between columns should not be read as results. The large gains at 2048 and 8192 tokens are inside the same-run comparison in Table 1.
 
 Turning flash attention off had already brought SmallThinker inside the goal at 2048 tokens (48.1 in Paper 4, 47.4 in this run). The new kernel's 52.0 is above the top of the 40 to 50 range.
+
+### 5.7 Other thread counts
+
+All the speed results above use 4 threads. We repeated the old-against-new comparison at 2048 tokens with 5 and 6 threads, in a separate run with 4 launches per setting and the same rules. The comparisons were declared in `benchmarks/phase3/spec_kernel_threads.json` before the run, and the results are in `results/phase3_kernel_threads.md`.
+
+The new kernel was clearly faster than the old code at all three thread counts. At 4 threads it was 35.5 percent faster (38.0 to 51.5 tokens per second), at 5 threads 32.7 percent (39.3 to 52.1) and at 6 threads 33.8 percent (37.6 to 50.3). The speed of the new kernel did not differ clearly between thread counts (5 against 4 threads: +1.1 percent, interval -6.3 to +8.6 percent; 6 against 4: -2.3 percent, interval -9.6 to +5.0 percent). The old code did not differ clearly either (5 against 4 threads: +3.3 percent, interval -0.2 to +6.8 percent).
+
+With the unmodified official binary, 5 threads were 6 percent faster than 4 at 2048 tokens in a separate test, and 4 threads were best with an empty context (64.5 tokens per second, `results/phase3_st_threads.md`). So the best thread count depends on the context length for the old code. For the new kernel we cannot tell the counts apart at 2048 tokens. This repeat covers one model and 2048 tokens only. It did not cover 8192 tokens.
 
 ## 6. Discussion
 
@@ -153,7 +161,7 @@ The attention step is still only at about half the speed of the weight steps. Pa
 
 ## 7. Limits
 
-- The main result is for one model, one thread count and one machine. The second model (5.4) was tested at 2048 tokens only.
+- The main result is for one model and one machine, at 4 threads. The comparison at 2048 tokens was repeated at 5 and 6 threads (5.7). The second model (5.4) was tested at 2048 tokens only.
 - `llama-bench` feeds made-up tokens and does not run the sampling step. For a mixture-of-experts model, made-up tokens can change which experts are used, so real chat speed can differ (it can be a little lower).
 - The kernel applies only to one-token generation with a 16-bit cache, at least 512 cache positions, at most 8 query heads per stored head, and no ALiBi (a position bias that some models add to the attention scores), soft-capping (a limit on the size of the scores) or bias tensors. The 512 is counted after the cache is padded to a multiple of 256, so in practice the kernel starts at about 257 positions in use. Everything else runs the old code. Checking several guessed tokens at once (speculative decoding) still uses the slow path.
 - In `llama-server` with automatic parallel slots, the cache layout turns off the one-token path (Paper 4). The new kernel sits inside that path, so it would not run there either. This is the main practical limit for chat use, and we have not tested a way around it.
@@ -169,7 +177,7 @@ What we cannot say yet:
 - That the new kernel speeds up chat in `llama-server`.
 - That the answers stay inside the noise level at contexts above 512 tokens, or that the noise level itself is well measured.
 - Why the attention step is still at half the speed of the weight steps.
-- That the gain holds at other thread counts, on other machines, or with real text.
+- That the gain holds on other machines, at 8192 tokens with other thread counts, or with real text.
 
 ## 8. What to do next
 
