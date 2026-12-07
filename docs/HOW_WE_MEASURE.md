@@ -17,7 +17,7 @@ Speed numbers are easy to get wrong. This page lists the rules we followed for t
 
 ## Known exceptions
 
-A few things in this repository are not backed by a file you can re-run: the conditions in the memory-noise note were written down by hand, the full log of the 6218-case backend test is not published (only its summary), and the text used for the small whole-model kernel check was not recorded. The notes that use them say so, and a larger, recorded repeat is planned.
+A few things in this repository are not backed by a file you can re-run: the conditions in the memory-noise note were written down by hand, the full log of the 6218-case backend test is not published (only its summary), and the text of the first, small whole-model kernel check was not recorded (the final answer-shift tests use a recorded text). The notes that use them say so, and a larger, recorded repeat is planned.
 
 ## Tools
 
@@ -36,7 +36,7 @@ A few things in this repository are not backed by a file you can re-run: the con
 
 - **Background programs.** See rule 1.
 - **Unblocked order.** In an early test all runs of one setting came first and the other setting second. The result depended on the order. Rule 4 fixes it.
-- **The answers of a mixture-of-experts model move for small reasons.** In one small test, running SmallThinker's old attention code with 3 threads instead of 4 moved its answers by a KL divergence of about 0.0056. The likely reason (not yet tested) is that SmallThinker picks 4 of 32 experts per token and a tiny rounding difference can change a close choice. If that is right, a change is only worth worrying about if it moves the answers clearly more than that. We are repeating the test on one common text to find out how big the noise really is.
+- **The answers of a mixture-of-experts model move for small reasons.** Running SmallThinker's old attention code with 4 or 3 threads instead of 8 moved its answers by a KL divergence of about 0.0045 on our common text (two controls). The likely reason (not yet tested) is that SmallThinker picks 4 of 32 experts per token and a tiny rounding difference can change a close choice. We therefore judge every change that could alter the answers by the same rule against these controls ([phase3_kl_controls.md](../results/phase3_kl_controls.md)); the rule was chosen after seeing the controls, and the noise level rests on only two of them.
 - **`llama-bench` does not sample.** It feeds random next tokens and skips the step that picks the next word (read in the llama.cpp source). Real chat speed can be a little lower than the benchmark speed. We have not measured that gap yet.
 - **Model files that load but print nonsense.** One community ternary file ran fast and wrote garbage. A speed number for such a file means nothing, so every model gets at least a short quality check.
 - **Calculated numbers that sound measured.** We write "calculated" next to every number that is arithmetic, because a calculated ceiling is not a result.
