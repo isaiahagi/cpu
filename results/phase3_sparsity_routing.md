@@ -1,12 +1,12 @@
-﻿### Phase 3: how many SmallThinker expert neurons are switched off, and how alike are neighbouring tokens' experts (measured)
+### Phase 3: how many SmallThinker expert neurons are switched off, and how alike are neighbouring tokens' experts (measured)
 
-Tool: benchmarks/phase3/sparsity_meter.cpp (built against the unmodified self-built llama.cpp b13024; it only reads tensors through the evaluation callback and changes nothing). Model: SmallThinker-4B-A0.6B Q4_0. Text: 12288 tokens from a mix of GSM8K questions and answers, IFEval prompts, HumanEval code and our own documents, processed in 24 independent 512-token pieces. Raw output: results/raw/phase3_sparsity_smallthinker.txt.
+Tool: `benchmarks/phase3/sparsity_meter.cpp`. It runs the unmodified self-built llama.cpp b13024 over real text and reads, through llama.cpp's per-operation callback, the values inside the model. It changes nothing in the model. Model: SmallThinker-4B-A0.6B Q4_0. Text: 12288 tokens from a mix of GSM8K questions and answers, IFEval prompts, HumanEval code and our own documents, processed in 24 independent 512-token pieces. Raw output: `results/raw/phase3_sparsity_smallthinker.txt`.
 
-What it counts. SmallThinker uses a ReLU gate in every expert (ReGLU). A neuron whose gate value is zero or below contributes exactly zero, so in principle its up and down weights need not be read. "share_gate_le0" is the share of such neurons among the 768 neurons of each of the 4 experts used per token. The two block columns say how often a whole group of 32 (or 8) neighbouring neurons is switched off together (the weights are stored in blocks of 32 neurons per output row, and the fast CPU kernel interleaves 8 neurons).
+**Switched-off neurons.** Every expert in SmallThinker has a ReLU gate (a "ReGLU" layer). A neuron whose gate value is zero or below contributes exactly zero, so in principle its weights need not be read. `share_gate_le0` is the share of such neurons among the 768 neurons of each of the 4 experts used per token. The two block columns say how often a whole group of 32 (or 8) neighbouring neurons is switched off together.
 
-Routing. For every window of k neighbouring tokens (inside one 512-token piece) we count how many different experts the window uses in one layer, and how many of the 4 experts two neighbouring tokens share. By chance two tokens would share 4 x 4 / 32 = 0.5 experts, and k tokens would use 32 x (1 - (28/32)^k) different experts (7.5, 13.2 and 21.0 for k = 2, 4, 8).
+**Expert reuse.** For every window of k neighbouring tokens (inside one 512-token piece) we count how many different experts the window uses in one layer, and how many of the 4 experts two neighbouring tokens share. By chance two tokens would share 4 x 4 / 32 = 0.5 experts, and k tokens would use 32 x (1 - (28/32)^k) different experts (7.5, 13.2 and 21.0 for k = 2, 4, 8).
 
-`
+~~~
 SPARSITY_METER_RESULT
 pieces 24, tokens 12288, layers 32, experts used per token 4, neurons per expert 768
 layer, share_gate_le0, share_32blocks_all0, share_8blocks_all0
@@ -49,10 +49,10 @@ distinct experts in 4 consecutive tokens: mean over layers 10.648 (one token use
 distinct experts in 8 consecutive tokens: mean over layers 15.884 (one token uses 4)
 experts shared by two neighbouring tokens: mean 1.380 of 4
 
-`
+~~~
 
 Reading the numbers (CALCULATED from the measurements above):
-- On average 76 percent of the expert neurons are off (the paper reports a median above 60 percent). It is much higher in the first layers (98 percent in layer 0) than in the middle layers (about 60 percent in layers 12 to 17).
-- Whole 32-neuron blocks are off only 11 percent of the time on average (82 percent in layer 0, under 1 percent in layers 12 to 17), and 8-neuron groups 33 percent of the time. So skipping weights in the stock block layout would save little traffic; skipping would need a layout that stores one neuron per row.
+- On average 76 percent of the expert neurons are off. The SmallThinker paper (arXiv 2507.20984) reports a median above 60 percent (CLAIMED, not checked by us). It is much higher in the first layers (98 percent in layer 0) than in the middle layers (about 60 percent in layers 12 to 17).
+- How the weights are laid out matters for what can be skipped. The gate and up matrices have one row per neuron, so a switched-off neuron means a whole row that need not be read (the fast CPU kernel interleaves groups of 8 neurons, so skipping works in groups of 8). The down matrix has one row per output value and its 32-weight blocks run along the neuron axis, so a switched-off neuron leaves holes inside every row. For the down matrix a block can only be skipped if all 32 of its neurons are off. That happens 11 percent of the time on average (82 percent in layer 0, under 1 percent in layers 12 to 17); groups of 8 neurons are all off 33 percent of the time. The numbers in the block columns therefore describe the down matrix and the interleaved up and gate rows.
 - Neighbouring tokens share 1.38 of 4 experts, almost three times the 0.5 expected by chance. Windows of 2, 4 and 8 tokens use 6.6, 10.6 and 15.9 different experts, against 7.5, 13.2 and 21.0 if routing were independent. So checking several tokens at once reads fewer new expert bytes than the independent-routing estimate: expert bytes x1.66, x2.66, x3.97 for k = 2, 4, 8.
-- Bytes read per token are about 545 MB, of which 255 MB are experts (85 MB each for gate, up and down). With about 76 percent of neurons off, up to 0.76 x 170 = 129 MB could be skipped (CALCULATED upper bound, 24 percent of the traffic). Up rows can be skipped exactly (the stock layout has one neuron per row, but the fast kernel interleaves groups of 8). Down columns cannot be skipped without storing the down weights neuron by neuron, which changes the 32-weight quantization groups, so that part would not be exact.
+- Bytes read per token are about 545 MB, of which 255 MB are experts (85 MB each for gate, up and down). With 76 percent of neurons off, the up matrix could skip about 0.76 x 85 = 65 MB (one row per neuron, so this is possible in principle, with the interleave limit above). Skipping the same neurons in the down matrix would save another 65 MB, but only with a layout that stores one neuron per row, and changing the layout changes which 32 weights share a quantization scale, so that part would not be exact. Together that is up to 129 MB, 24 percent of the traffic, as an upper bound; the exact part is about half of it.
