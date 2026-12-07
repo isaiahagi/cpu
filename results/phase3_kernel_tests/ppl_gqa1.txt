@@ -1,0 +1,19 @@
+﻿.\llama-perplexity.exe : 0.00.813.551 W load: control-looking token: 128247 '</s>' was not control-type; this is 
+probably a bug in the model. its type will be overridden
+At line:2 char:48
++ ... _FA_GQA=$g; .\llama-perplexity.exe -m ..\..\..\..\models\SmallThinker ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.00.813.551 W ...l be overridden:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+0.04.273.001 I cmn          init: llama threadpool init, n_threads = 4
+0.04.344.142 I 
+0.04.344.210 I system_info: n_threads = 4 (n_threads_batch = 4) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 
+| F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.04.344.224 I perplexity: tokenizing the input ..
+0.04.421.896 I perplexity: tokenization took 77.659 ms
+0.04.422.030 I perplexity: calculating perplexity over 2 chunks, n_ctx=1024, batch_size=1, n_seq=1
+0.88 minutes
+0.31.207.219 I perplexity: 26.79 seconds per pass - ETA 1.02.153.235 I Final estimate: PPL = 15.1258 +/- 1.44146
+[1]17.0933,[2]15.1258,
+

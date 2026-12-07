@@ -1,0 +1,7 @@
+﻿test-backend-ops, FLASH_ATTN_EXT, CPU backend, test mode (not perf mode), patched build.
+FLASH_ATTN_EXT case lines in the full log: 6218 (full log is 1.6 MB and is not published)
+Last lines of the log:
+  6218/6218 tests passed
+  Backend CPU: OK
+1/1 backends passed
+OK

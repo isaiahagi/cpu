@@ -1,0 +1,60 @@
+﻿.\llama-perplexity.exe : 0.01.209.662 W load: control-looking token: 128247 '</s>' was not control-type; this is 
+probably a bug in the model. its type will be overridden
+At line:5 char:89
++ ... _GQA=$r[0]; .\llama-perplexity.exe -m $m -f $f -c 1024 -b 1 -ub 1 --c ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.01.209.662 W ...l be overridden:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+0.06.624.827 I cmn          init: llama threadpool init, n_threads = 3
+0.06.777.133 I 
+0.06.777.307 I system_info: n_threads = 3 (n_threads_batch = 3) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 
+| F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.06.845.265 I kl_divergence: computing over 2 chunks, n_ctx=1024, batch_size=1, n_seq=1
+2.75 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+   1      17.2425 ±    2.3198       0.00370 ±    0.00545       0.00460 ±    0.00035     1.375 ±  0.123 %    95.303 ±  0.937 %
+   2      15.2640 ±    1.4605       0.00468 ±    0.00505       0.00557 ±    0.00054     1.727 ±  0.143 %    96.086 ±  0.607 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :  15.264043 ±   1.460461
+Mean PPL(base)                :  15.192768 ±   1.451601
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.86%
+Mean ln(PPL(Q)/PPL(base))     :   0.004680 ±   0.005048
+Mean PPL(Q)/PPL(base)         :   1.004691 ±   0.005072
+Mean PPL(Q)-PPL(base)         :   0.071275 ±   0.077356
+
+====== KL divergence statistics ======
+Mean    KLD:   0.005570 ±   0.000545
+Maximum KLD:   0.461457
+99.9%   KLD:   0.175303
+99.0%   KLD:   0.044954
+95.0%   KLD:   0.020959
+90.0%   KLD:   0.013280
+Median  KLD:   0.002004
+10.0%   KLD:   0.000090
+ 5.0%   KLD:   0.000031
+ 1.0%   KLD:   0.000001
+ 0.1%   KLD:  -0.000006
+Minimum KLD:  -0.000015
+
+====== Token probability statistics ======
+Mean    Δp: -0.082 ± 0.054 %
+Maximum Δp: 10.429%
+99.9%   Δp:  9.238%
+99.0%   Δp:  4.720%
+95.0%   Δp:  1.992%
+90.0%   Δp:  1.041%
+75.0%   Δp:  0.200%
+Median  Δp: -0.000%
+25.0%   Δp: -0.245%
+10.0%   Δp: -1.228%
+ 5.0%   Δp: -2.336%
+ 1.0%   Δp: -5.861%
+ 0.1%   Δp: -13.333%
+Minimum Δp: -18.451%
+RMS Δp    :  1.727 ± 0.143 %
+Same top p: 96.086 ± 0.607 %
+
+1.29.500.148 I kl_divergence: 82.65 seconds per pass - ETA 

@@ -1,0 +1,16 @@
+﻿running stock (GGML_FA_GQA=0 GGML_FA_GQA_VALID=1) ...
+running new   (GGML_FA_GQA=1 GGML_FA_GQA_VALID=1) ...
+running newnv (GGML_FA_GQA=1 GGML_FA_GQA_VALID=0) ...
+
+720 input cases, 3960 kernel runs per variant (thread counts included)
+vs float64 reference (same F32 Q and F16 K/V inputs), worst over all runs:
+  stock : max_abs 8.682e-06  max_nmse 5.423e-11  NaN/Inf 0
+  new   : max_abs 2.971e-06  max_nmse 3.174e-12  NaN/Inf 0
+  newnv : max_abs 2.971e-06  max_nmse 3.174e-12  NaN/Inf 0
+for information, vs float64 reference with Q rounded to F16:
+  stock : max_abs 1.833e-03  max_nmse 4.074e-06
+  new   : max_abs 1.832e-03  max_nmse 4.074e-06
+max |new - stock| over all outputs: 8.047e-06
+worst per-case ratio (new or newnv) / stock: max_abs 1.57, nmse 1.19 (floors 1e-6 / 1e-12)
+per-case table: ./fa_gqa_test_table.txt
+RESULT: PASS (no NaN/Inf: yes, accuracy within 4x abs / 16x nmse of stock: yes)
