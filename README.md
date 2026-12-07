@@ -16,7 +16,7 @@
 
 Our target is a sustained **40–50+ tokens per second** from models with 2–4 GB of weights, without a noticeable loss in reasoning, coding or instruction following.
 
-**Where we are (2026-12-07).** The unmodified model (SmallThinker-4B-A0.6B) writes about 64 tokens/s with an empty chat. Changes to its output head reach 68 to 76 tokens/s, at a cost that ranges from a small shift of the answers (tiered head, +8%) to miswritten identifiers when copying text (pruned head, +20%). N-gram speculation in `llama-server` reaches 112 to 139 tokens/s, but only on answers that reproduce their prompt; free text is not faster. No setting reaches 100 tokens/s for ordinary writing. The results below say what each number rests on, and [docs/SPEED_LEVERS.md](docs/SPEED_LEVERS.md) puts every lever next to its cost.
+**Where we are (2026-12-07).** The unmodified model (SmallThinker-4B-A0.6B) writes about 64 tokens/s with an empty chat. Changes to its output head reach 68 to 76 tokens/s, at a cost that ranges from a small shift of the answers (tiered head, +8%) to miswritten identifiers when copying text (pruned head, +20%). N-gram speculation in `llama-server` reaches 112 to 139 tokens/s, but only on answers that reproduce their prompt; free text is not faster. No setting reaches 100 tokens/s for one ordinary chat. The total of many requests at once does: 106 to 111 tokens/s with 8 and about 150 with 16, at 10 to 15 tokens/s each ([how, and what did not get there](docs/REACHING_100.md)). The results below say what each number rests on, and [docs/SPEED_LEVERS.md](docs/SPEED_LEVERS.md) puts every lever next to its cost.
 
 We measure first and optimize second. Every measured number in this repository comes with the command that produced it, the raw data and the conditions it was measured under, with a few exceptions that are listed in [docs/HOW_WE_MEASURE.md](docs/HOW_WE_MEASURE.md). A number that was calculated and not measured is labelled as calculated.
 
@@ -244,6 +244,7 @@ Scripts are in [benchmarks](benchmarks), patches in [patches](patches), and all 
 - [docs/HYPOTHESES.md](docs/HYPOTHESES.md): the scoreboard of what we predicted and what held up.
 - [docs/MODEL_SURVEY.md](docs/MODEL_SURVEY.md): which top open models can run on a 16 GB CPU-only PC, and the calculated and measured speeds.
 - [docs/RUN_ON_CPU.md](docs/RUN_ON_CPU.md): how to load and run a model with no graphics card (llama.cpp and Ollama), with proof logs of our runs.
+- [docs/REACHING_100.md](docs/REACHING_100.md): the push for 100 tokens/s: reached for many requests at once and for copying work, not for one ordinary chat.
 - [docs/TRAINING_ON_CPU.md](docs/TRAINING_ON_CPU.md): what it should take to train and fine-tune models with no graphics card (research and arithmetic, not yet tested).
 - [docs/HOW_WE_MEASURE.md](docs/HOW_WE_MEASURE.md): the rules, tools and traps of our measurements.
 - [docs/GLOSSARY.md](docs/GLOSSARY.md): plain-language meanings of the terms.

@@ -1,0 +1,10 @@
+09:48:43 st_t4 cpu_load_before=3
+09:49:29 st_t4 exit=0
+09:49:30 st_t8 cpu_load_before=31
+09:50:07 st_t8 exit=0
+09:50:08 st_t6 cpu_load_before=11
+09:50:46 st_t6 exit=0
+09:50:47 q3_t8 cpu_load_before=3
+09:51:39 q3_t8 exit=0
+09:51:40 q3_t6 cpu_load_before=3
+09:52:35 q3_t6 exit=0

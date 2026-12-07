@@ -1,0 +1,8 @@
+09:53:03 ling_t8 cpu_load_before=2
+09:54:00 ling_t8 exit=0
+09:54:01 lfm8_t8 cpu_load_before=5
+09:54:58 lfm8_t8 exit=0
+09:54:59 q3_t8 cpu_load_before=5
+09:55:43 q3_t8 exit=0
+09:55:44 st32_t8 cpu_load_before=6
+09:56:04 st32_t8 exit=0
