@@ -35,8 +35,8 @@
 #endif
 
 static const int N_KV[]    = { 512, 513, 700, 2048, 2304, 8192 };
-static const int RS[]      = { 1, 2, 3, 4, 6, 8 };
-static const int DS[]      = { 64, 128 };
+static const int RS[]      = { 1, 2, 3, 4, 5, 6, 7, 8 };           // 5 and 7 added after review: the kernel enables them, so they must be tested
+static const int DS[]      = { 64, 72, 80, 96, 128, 256 };         // 72, 80, 96 and 256 added after review (tail loops of the value step)
 static const int THREADS[] = { 1, 2, 3, 4, 5, 6, 8 };
 static const int N_KV_HEADS = 2;
 
