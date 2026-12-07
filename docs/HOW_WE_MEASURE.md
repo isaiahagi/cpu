@@ -1,19 +1,23 @@
 # How we measure
 
-Speed numbers are easy to get wrong. This page lists the rules every result in this repository follows, the tools that apply them, and the traps we fell into.
+Speed numbers are easy to get wrong. This page lists the rules we followed for the Phase 3 runs, the tools that apply them, and the traps we fell into. Papers 1 to 4 describe their own methods and limits; some of them used one launch per setting, and one comparison in paper 3 ran while the computer was in use. The rules below are stricter than that.
 
 ## The rules
 
-1. **A quiet machine.** Other programs change the result. We learned in Phase 3 that Roblox Studio drawing on the integrated graphics, or a large download, each cut the PC's memory read speed by about 40 percent ([measurement](../results/phase3_pc_noise.md)). Before a timing run we close other programs, check the memory speed with `benchmarks/membw` (about 41 GB/s on this PC when quiet), and the runner records the whole-machine processor load before every launch.
+1. **A quiet machine.** Other programs change the result. In Phase 3 we found that Roblox Studio drawing on the integrated graphics, or a large download running, each cut the measured memory read speed of this PC by 40 to 48 percent ([measurement](../results/phase3_pc_noise.md)). Before a timing run we close other programs, check the memory speed with `benchmarks/membw` (about 41 GB/s on this PC when quiet), and the runner records the whole-machine processor load before every launch.
 2. **One launch, one program run.** A "launch" starts the program fresh, runs the test and exits. Nothing is shared between launches except the files on disk.
 3. **A throwaway warm-up.** The first launch of a model pays for reading it from disk, so each block starts with one warm-up per program and model that is never counted.
 4. **Blocked, random order.** The run is split into blocks. In every block each setting is measured once, in a fresh random order (the seed is in the spec). This stops slow drifts (heat, background activity, disk cache) from favouring whichever setting happened to run last.
 5. **Repeats inside a launch, median across them.** A launch repeats the test several times (usually 3) and we keep its median. Between launches we report the mean, the median, the spread and the lowest and highest value.
 6. **Comparisons are declared before the run.** The list of "A against B" comparisons is in the spec file (for example `benchmarks/phase3/spec_kernel_st.json`) before any data exists. We do not go looking for a comparison that looks good afterwards.
-7. **A difference is "clear" only if two things hold:** the 95 percent Welch interval of the difference excludes zero, and the ranges of the two groups of launches do not overlap. We also print an exact rank-test p value. With only 3 or 4 launches per setting, effects under about 10 percent cannot be judged.
+7. **A difference is "clear" only if two things hold:** the 95 percent Welch interval of the difference excludes zero, and the ranges of the two groups of launches do not overlap. We also print an exact rank-test p value. With only 3 or 4 launches per setting, small effects cannot be judged. (Paper 4 called a 7 percent drop "clear" with 4 launches, because the launch-to-launch spread there was tiny.)
 8. **Labels.** A number is MEASURED (we ran it, the raw data is in `results/`), CALCULATED (arithmetic from measured numbers, with the steps shown), or CLAIMED (someone else says so and we did not check). Nothing is called "confirmed" without a direct measurement.
-9. **Keep the raw data.** Every launch is one line in a `results/raw/*_launches.jsonl` file with its settings, every repeat, and its start and end time.
-10. **A second reader before publishing.** Papers are checked against the raw data by someone who did not write them.
+9. **Keep the raw data.** Every launch is one line in a `results/raw/*_launches.jsonl` file with its settings, every repeat, and its start and end time. The Phase 3 launch files are added to the repository as each test finishes.
+10. **A second reader.** Results are checked against the raw data by a reviewer who did not write them. In Phase 3 that reviewer is a separate AI model session with read-only access, and the project owner decides what is published. The first batch of Phase 3 files was published before this review and was corrected afterwards; the commit history shows what changed.
+
+## Known exceptions
+
+A few things in this repository are not backed by a file you can re-run: the conditions in the memory-noise note were written down by hand, the full log of the 6218-case backend test is not published (only its summary), and the text used for the small whole-model kernel check was not recorded. The notes that use them say so, and a larger, recorded repeat is planned.
 
 ## Tools
 
@@ -32,7 +36,7 @@ Speed numbers are easy to get wrong. This page lists the rules every result in t
 
 - **Background programs.** See rule 1.
 - **Unblocked order.** In an early test all runs of one setting came first and the other setting second. The result depended on the order. Rule 4 fixes it.
-- **Noise of a model that picks experts.** Mixture-of-experts models such as SmallThinker choose a few experts per token. A tiny rounding difference can change a close choice, so even harmless changes (a different thread count) move the model's answers by a KL divergence of about 0.005. A change is only worth worrying about if it moves the answers clearly more than that noise level ([how we found it](../results/phase3_fa_off_kld.md)).
+- **The answers of a mixture-of-experts model move for small reasons.** In one small test, running SmallThinker's old attention code with 3 threads instead of 4 moved its answers by a KL divergence of about 0.0056. The likely reason (not yet tested) is that SmallThinker picks 4 of 32 experts per token and a tiny rounding difference can change a close choice. If that is right, a change is only worth worrying about if it moves the answers clearly more than that. We are repeating the test on one common text to find out how big the noise really is.
 - **`llama-bench` does not sample.** It feeds random next tokens and skips the step that picks the next word (read in the llama.cpp source). Real chat speed can be a little lower than the benchmark speed. We have not measured that gap yet.
 - **Model files that load but print nonsense.** One community ternary file ran fast and wrote garbage. A speed number for such a file means nothing, so every model gets at least a short quality check.
 - **Calculated numbers that sound measured.** We write "calculated" next to every number that is arithmetic, because a calculated ceiling is not a result.
