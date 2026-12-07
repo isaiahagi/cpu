@@ -1,0 +1,35 @@
+head dequantised (0.7 s)
+second moment from 9234 fit positions (2.0 s)
+  eig check 0: lambda 3498.75, residual/lambda 1.7e-15
+  eig check 1: lambda 384.442, residual/lambda 1.85e-15
+  eig check 2: lambda 300.441, residual/lambda 4.19e-15
+  eig check 768: lambda 3.08544, residual/lambda 1.06e-13
+row projections done (11.2 s)
+DBG set=text r=16 t=0 best_kept=29.753 top1_logit=29.753 max_bound=86.488 (preview 16.484 + residual 69.895) max_preview=19.283 |h|=112.197 |h_res|=67.469
+DBG set=text r=16 t=1 best_kept=31.349 top1_logit=31.349 max_bound=85.753 (preview 16.239 + residual 69.350) max_preview=18.588 |h|=119.326 |h_res|=68.260
+DBG set=text r=16 t=2 best_kept=10.045 top1_logit=10.045 max_bound=106.826 (preview 2.095 + residual 104.688) max_preview=3.321 |h|=103.787 |h_res|=101.054
+DBG set=gen r=16 t=0 best_kept=28.292 top1_logit=28.292 max_bound=113.648 (preview 2.652 + residual 110.911) max_preview=9.113 |h|=120.222 |h_res|=107.062
+DBG set=gen r=16 t=1 best_kept=33.081 top1_logit=33.081 max_bound=116.195 (preview 6.790 + residual 109.325) max_preview=10.034 |h|=117.849 |h_res|=105.531
+DBG set=gen r=16 t=2 best_kept=35.436 top1_logit=35.436 max_bound=112.689 (preview 5.513 + residual 107.102) max_preview=10.015 |h|=115.508 |h_res|=103.384
+static r=16 done (11.3 s)
+DBG set=text r=32 t=0 best_kept=29.753 top1_logit=29.753 max_bound=83.699 (preview 17.158 + residual 66.398) max_preview=19.817 |h|=112.197 |h_res|=64.610
+DBG set=text r=32 t=1 best_kept=31.349 top1_logit=31.349 max_bound=82.904 (preview 16.849 + residual 65.852) max_preview=18.889 |h|=119.326 |h_res|=66.161
+DBG set=text r=32 t=2 best_kept=10.045 top1_logit=10.045 max_bound=105.180 (preview 2.661 + residual 102.443) max_preview=4.709 |h|=103.787 |h_res|=99.685
+DBG set=gen r=32 t=0 best_kept=28.292 top1_logit=28.292 max_bound=109.493 (preview 1.984 + residual 107.385) max_preview=10.025 |h|=120.222 |h_res|=104.494
+DBG set=gen r=32 t=1 best_kept=33.081 top1_logit=33.081 max_bound=112.813 (preview 7.317 + residual 105.373) max_preview=10.740 |h|=117.849 |h_res|=102.536
+DBG set=gen r=32 t=2 best_kept=35.436 top1_logit=35.436 max_bound=110.871 (preview 5.424 + residual 105.349) max_preview=10.174 |h|=115.508 |h_res|=102.513
+static r=32 done (11.3 s)
+DBG set=text r=64 t=0 best_kept=29.753 top1_logit=29.753 max_bound=77.787 (preview 17.469 + residual 60.100) max_preview=20.160 |h|=112.197 |h_res|=58.969
+DBG set=text r=64 t=1 best_kept=31.349 top1_logit=31.349 max_bound=78.878 (preview 17.825 + residual 60.780) max_preview=19.822 |h|=119.326 |h_res|=61.932
+DBG set=text r=64 t=2 best_kept=10.045 top1_logit=10.045 max_bound=99.400 (preview 3.814 + residual 95.419) max_preview=6.144 |h|=103.787 |h_res|=93.623
+DBG set=gen r=64 t=0 best_kept=28.292 top1_logit=28.292 max_bound=104.570 (preview 2.178 + residual 102.190) max_preview=11.358 |h|=120.222 |h_res|=100.267
+DBG set=gen r=64 t=1 best_kept=33.081 top1_logit=33.081 max_bound=109.969 (preview 7.715 + residual 102.065) max_preview=12.155 |h|=117.849 |h_res|=100.144
+DBG set=gen r=64 t=2 best_kept=35.436 top1_logit=35.436 max_bound=108.183 (preview 5.830 + residual 102.193) max_preview=10.526 |h|=115.508 |h_res|=100.270
+static r=64 done (11.3 s)
+DBG set=text r=128 t=0 best_kept=29.753 top1_logit=29.753 max_bound=66.426 (preview 17.917 + residual 48.134) max_preview=20.147 |h|=112.197 |h_res|=50.154
+DBG set=text r=128 t=1 best_kept=31.349 top1_logit=31.349 max_bound=72.936 (preview 17.728 + residual 54.834) max_preview=20.720 |h|=119.326 |h_res|=57.135
+DBG set=text r=128 t=2 best_kept=10.045 top1_logit=10.045 max_bound=67.236 (preview 4.385 + residual 62.434) max_preview=8.231 |h|=103.787 |h_res|=63.357
+DBG set=gen r=128 t=0 best_kept=28.292 top1_logit=28.292 max_bound=94.828 (preview 2.823 + residual 91.668) max_preview=13.048 |h|=120.222 |h_res|=93.023
+DBG set=gen r=128 t=1 best_kept=33.081 top1_logit=33.081 max_bound=101.661 (preview 7.046 + residual 94.322) max_preview=12.155 |h|=117.849 |h_res|=95.717
+DBG set=gen r=128 t=2 best_kept=35.436 top1_logit=35.436 max_bound=100.670 (preview 8.523 + residual 91.845) max_preview=11.102 |h|=115.508 |h_res|=96.196
+static r=128 done (11.3 s)

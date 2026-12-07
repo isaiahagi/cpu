@@ -1,0 +1,36 @@
+{
+ "time": "2026-12-07T00:49:49",
+ "label": "st-k2",
+ "model": "st-k2.gguf",
+ "tag": "st_orig",
+ "extra": [],
+ "engine": "tools\\llama.cpp-b13024\\llama-perplexity.exe",
+ "env": {},
+ "chunks": 24,
+ "ctx": 512,
+ "seconds": 66,
+ "mean_kld": [
+  0.61711,
+  0.010069
+ ],
+ "median_kld": 0.395144,
+ "p99_kld": 3.800517,
+ "p999_kld": 6.863716,
+ "max_kld": 11.006499,
+ "same_top_p": [
+  65.621,
+  0.607
+ ],
+ "rms_dp": [
+  21.987,
+  0.361
+ ],
+ "ppl_q": [
+  16.322582,
+  0.646754
+ ],
+ "ppl_base": [
+  11.03287,
+  0.434638
+ ]
+}

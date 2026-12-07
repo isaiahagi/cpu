@@ -1,0 +1,33 @@
+headlab.exe : 0.00.918.356 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug 
+in the model. its type will be overridden
+At session2\exp_head\run_dump.ps1:11 char:1
++ & $exe -m $model -f $text -t 8 -c 1024 -b 1024 -ub 1024 2> (Join-Path ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.00.918.356 W ...l be overridden:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+0.17.870.374 I cmn          init: llama threadpool init, n_threads = 8
+piece 1 done (512 positions)
+piece 2 done (1024 positions)
+piece 3 done (1536 positions)
+piece 4 done (2048 positions)
+piece 5 done (2560 positions)
+piece 6 done (3072 positions)
+piece 7 done (3584 positions)
+piece 8 done (4096 positions)
+piece 9 done (4608 positions)
+piece 10 done (5120 positions)
+piece 11 done (5632 positions)
+piece 12 done (6144 positions)
+piece 13 done (6656 positions)
+piece 14 done (7168 positions)
+piece 15 done (7680 positions)
+piece 16 done (8192 positions)
+piece 17 done (8704 positions)
+piece 18 done (9216 positions)
+piece 19 done (9728 positions)
+piece 20 done (10240 positions)
+piece 21 done (10752 positions)
+piece 22 done (11264 positions)
+piece 23 done (11776 positions)
+piece 24 done (12288 positions)

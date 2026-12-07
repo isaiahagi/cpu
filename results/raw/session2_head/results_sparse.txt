@@ -1,0 +1,49 @@
+positions read 18940, with routes 18907
+ROUTING mean normalised weight of the 1st..4th expert (sorted): 0.3113 0.2576 0.2254 0.2058
+ROUTING threshold 0.02: share of expert reads below it 0.0002, routing weight they carry (share of total) 0.0000
+ROUTING threshold 0.05: share of expert reads below it 0.0004, routing weight they carry (share of total) 0.0000
+ROUTING threshold 0.10: share of expert reads below it 0.0031, routing weight they carry (share of total) 0.0010
+ROUTING threshold 0.15: share of expert reads below it 0.0248, routing weight they carry (share of total) 0.0125
+ROUTING threshold 0.20: share of expert reads below it 0.1349, routing weight they carry (share of total) 0.0920
+ROUTING threshold 0.25: share of expert reads below it 0.5705, routing weight they carry (share of total) 0.4965
+NEURONS off (gate <= 0) on the test half: 0.7543
+GROUPS stock order: G8=0.3214 G16=0.2189 G32=0.1123 G64=0.0619
+GROUPS sorted by firing rate (fit half): G8=0.3669 G16=0.2626 G32=0.1842 G64=0.1282
+GROUPS greedy co-activation groups of 32 (fit half): G8=0.3913 G16=0.2883 G32=0.2050 G64=0.1377
+BYTES exact skip of up+down (170 MB per token in SmallThinker Q4_0), MB saved per token:
+  stock order: G8=54.6 G16=37.2 G32=19.1 G64=10.5  (ideal, one neuron at a time: 128.2)
+  sorted by firing rate (fit half): G8=62.4 G16=44.6 G32=31.3 G64=21.8  (ideal, one neuron at a time: 128.2)
+  greedy co-activation groups of 32 (fit half): G8=66.5 G16=49.0 G32=34.9 G64=23.4  (ideal, one neuron at a time: 128.2)
+LAYER, neurons_off, G32_stock, G32_rate, G32_greedy
+0, 0.9791, 0.8118, 0.8982, 0.9014
+1, 0.9690, 0.6199, 0.7654, 0.7766
+2, 0.9374, 0.3718, 0.5450, 0.5761
+3, 0.8672, 0.1787, 0.3219, 0.3559
+4, 0.8433, 0.1509, 0.2870, 0.3216
+5, 0.8579, 0.2136, 0.3133, 0.3444
+6, 0.8423, 0.1804, 0.2709, 0.2949
+7, 0.8130, 0.1167, 0.1999, 0.2247
+8, 0.8238, 0.1228, 0.2214, 0.2479
+9, 0.7913, 0.0694, 0.1614, 0.1900
+10, 0.7106, 0.0305, 0.0920, 0.1155
+11, 0.6778, 0.0142, 0.0731, 0.0909
+12, 0.5954, 0.0045, 0.0383, 0.0550
+13, 0.6222, 0.0061, 0.0380, 0.0489
+14, 0.6245, 0.0052, 0.0403, 0.0507
+15, 0.5802, 0.0049, 0.0324, 0.0413
+16, 0.6251, 0.0058, 0.0407, 0.0525
+17, 0.6236, 0.0076, 0.0381, 0.0492
+18, 0.6674, 0.0168, 0.0586, 0.0720
+19, 0.6795, 0.0166, 0.0578, 0.0731
+20, 0.6570, 0.0174, 0.0643, 0.0804
+21, 0.6727, 0.0213, 0.0532, 0.0697
+22, 0.7383, 0.0425, 0.0761, 0.0930
+23, 0.7416, 0.0530, 0.0878, 0.1055
+24, 0.7866, 0.0634, 0.1115, 0.1374
+25, 0.7831, 0.0563, 0.1028, 0.1231
+26, 0.7966, 0.0638, 0.1170, 0.1408
+27, 0.7960, 0.0935, 0.1453, 0.1688
+28, 0.7954, 0.0841, 0.1492, 0.1734
+29, 0.7881, 0.0634, 0.1533, 0.1840
+30, 0.7647, 0.0591, 0.1758, 0.2077
+31, 0.6866, 0.0271, 0.1656, 0.1953

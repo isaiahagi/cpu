@@ -1,0 +1,19 @@
+{
+  "name": "topk",
+  "threads": 4,
+  "depths": [0],
+  "blocks": 5,
+  "reps": 3,
+  "n_gen": 128,
+  "seed": 20261207,
+  "engine": "tools/llama.cpp-b13024/llama-bench.exe",
+  "cells": [
+    {"id": "orig-k4", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf"},
+    {"id": "orig-k3", "model": "session2/models_topk/st-k3.gguf"},
+    {"id": "orig-k2", "model": "session2/models_topk/st-k2.gguf"},
+    {"id": "q40-k4", "model": "models/variants/SmallThinker-4B-A0.6B-head-q4_0.gguf"},
+    {"id": "q40-k3", "model": "session2/models_topk/st-q40head-k3.gguf"},
+    {"id": "q40-k2", "model": "session2/models_topk/st-q40head-k2.gguf"}
+  ],
+  "compare": [["orig-k4", "orig-k3"], ["orig-k4", "orig-k2"], ["orig-k4", "q40-k4"], ["orig-k4", "q40-k3"], ["orig-k4", "q40-k2"], ["q40-k4", "q40-k3"]]
+}

@@ -1,0 +1,42 @@
+headlab.exe : 0.00.854.063 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug 
+in the model. its type will be overridden
+At session2\exp_head\run_dump.ps1:14 char:1
++ & $exe -m $model -f (Join-Path $here 'prompts_gen.txt') -t 6 -c 2048  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.00.854.063 W ...l be overridden:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+0.06.088.884 I cmn          init: llama threadpool init, n_threads = 6
+prompt 1 done (256 positions)
+prompt 2 done (458 positions)
+prompt 3 done (714 positions)
+prompt 4 done (970 positions)
+prompt 5 done (1226 positions)
+prompt 6 done (1482 positions)
+prompt 7 done (1590 positions)
+prompt 8 done (1846 positions)
+prompt 9 done (1945 positions)
+prompt 10 done (2201 positions)
+prompt 11 done (2220 positions)
+prompt 12 done (2476 positions)
+prompt 13 done (2732 positions)
+prompt 14 done (2899 positions)
+prompt 15 done (3155 positions)
+prompt 16 done (3411 positions)
+prompt 17 done (3529 positions)
+prompt 18 done (3785 positions)
+prompt 19 done (4041 positions)
+prompt 20 done (4280 positions)
+prompt 21 done (4536 positions)
+prompt 22 done (4549 positions)
+prompt 23 done (4660 positions)
+prompt 24 done (4856 positions)
+prompt 25 done (4897 positions)
+prompt 26 done (5116 positions)
+prompt 27 done (5372 positions)
+prompt 28 done (5594 positions)
+prompt 29 done (5694 positions)
+prompt 30 done (5950 positions)
+prompt 31 done (6140 positions)
+prompt 32 done (6396 positions)
+prompt 33 done (6652 positions)

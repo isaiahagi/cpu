@@ -1,0 +1,33 @@
+# 32 prompts written for this test (one per line, \n = new line). Even-numbered lines (0,2,4,...) are the fit half, odd the test half.
+A farmer has 17 sheep. He buys 3 times as many goats as sheep, then sells 12 goats. How many animals does he have now? Show your steps.
+Write a Python function that returns the n-th Fibonacci number using an iterative loop, with a short docstring.
+Explain in simple words why the sky looks blue during the day and red at sunset.
+List five tips for staying focused while studying, as a numbered list.
+A train leaves at 9:40 and arrives at 13:05. How long is the trip in minutes?
+Write a short, friendly email to a coworker asking to move our meeting from Tuesday to Thursday.
+What is the difference between a list and a tuple in Python? Give one example of each.
+Summarize the plot of a heist movie you invent, in exactly three sentences.
+Solve for x: 3x + 7 = 2x - 5. Explain each step.
+Write a haiku about a computer that never sleeps.
+Give me a recipe for a simple vegetable soup with ingredients and steps.
+Explain what a hash table is and why lookups are fast on average.
+I have 240 dollars. I spend 35 percent on rent help and a quarter of the rest on books. How much is left?
+Write a JavaScript function that checks if a string is a palindrome, ignoring spaces and case.
+Describe the water cycle for a ten-year-old.
+Translate the following sentence into French and Spanish: The library opens at eight in the morning.
+Write a SQL query that returns the top 3 customers by total order amount from tables customers(id, name) and orders(id, customer_id, amount).
+What are three advantages and three disadvantages of working from home?
+A rectangle has a perimeter of 54 cm and its length is twice its width. Find its area.
+Write a C function that reverses a linked list in place.
+Answer in all capital letters: what are the three primary colors of light?
+Explain the difference between weather and climate in two short paragraphs.
+Write a bash command that counts the lines in all .txt files in the current folder.
+Give a short motivational message for someone starting to learn to code, in under 60 words.
+If a car uses 6.5 liters of fuel per 100 km, how much fuel does it need for 340 km?
+Write a Python class for a bank account with deposit, withdraw and balance methods, and raise an error on overdraft.
+Why do we have seasons on Earth? Be precise and brief.
+Write a limerick about a cat who learns to type.
+Compare TCP and UDP in a small table with four rows.
+A store sells pens at 3 for 2 dollars. How much do 27 pens cost?
+Rewrite this sentence to be more formal: hey, can u send me the report asap?
+Explain recursion with a small example in any programming language.

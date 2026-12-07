@@ -1,0 +1,19 @@
+HEADLAB_RESULT mode text positions 12288 n_embd 1536 n_vocab 151936 layers 32 n_used 4 n_ff 768 topn 64
+HEADLAB_RESULT mode gen positions 6652 n_embd 1536 n_vocab 151936 layers 32 n_used 4 n_ff 768 topn 64
+
+FullName                                                                         Length
+--------                                                                         ------
+session2\exp_head\data_text\gate.bin   150994944
+session2\exp_head\data_text\hidden.f32  75497472
+session2\exp_head\data_text\ref.bin      6488064
+session2\exp_head\data_text\route.bin    7864320
+session2\exp_head\data_text\stderr.txt      2786
+session2\exp_head\data_text\stdout.txt       212
+session2\exp_head\data_gen\gate.bin     81739776
+session2\exp_head\data_gen\hidden.f32   40869888
+session2\exp_head\data_gen\ref.bin       3512256
+session2\exp_head\data_gen\route.bin     4257280
+session2\exp_head\data_gen\stderr.txt       3412
+session2\exp_head\data_gen\stdout.txt        208
+
+

@@ -1,0 +1,5 @@
+SHA256 of the three logits files written by llama-perplexity --kl-divergence-base in the kernel_sparse exactness tests (files deleted after hashing; computed 2026-12-07 04:07:44 with PowerShell Get-FileHash).
+file | bytes | sha256 | written | step
+kld_base_m0.bin | 1859794772 | 3a89c8174ec66166d2ee761a52fb1b0fa70e4f08a4625e2eadaab712b5bf1d09 | 2026-12-07T04:00:40 | P5 (LLAMA_SPARSE_UP=0, stock repacked path)
+kld_base_m1.bin | 1859794772 | ca667f4d694d03d89cebff6fe163ebc2fc2af149b8d92af685b2d67b002fbdd9 | 2026-12-07T03:59:49 | P4 (LLAMA_SPARSE_UP=1, sparse op)
+kld_base_m2.bin | 1859794772 | ca667f4d694d03d89cebff6fe163ebc2fc2af149b8d92af685b2d67b002fbdd9 | 2026-12-07T03:57:17 | P1 (LLAMA_SPARSE_UP=2, dense op)

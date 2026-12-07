@@ -1,0 +1,698 @@
+{
+ "binaries_sha256": {
+  "llama-perplexity": "781ca247d92d9c98b105d48bc2a1b38fbd2e94d03e5c00535c169f29c9060407",
+  "llama-completion": "b70024e4f5f3537e1655037962e3f0acdfe431650e3898d5f2ec047e2ec946c9"
+ },
+ "steps_done": [
+  "S0",
+  "S1",
+  "S2",
+  "S3",
+  "G1",
+  "G2",
+  "G3",
+  "G4",
+  "G5",
+  "G6",
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7"
+ ],
+ "evidence": {
+  "S0": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 0.19,
+    "CPU_REPACK": 2038.5
+   },
+   "fallback_warnings": []
+  },
+  "S1": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "S2": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "S3": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "G1": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "G2": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "G3": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 0.19,
+    "CPU_REPACK": 2038.5
+   },
+   "fallback_warnings": []
+  },
+  "G4": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "G5": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "G6": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "P1": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "P2": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "P3": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "P4": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "P5": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 0.19,
+    "CPU_REPACK": 2038.5
+   },
+   "fallback_warnings": []
+  },
+  "P6": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  },
+  "P7": {
+   "mode_logged": null,
+   "op_logged": null,
+   "model_buffers_MiB": {
+    "CPU_Mapped": 20.44,
+    "CPU_REPACK": 1390.5
+   },
+   "fallback_warnings": []
+  }
+ },
+ "kl": {
+  "P2": {
+   "mean_ppl_q": null,
+   "mean_ppl_base": null,
+   "mean_kld": null,
+   "max_kld": "0.000060",
+   "p999_kld": "0.000052",
+   "p99_kld": "0.000036",
+   "median_kld": "0.000000",
+   "min_kld": "-0.000066",
+   "rms_dp": "0.001 ± 0.000 %",
+   "same_top_p": "100.000 ± 0.000 %"
+  },
+  "P3": {
+   "mean_ppl_q": null,
+   "mean_ppl_base": null,
+   "mean_kld": null,
+   "max_kld": "0.000060",
+   "p999_kld": "0.000052",
+   "p99_kld": "0.000036",
+   "median_kld": "0.000000",
+   "min_kld": "-0.000066",
+   "rms_dp": "0.001 ± 0.000 %",
+   "same_top_p": "100.000 ± 0.000 %"
+  },
+  "P6": {
+   "mean_ppl_q": null,
+   "mean_ppl_base": null,
+   "mean_kld": null,
+   "max_kld": "0.435942",
+   "p999_kld": "0.167690",
+   "p99_kld": "0.053884",
+   "median_kld": "0.001685",
+   "min_kld": "-0.000031",
+   "rms_dp": "1.685 ± 0.065 %",
+   "same_top_p": "96.683 ± 0.229 %"
+  },
+  "P7": {
+   "mean_ppl_q": null,
+   "mean_ppl_base": null,
+   "mean_kld": null,
+   "max_kld": "0.000060",
+   "p999_kld": "0.000052",
+   "p99_kld": "0.000036",
+   "median_kld": "0.000000",
+   "min_kld": "-0.000066",
+   "rms_dp": "0.001 ± 0.000 %",
+   "same_top_p": "100.000 ± 0.000 %"
+  }
+ },
+ "base_ppl": {
+  "P1": {
+   "chunks": [
+    [
+     "1",
+     "27.9294"
+    ],
+    [
+     "2",
+     "21.8357"
+    ],
+    [
+     "3",
+     "11.1830"
+    ],
+    [
+     "4",
+     "11.5766"
+    ],
+    [
+     "5",
+     "9.5609"
+    ],
+    [
+     "6",
+     "12.3673"
+    ],
+    [
+     "7",
+     "10.8492"
+    ],
+    [
+     "8",
+     "11.3629"
+    ],
+    [
+     "9",
+     "11.7696"
+    ],
+    [
+     "10",
+     "10.9812"
+    ],
+    [
+     "11",
+     "11.6948"
+    ],
+    [
+     "12",
+     "12.3648"
+    ],
+    [
+     "13",
+     "13.1918"
+    ],
+    [
+     "14",
+     "14.2527"
+    ],
+    [
+     "15",
+     "12.4916"
+    ],
+    [
+     "16",
+     "12.5550"
+    ],
+    [
+     "17",
+     "13.0010"
+    ],
+    [
+     "18",
+     "12.4678"
+    ],
+    [
+     "19",
+     "12.3704"
+    ],
+    [
+     "20",
+     "11.4696"
+    ],
+    [
+     "21",
+     "10.4313"
+    ],
+    [
+     "22",
+     "10.6837"
+    ],
+    [
+     "23",
+     "10.9404"
+    ],
+    [
+     "24",
+     "11.0590"
+    ]
+   ],
+   "final": "11.0590 +/- 0.43655"
+  },
+  "P4": {
+   "chunks": [
+    [
+     "1",
+     "27.9294"
+    ],
+    [
+     "2",
+     "21.8357"
+    ],
+    [
+     "3",
+     "11.1830"
+    ],
+    [
+     "4",
+     "11.5766"
+    ],
+    [
+     "5",
+     "9.5609"
+    ],
+    [
+     "6",
+     "12.3673"
+    ],
+    [
+     "7",
+     "10.8492"
+    ],
+    [
+     "8",
+     "11.3629"
+    ],
+    [
+     "9",
+     "11.7696"
+    ],
+    [
+     "10",
+     "10.9812"
+    ],
+    [
+     "11",
+     "11.6948"
+    ],
+    [
+     "12",
+     "12.3648"
+    ],
+    [
+     "13",
+     "13.1918"
+    ],
+    [
+     "14",
+     "14.2527"
+    ],
+    [
+     "15",
+     "12.4916"
+    ],
+    [
+     "16",
+     "12.5550"
+    ],
+    [
+     "17",
+     "13.0010"
+    ],
+    [
+     "18",
+     "12.4678"
+    ],
+    [
+     "19",
+     "12.3704"
+    ],
+    [
+     "20",
+     "11.4696"
+    ],
+    [
+     "21",
+     "10.4313"
+    ],
+    [
+     "22",
+     "10.6837"
+    ],
+    [
+     "23",
+     "10.9404"
+    ],
+    [
+     "24",
+     "11.0590"
+    ]
+   ],
+   "final": "11.0590 +/- 0.43655"
+  },
+  "P5": {
+   "chunks": [
+    [
+     "1",
+     "28.1967"
+    ],
+    [
+     "2",
+     "21.8177"
+    ],
+    [
+     "3",
+     "11.1666"
+    ],
+    [
+     "4",
+     "11.5404"
+    ],
+    [
+     "5",
+     "9.5370"
+    ],
+    [
+     "6",
+     "12.3259"
+    ],
+    [
+     "7",
+     "10.8369"
+    ],
+    [
+     "8",
+     "11.3429"
+    ],
+    [
+     "9",
+     "11.7512"
+    ],
+    [
+     "10",
+     "10.9615"
+    ],
+    [
+     "11",
+     "11.6630"
+    ],
+    [
+     "12",
+     "12.3257"
+    ],
+    [
+     "13",
+     "13.1468"
+    ],
+    [
+     "14",
+     "14.2047"
+    ],
+    [
+     "15",
+     "12.4614"
+    ],
+    [
+     "16",
+     "12.5278"
+    ],
+    [
+     "17",
+     "12.9725"
+    ],
+    [
+     "18",
+     "12.4190"
+    ],
+    [
+     "19",
+     "12.3208"
+    ],
+    [
+     "20",
+     "11.4292"
+    ],
+    [
+     "21",
+     "10.3941"
+    ],
+    [
+     "22",
+     "10.6435"
+    ],
+    [
+     "23",
+     "10.9022"
+    ],
+    [
+     "24",
+     "11.0251"
+    ]
+   ],
+   "final": "11.0251 +/- 0.43476"
+  }
+ },
+ "base_files_sha256": {
+  "kld_base_m2.bin": "ca667f4d694d03d89cebff6fe163ebc2fc2af149b8d92af685b2d67b002fbdd9",
+  "kld_base_m1.bin": "ca667f4d694d03d89cebff6fe163ebc2fc2af149b8d92af685b2d67b002fbdd9",
+  "kld_base_m0.bin": "3a89c8174ec66166d2ee761a52fb1b0fa70e4f08a4625e2eadaab712b5bf1d09"
+ },
+ "E1": {
+  "kl_literal": {
+   "mean_kld": null,
+   "same_top_p": "100.000 ± 0.000 %",
+   "prints_0.000000_and_100.000%": false
+  },
+  "kl_control_P2": {
+   "mean_kld": null,
+   "same_top_p": "100.000 ± 0.000 %"
+  },
+  "kl_lines_P3_vs_control_P2": {
+   "identical": true,
+   "n_lines": [
+    63,
+    63
+   ],
+   "first_difference": null
+  },
+  "ppl_q_P3_vs_P2": {
+   "P3": null,
+   "P2": null,
+   "equal": true
+  },
+  "final_ppl_P4_vs_P1": {
+   "P4": "11.0590 +/- 0.43655",
+   "P1": "11.0590 +/- 0.43655",
+   "final_equal": true,
+   "chunks_equal": true
+  },
+  "base_files_m1_vs_m2_identical": true,
+  "gen_G2_vs_G1": {
+   "identical": true,
+   "bytes": [
+    2580,
+    2580
+   ],
+   "sha256": [
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf",
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf"
+   ],
+   "first_diff": null
+  }
+ },
+ "E2": {
+  "kl_P6": {
+   "mean_ppl_q": null,
+   "mean_ppl_base": null,
+   "mean_kld": null,
+   "max_kld": "0.435942",
+   "p999_kld": "0.167690",
+   "p99_kld": "0.053884",
+   "median_kld": "0.001685",
+   "min_kld": "-0.000031",
+   "rms_dp": "1.685 ± 0.065 %",
+   "same_top_p": "96.683 ± 0.229 %"
+  },
+  "stock_final_ppl_P5": "11.0251 +/- 0.43476",
+  "sparse_final_ppl_P4": "11.0590 +/- 0.43655",
+  "gen_G2_vs_G3": {
+   "identical": false,
+   "bytes": [
+    2580,
+    2555
+   ],
+   "sha256": [
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf",
+    "3899314969c27d576766169f29a485a4df861169f379425b3ef21877506925ea"
+   ],
+   "first_diff": {
+    "byte_offset": 93,
+    "len_a": 2580,
+    "len_b": 2555,
+    "common_tail_before": "\r\n## The Digital Memory Vault: How Computers Store and Retrieve Data\r\n\r\n**Introduction**\r\n\r\nI",
+    "a_from_there": "magine a world without computers, where information is stored in invisible ink and retrieved with a flick of a switch. This is the reality of how computers func",
+    "b_from_there": "n the heart of every modern computer lies a complex and sophisticated system designed to manage the vast and ever-growing amounts of information we rely on dail"
+   }
+  }
+ },
+ "E0": {
+  "kl_lines_P7_vs_control_P2": {
+   "identical": true,
+   "n_lines": [
+    63,
+    63
+   ],
+   "first_difference": null
+  },
+  "gen_G4_vs_G1": {
+   "identical": true,
+   "bytes": [
+    2580,
+    2580
+   ],
+   "sha256": [
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf",
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf"
+   ],
+   "first_diff": null
+  }
+ },
+ "E1_threads": {
+  "gen_G5_vs_G2": {
+   "identical": false,
+   "bytes": [
+    2597,
+    2580
+   ],
+   "sha256": [
+    "f23c88404d9afebe9b1c0e930c505f17bd6b90c59d281c65632892a037d5df14",
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf"
+   ],
+   "first_diff": {
+    "byte_offset": 1278,
+    "len_a": 2597,
+    "len_b": 2580,
+    "common_tail_before": "he result of an arithmetic operation or the instruction being executed. Accessing registers is extremely fast, often in ",
+    "a_from_there": "a single clock cycle.\r\n2.  **Cache Memory (High Speed):** This is a small, fast memory located *between* the CPU and main memory (RAM). It acts as a buffer, sto",
+    "b_from_there": "nanoseconds.\r\n2.  **Cache Memory (High Speed):** This is a small, fast memory located *close to the CPU*. It acts as a buffer between the CPU and main memory (R"
+   }
+  },
+  "gen_G6_vs_G1": {
+   "identical": false,
+   "bytes": [
+    2597,
+    2580
+   ],
+   "sha256": [
+    "f23c88404d9afebe9b1c0e930c505f17bd6b90c59d281c65632892a037d5df14",
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf"
+   ],
+   "first_diff": {
+    "byte_offset": 1278,
+    "len_a": 2597,
+    "len_b": 2580,
+    "common_tail_before": "he result of an arithmetic operation or the instruction being executed. Accessing registers is extremely fast, often in ",
+    "a_from_there": "a single clock cycle.\r\n2.  **Cache Memory (High Speed):** This is a small, fast memory located *between* the CPU and main memory (RAM). It acts as a buffer, sto",
+    "b_from_there": "nanoseconds.\r\n2.  **Cache Memory (High Speed):** This is a small, fast memory located *close to the CPU*. It acts as a buffer between the CPU and main memory (R"
+   }
+  }
+ },
+ "smoke": {
+  "S0": {
+   "rc": "0",
+   "text_head": "\n## The Digital Memory Vault: How Computers Store and Retrieve Data\n\n**Introduction**\n\nIn the heart of every modern computer lies a complex and sophisticated system designed to\n\n"
+  },
+  "S1": {
+   "rc": "0",
+   "text_head": "\n## The Digital Memory Vault: How Computers Store and Retrieve Data\n\n**Introduction**\n\nImagine a world without computers, where information is stored in invisible ink and retrieved\n\n"
+  },
+  "S2": {
+   "rc": "0",
+   "text_head": "\n## The Digital Memory Vault: How Computers Store and Retrieve Data\n\n**Introduction**\n\nImagine a world without computers, where information is stored in invisible ink and retrieved\n\n"
+  },
+  "S3": {
+   "rc": "0",
+   "text_head": "\n## The Digital Memory Vault: How Computers Store and Retrieve Data\n\n**Introduction**\n\nImagine a world without computers, where information is stored in invisible ink and retrieved\n\n"
+  }
+ }
+}

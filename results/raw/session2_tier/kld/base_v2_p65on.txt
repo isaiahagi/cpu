@@ -1,0 +1,22 @@
+llama-perplexity.exe : 0.00.537.746 W load: control-looking token: 128247 '</s>' was not control-type; this is 
+probably a bug in the model. its type will be overridden
+At session2\exp_tier\run_checks_v2.ps1:19 char:5
++     & (Join-Path $bin 'llama-perplexity.exe') -m $model -f $text -c 5 ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.00.537.746 W ...l be overridden:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+0.02.201.729 I cmn          init: llama threadpool init, n_threads = 8
+0.02.256.597 I 
+0.02.256.658 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 
+| F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.02.257.258 I perplexity: saving all logits to 
+session2\exp_tier\kld\base_v2_p65on.bin
+0.02.257.271 I perplexity: tokenizing the input ..
+0.02.331.164 I perplexity: tokenization took 73.876 ms
+0.02.331.255 I perplexity: calculating perplexity over 24 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.85 minutes
+[1]28.1231,[2]21.7497,[3]11.1407,[4]11.5124,[5]9.5136,[6]inf,[7]inf,[8]inf,[9]inf,[10]inf,[11]inf,[12]inf,[13]inf,[14]inf,[15]inf,[16]inf,[17]inf,[18]inf,[19]inf,[20]inf,[21]inf,[22]inf,[23]inf,[24]inf,
+0.04.492.156 I perplexity: 2.14 seconds per pass - ETA 0.56.310.012 E Unexpected negative standard deviation of 
+log(prob)
+

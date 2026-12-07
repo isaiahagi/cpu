@@ -1,0 +1,107 @@
+1 block 1 pos 0 WARM orig-k4 d 0 median 54.88 load 10.0
+2 block 1 pos 0 WARM q40-k4 d 0 median 68.88 load 10.0
+3 block 1 pos 0 WARM orig-k2 d 0 median 79.93 load 5.0
+4 block 1 pos 0 WARM orig-k3 d 0 median 70.22 load 7.0
+5 block 1 pos 0 WARM q40-k2 d 0 median 90.27 load 7.0
+6 block 1 pos 0 WARM q40-k3 d 0 median 80.04 load 11.0
+7 block 1 pos 1  orig-k2 d 0 median 75.93 load 2.0
+8 block 1 pos 2  q40-k4 d 0 median 69.96 load 4.0
+9 block 1 pos 3  q40-k3 d 0 median 79.82 load 1.0
+10 block 1 pos 4  q40-k2 d 0 median 91.97 load 5.0
+11 block 1 pos 5  orig-k4 d 0 median 62.56 load 4.0
+12 block 1 pos 6  orig-k3 d 0 median 70.11 load 5.0
+13 block 2 pos 0 WARM orig-k4 d 0 median 58.62 load 5.0
+14 block 2 pos 0 WARM q40-k4 d 0 median 70.06 load 2.0
+15 block 2 pos 0 WARM orig-k2 d 0 median 80.04 load 11.0
+16 block 2 pos 0 WARM orig-k3 d 0 median 70.74 load 4.0
+17 block 2 pos 0 WARM q40-k2 d 0 median 91.37 load 4.0
+18 block 2 pos 0 WARM q40-k3 d 0 median 79.16 load 5.0
+19 block 2 pos 1  orig-k3 d 0 median 65.11 load 3.0
+20 block 2 pos 2  q40-k3 d 0 median 72.95 load 15.0
+21 block 2 pos 3  q40-k4 d 0 median 63.72 load 79.0
+22 block 2 pos 4  orig-k4 d 0 median 57.47 load 79.0
+23 block 2 pos 5  q40-k2 d 0 median 80.78 load 83.0
+24 block 2 pos 6  orig-k2 d 0 median 72.66 load 25.0
+25 block 3 pos 0 WARM orig-k4 d 0 median 63.52 load 10.0
+26 block 3 pos 0 WARM q40-k4 d 0 median 69.89 load 3.0
+27 block 3 pos 0 WARM orig-k2 d 0 median 80.85 load 3.0
+28 block 3 pos 0 WARM orig-k3 d 0 median 67.04 load 4.0
+29 block 3 pos 0 WARM q40-k2 d 0 median 91.98 load 8.0
+30 block 3 pos 0 WARM q40-k3 d 0 median 78.01 load 5.0
+31 block 3 pos 1  orig-k3 d 0 median 69.4 load 2.0
+32 block 3 pos 2  orig-k4 d 0 median 62.16 load 4.0
+33 block 3 pos 3  q40-k4 d 0 median 68.84 load 5.0
+34 block 3 pos 4  orig-k2 d 0 median 80.57 load 3.0
+35 block 3 pos 5  q40-k2 d 0 median 84.15 load 23.0
+36 block 3 pos 6  q40-k3 d 0 median 74.67 load 7.0
+37 block 4 pos 0 WARM orig-k4 d 0 median 60.06 load 26.0
+38 block 4 pos 0 WARM q40-k4 d 0 median 68.32 load 4.0
+39 block 4 pos 0 WARM orig-k2 d 0 median 77.45 load 9.0
+40 block 4 pos 0 WARM orig-k3 d 0 median 66.79 load 11.0
+41 block 4 pos 0 WARM q40-k2 d 0 median 91.85 load 2.0
+42 block 4 pos 0 WARM q40-k3 d 0 median 79.06 load 1.0
+43 block 4 pos 1  q40-k4 d 0 median 69.66 load 2.0
+44 block 4 pos 2  orig-k2 d 0 median 75.04 load 4.0
+45 block 4 pos 3  orig-k4 d 0 median 59.67 load 15.0
+46 block 4 pos 4  orig-k3 d 0 median 70.54 load 48.0
+47 block 4 pos 5  q40-k2 d 0 median 90.83 load 2.0
+48 block 4 pos 6  q40-k3 d 0 median 78.47 load 2.0
+49 block 5 pos 0 WARM orig-k4 d 0 median 56.07 load 5.0
+50 block 5 pos 0 WARM q40-k4 d 0 median 68.56 load 2.0
+51 block 5 pos 0 WARM orig-k2 d 0 median 66.12 load 12.0
+52 block 5 pos 0 WARM orig-k3 d 0 median 61.11 load 11.0
+53 block 5 pos 0 WARM q40-k2 d 0 median 92.34 load 11.0
+54 block 5 pos 0 WARM q40-k3 d 0 median 77.45 load 6.0
+55 block 5 pos 1  q40-k3 d 0 median 71.73 load 12.0
+56 block 5 pos 2  orig-k2 d 0 median 78.24 load 3.0
+57 block 5 pos 3  orig-k4 d 0 median 60.82 load 6.0
+58 block 5 pos 4  orig-k3 d 0 median 66.77 load 3.0
+59 block 5 pos 5  q40-k2 d 0 median 84.11 load 10.0
+60 block 5 pos 6  q40-k4 d 0 median 65.99 load 1.0
+### Phase 3 speed A/B: topk (tokens per second, tg128)
+
+Run id: topk20261207T003733. llama-bench, 3 repeats per launch, 5 blocks. Each block: one throwaway warm-up per distinct (program, model) at the deepest depth, then every (cell, depth) once in random order (seed 20261207). Per-launch value = median of the repeats.
+
+| cell | depth | launches | mean | median | SD | min to max | ms per token |
+|---|---|---|---|---|---|---|---|
+| orig-k4 | 0 | 5 | 60.54 | 60.82 | 2.06 | 57.5 to 62.6 | 16.52 |
+| orig-k3 | 0 | 5 | 68.39 | 69.40 | 2.35 | 65.1 to 70.5 | 14.62 |
+| orig-k2 | 0 | 5 | 76.49 | 75.93 | 3.03 | 72.7 to 80.6 | 13.07 |
+| q40-k4 | 0 | 5 | 67.63 | 68.84 | 2.69 | 63.7 to 70.0 | 14.79 |
+| q40-k3 | 0 | 5 | 75.53 | 74.67 | 3.50 | 71.7 to 79.8 | 13.24 |
+| q40-k2 | 0 | 5 | 86.37 | 84.15 | 4.81 | 80.8 to 92.0 | 11.58 |
+
+### Comparisons (declared in the spec before the run)
+
+| depth | base | test | mean diff | percent of base | 95 percent interval (percent of base) | Mann-Whitney p | ranges | verdict |
+|---|---|---|---|---|---|---|---|---|
+| 0 | orig-k4 | orig-k3 | +7.85 | +13.0% | +7.6% to +18.3% | 0.008 | no overlap | clear |
+| 0 | orig-k4 | orig-k2 | +15.95 | +26.4% | +20.0% to +32.7% | 0.008 | no overlap | clear |
+| 0 | orig-k4 | q40-k4 | +7.10 | +11.7% | +5.9% to +17.6% | 0.008 | no overlap | clear |
+| 0 | orig-k4 | q40-k3 | +14.99 | +24.8% | +17.6% to +32.0% | 0.008 | no overlap | clear |
+| 0 | orig-k4 | q40-k2 | +25.83 | +42.7% | +33.0% to +52.4% | 0.008 | no overlap | clear |
+| 0 | q40-k4 | q40-k3 | +7.89 | +11.7% | +4.9% to +18.5% | 0.008 | no overlap | clear |
+
+CPU load of the whole machine just before each measured launch (percent): median 4, max 83. Launches with load above 30: [21, 22, 23, 46].
+Flag check: launches whose reported depth or thread count did not match the request: none. flash_attn values seen: ['-1']. build_commit seen: 2ed8d0971. GGML_FA_* switches in effect (per launch, as recorded): ['{}'].
+
+### Every launch (warm-ups marked)
+
+| seq | block | pos | warmup | cell | depth | start | repeats | median | load |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 0 | yes | orig-k4 | 0 | 2026-12-07T00:37:36 | 54.9 | 54.88 | 10.0 |
+| 2 | 1 | 0 | yes | q40-k4 | 0 | 2026-12-07T00:37:45 | 68.9 | 68.88 | 10.0 |
+| 3 | 1 | 0 | yes | orig-k2 | 0 | 2026-12-07T00:37:54 | 79.9 | 79.93 | 5.0 |
+| 4 | 1 | 0 | yes | orig-k3 | 0 | 2026-12-07T00:38:01 | 70.2 | 70.22 | 7.0 |
+| 5 | 1 | 0 | yes | q40-k2 | 0 | 2026-12-07T00:38:09 | 90.3 | 90.27 | 7.0 |
+| 6 | 1 | 0 | yes | q40-k3 | 0 | 2026-12-07T00:38:16 | 80.0 | 80.04 | 11.0 |
+| 7 | 1 | 1 |  | orig-k2 | 0 | 2026-12-07T00:38:23 | 75.9, 80.3, 68.3 | 75.93 | 2.0 |
+| 8 | 1 | 2 |  | q40-k4 | 0 | 2026-12-07T00:38:33 | 69.8, 70.3, 70.0 | 69.96 | 4.0 |
+| 9 | 1 | 3 |  | q40-k3 | 0 | 2026-12-07T00:38:44 | 78.6, 79.8, 80.3 | 79.82 | 1.0 |
+| 10 | 1 | 4 |  | q40-k2 | 0 | 2026-12-07T00:38:56 | 88.4, 92.0, 92.0 | 91.97 | 5.0 |
+| 11 | 1 | 5 |  | orig-k4 | 0 | 2026-12-07T00:39:05 | 62.6, 62.4, 63.7 | 62.56 | 4.0 |
+| 12 | 1 | 6 |  | orig-k3 | 0 | 2026-12-07T00:39:17 | 70.2, 70.1, 65.3 | 70.11 | 5.0 |
+| 13 | 2 | 0 | yes | orig-k4 | 0 | 2026-12-07T00:39:27 | 58.6 | 58.62 | 5.0 |
+| 14 | 2 | 0 | yes | q40-k4 | 0 | 2026-12-07T00:39:33 | 70.1 | 70.06 | 2.0 |
+| 15 | 2 | 0 | yes | orig-k2 | 0 | 2026-12-07T00:39:39 | 80.0 | 80.04 | 11.0 |
+| 16 | 2 | 0 | yes | orig-k3 | 0 | 2026-12-07T00:39:46 | 70.7 | 70.74 | 4.0 |

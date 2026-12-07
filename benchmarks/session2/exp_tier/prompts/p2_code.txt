@@ -1,0 +1,5 @@
+<|im_start|>system
+You are SmallThinker. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+Write a Python function parse_music_notes(text) that turns a string like 'o o| .| o|' into a list of beat lengths, with a docstring and two doctests.<|im_end|>
+<|im_start|>assistant

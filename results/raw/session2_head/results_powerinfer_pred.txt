@@ -1,0 +1,17 @@
+fc1 (128, 1536) |fc1| 11.227  fc2 (151936, 128) |fc2| 223.789
+PRED set=data_text n=12288 active_rows mean=4990 median=2438 p95=15789 head_MB_mean=17.3 (predictor 11.0 MB at Q4_0)
+PRED set=data_text rule z>0: top1_in=0.93604 top40_in=0.08944 mass_in=0.86944
+PRED set=data_text rank-proxy m=1024 head_MB=12.3 top1_in=0.85132 top40_in=0.06551
+PRED set=data_text rank-proxy m=2048 head_MB=13.6 top1_in=0.88672 top40_in=0.10596
+PRED set=data_text rank-proxy m=4096 head_MB=16.2 top1_in=0.91650 top40_in=0.16960
+PRED set=data_text rank-proxy m=8192 head_MB=21.4 top1_in=0.94434 top40_in=0.26318
+PRED set=data_text rank-proxy m=16384 head_MB=31.7 top1_in=0.96549 top40_in=0.39787
+PRED set=data_text rank-proxy m=32768 head_MB=52.3 top1_in=0.98006 top40_in=0.58122
+PRED set=data_gen n=6652 active_rows mean=11180 median=5566 p95=42658 head_MB_mean=25.1 (predictor 11.0 MB at Q4_0)
+PRED set=data_gen rule z>0: top1_in=0.94077 top40_in=0.05652 mass_in=0.93309
+PRED set=data_gen rank-proxy m=1024 head_MB=12.3 top1_in=0.78082 top40_in=0.01999
+PRED set=data_gen rank-proxy m=2048 head_MB=13.6 top1_in=0.82998 top40_in=0.04104
+PRED set=data_gen rank-proxy m=4096 head_MB=16.2 top1_in=0.87492 top40_in=0.07336
+PRED set=data_gen rank-proxy m=8192 head_MB=21.4 top1_in=0.91341 top40_in=0.12462
+PRED set=data_gen rank-proxy m=16384 head_MB=31.7 top1_in=0.94257 top40_in=0.21302
+PRED set=data_gen rank-proxy m=32768 head_MB=52.3 top1_in=0.96362 top40_in=0.37342

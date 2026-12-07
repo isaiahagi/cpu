@@ -1,0 +1,22 @@
+tokens replayed 3000, threads 4, up rows 864 B, model up buffer 679 MB
+sparse list build (single thread, includes vector growth) 0.059 ms/token
+active neurons 0.2350, active groups of 8 0.6597
+round 0 dense     3.136 ms/token, 84.9 MB/token, 27.09 GB/s (check 3.35e+06)
+round 0 sparse    1.373 ms/token, 20.0 MB/token, 14.54 GB/s (check 6.5e+05)
+round 0 sparse-g8 2.157 ms/token, 56.0 MB/token, 25.97 GB/s (check 2.21e+06)
+round 1 sparse    1.374 ms/token, 20.0 MB/token, 14.53 GB/s (check 6.5e+05)
+round 1 sparse-g8 2.124 ms/token, 56.0 MB/token, 26.39 GB/s (check 2.21e+06)
+round 1 dense     3.105 ms/token, 84.9 MB/token, 27.35 GB/s (check 3.35e+06)
+round 2 sparse-g8 2.200 ms/token, 56.0 MB/token, 25.47 GB/s (check 2.21e+06)
+round 2 dense     3.131 ms/token, 84.9 MB/token, 27.13 GB/s (check 3.35e+06)
+round 2 sparse    1.396 ms/token, 20.0 MB/token, 14.30 GB/s (check 6.5e+05)
+round 3 dense     3.072 ms/token, 84.9 MB/token, 27.65 GB/s (check 3.35e+06)
+round 3 sparse    1.333 ms/token, 20.0 MB/token, 14.97 GB/s (check 6.5e+05)
+round 3 sparse-g8 2.199 ms/token, 56.0 MB/token, 25.48 GB/s (check 2.21e+06)
+round 4 sparse    1.358 ms/token, 20.0 MB/token, 14.70 GB/s (check 6.5e+05)
+round 4 sparse-g8 2.221 ms/token, 56.0 MB/token, 25.23 GB/s (check 2.21e+06)
+round 4 dense     3.076 ms/token, 84.9 MB/token, 27.62 GB/s (check 3.35e+06)
+RESULT dense     median 3.105 ms/token (min 3.072 max 3.136)
+RESULT sparse    median 1.373 ms/token (min 1.333 max 1.396)
+RESULT sparse-g8 median 2.199 ms/token (min 2.124 max 2.221)
+RESULT sparse/dense time ratio 0.442 (bytes ratio 0.235); sparse-g8/dense 0.708 (bytes ratio 0.660)

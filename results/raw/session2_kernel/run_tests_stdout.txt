@@ -1,0 +1,158 @@
+﻿03:55:02 step S0 LLAMA_SPARSE_UP=0: smoke, 32 tokens
+03:55:07 step S1 LLAMA_SPARSE_UP=1: smoke, 32 tokens
+03:55:11 step S2 LLAMA_SPARSE_UP=2: smoke, 32 tokens
+03:55:14 step S3 LLAMA_SPARSE_UP=3: smoke, 32 tokens
+03:55:17 step G1 LLAMA_SPARSE_UP=2: greedy 512, dense op
+03:55:30 step G2 LLAMA_SPARSE_UP=1: greedy 512, sparse op (E1-gen vs G1)
+03:55:42 step G3 LLAMA_SPARSE_UP=0: greedy 512, stock repacked (E2 vs G2)
+03:55:55 step G4 LLAMA_SPARSE_UP=3: greedy 512, stock MUL_MAT_ID plain up (E0 vs G1)
+03:56:08 step G5 LLAMA_SPARSE_UP=1: greedy 512, sparse op, 3 threads (E1-threads vs G2)
+03:56:20 step P1 LLAMA_SPARSE_UP=2: base file, dense op
+03:57:18 step P2 LLAMA_SPARSE_UP=2: control: dense op vs its own base
+03:58:15 step P3 LLAMA_SPARSE_UP=1: E1: sparse op vs dense base
+03:59:02 step P4 LLAMA_SPARSE_UP=1: base file, sparse op (E1-bin, E1-PPL)
+03:59:49 step P5 LLAMA_SPARSE_UP=0: base file, stock repacked
+04:00:40 step P6 LLAMA_SPARSE_UP=1: E2: sparse op vs stock base
+04:01:28 step P7 LLAMA_SPARSE_UP=3: E0: stock MUL_MAT_ID plain up vs dense base
+{
+ "steps_done": [
+  "S0",
+  "S1",
+  "S2",
+  "S3",
+  "G1",
+  "G2",
+  "G3",
+  "G4",
+  "G5",
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "P7"
+ ],
+ "E1": {
+  "kl_literal": {
+   "mean_kld": null,
+   "same_top_p": "100.000 � 0.000 %",
+   "prints_0.000000_and_100.000%": false
+  },
+  "kl_control_P2": {
+   "mean_kld": null,
+   "same_top_p": "100.000 � 0.000 %"
+  },
+  "kl_lines_P3_vs_control_P2": {
+   "identical": true,
+   "n_lines": [
+    63,
+    63
+   ],
+   "first_difference": null
+  },
+  "ppl_q_P3_vs_P2": {
+   "P3": null,
+   "P2": null,
+   "equal": true
+  },
+  "final_ppl_P4_vs_P1": {
+   "P4": "11.0590 +/- 0.43655",
+   "P1": "11.0590 +/- 0.43655",
+   "final_equal": true,
+   "chunks_equal": true
+  },
+  "base_files_m1_vs_m2_identical": true,
+  "gen_G2_vs_G1": {
+   "identical": true,
+   "bytes": [
+    2580,
+    2580
+   ],
+   "sha256": [
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf",
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf"
+   ],
+   "first_diff": null
+  }
+ },
+ "E2": {
+  "kl_P6": {
+   "mean_ppl_q": null,
+   "mean_ppl_base": null,
+   "mean_kld": null,
+   "max_kld": "0.435942",
+   "p999_kld": "0.167690",
+   "p99_kld": "0.053884",
+   "median_kld": "0.001685",
+   "min_kld": "-0.000031",
+   "rms_dp": "1.685 � 0.065 %",
+   "same_top_p": "96.683 � 0.229 %"
+  },
+  "stock_final_ppl_P5": "11.0251 +/- 0.43476",
+  "sparse_final_ppl_P4": "11.0590 +/- 0.43655",
+  "gen_G2_vs_G3": {
+   "identical": false,
+   "bytes": [
+    2580,
+    2555
+   ],
+   "sha256": [
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf",
+    "3899314969c27d576766169f29a485a4df861169f379425b3ef21877506925ea"
+   ],
+   "first_diff": {
+    "byte_offset": 93,
+    "len_a": 2580,
+    "len_b": 2555,
+    "common_tail_before": "\r\n## The Digital Memory Vault: How Computers Store and Retrieve Data\r\n\r\n**Introduction**\r\n\r\nI",
+    "a_from_there": "magine a world without computers, where information is stored in invisible ink and retrieved with a flick of a switch. This is the reality of how computers func",
+    "b_from_there": "n the heart of every modern computer lies a complex and sophisticated system designed to manage the vast and ever-growing amounts of information we rely on dail"
+   }
+  }
+ },
+ "E0": {
+  "kl_lines_P7_vs_control_P2": {
+   "identical": true,
+   "n_lines": [
+    63,
+    63
+   ],
+   "first_difference": null
+  },
+  "gen_G4_vs_G1": {
+   "identical": true,
+   "bytes": [
+    2580,
+    2580
+   ],
+   "sha256": [
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf",
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf"
+   ],
+   "first_diff": null
+  }
+ },
+ "E1_threads": {
+  "gen_G5_vs_G2": {
+   "identical": false,
+   "bytes": [
+    2597,
+    2580
+   ],
+   "sha256": [
+    "f23c88404d9afebe9b1c0e930c505f17bd6b90c59d281c65632892a037d5df14",
+    "c38a0d4ec0cf0323f1f9fa2fee901943e056bd279227942d8a5b20377e4a8fdf"
+   ],
+   "first_diff": {
+    "byte_offset": 1278,
+    "len_a": 2597,
+    "len_b": 2580,
+    "common_tail_before": "he result of an arithmetic operation or the instruction being executed. Accessing registers is extremely fast, often in ",
+    "a_from_there": "a single clock cycle.\r\n2.  **Cache Memory (High Speed):** This is a small, fast memory located *between* the CPU and main memory (RAM). It acts as a buffer, sto",
+    "b_from_there": "nanoseconds.\r\n2.  **Cache Memory (High Speed):** This is a small, fast memory located *close to the CPU*. It acts as a buffer between the CPU and main memory (R"
+   }
+  },
+  "gen_G6_vs_G1": null
+ }
+}

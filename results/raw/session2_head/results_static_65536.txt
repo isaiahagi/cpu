@@ -1,0 +1,18 @@
+HEAD output.weight type q6_K D 1536 V 151936 row_bytes 1260 total_MB 191.4
+SET text positions 12288
+SET gen positions 6652
+SPLIT text fit 6144 test 3000
+SPLIT gen fit 3090 test 3000
+SANITY recomputed_vs_llama_logits max_abs_diff 7.63e-06 over 3200 logits (400 positions)
+FREQ distinct top tokens on fit: 1857
+PCA energy: r16=0.3903 r32=0.4532 r64=0.5304 r128=0.6213 r192=0.6816 r256=0.7276 r384=0.7956 r512=0.8449
+STATIC keep_file ../exp_prune/keep2_65536.txt kept 65536 dropped 86400
+STATIC set=text r=16 n=3000 top1_in=0.99900 cert_top1=0.00000 fallback=1.00000 fixed_MB=84.48 mean_head_MB=193.34 (full head 191.44)
+STATIC set=gen r=16 n=3000 top1_in=0.99633 cert_top1=0.00000 fallback=1.00000 fixed_MB=84.48 mean_head_MB=193.34 (full head 191.44)
+STATIC set=text r=32 n=3000 top1_in=0.99900 cert_top1=0.00000 fallback=1.00000 fixed_MB=85.86 mean_head_MB=194.72 (full head 191.44)
+STATIC set=gen r=32 n=3000 top1_in=0.99633 cert_top1=0.00000 fallback=1.00000 fixed_MB=85.86 mean_head_MB=194.72 (full head 191.44)
+STATIC set=text r=64 n=3000 top1_in=0.99900 cert_top1=0.00000 fallback=1.00000 fixed_MB=88.62 mean_head_MB=197.49 (full head 191.44)
+STATIC set=gen r=64 n=3000 top1_in=0.99633 cert_top1=0.00000 fallback=1.00000 fixed_MB=88.62 mean_head_MB=197.49 (full head 191.44)
+STATIC set=text r=128 n=3000 top1_in=0.99900 cert_top1=0.00000 fallback=1.00000 fixed_MB=94.15 mean_head_MB=203.02 (full head 191.44)
+STATIC set=gen r=128 n=3000 top1_in=0.99633 cert_top1=0.00000 fallback=1.00000 fixed_MB=94.15 mean_head_MB=203.02 (full head 191.44)
+DONE total 11.4 s

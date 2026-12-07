@@ -1,0 +1,21 @@
+llama-perplexity.exe : 0.00.443.060 W load: control-looking token: 128247 '</s>' was not control-type; this is 
+probably a bug in the model. its type will be overridden
+At session2\exp_tier\run_checks_v2.ps1:19 char:5
++     & (Join-Path $bin 'llama-perplexity.exe') -m $model -f $text -c 5 ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.00.443.060 W ...l be overridden:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+0.03.951.123 I cmn          init: llama threadpool init, n_threads = 8
+0.04.006.444 I 
+0.04.006.482 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 
+| F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.04.006.806 I perplexity: saving all logits to 
+session2\exp_tier\kld\base_prunedv1_p65off.bin
+0.04.006.815 I perplexity: tokenizing the input ..
+0.04.085.348 I perplexity: tokenization took 78.522 ms
+0.04.085.439 I perplexity: calculating perplexity over 24 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.88 minutes
+[1]28.1967,[2]21.8177,[3]11.1666,[4]11.5404,[5]9.5370,[6]12.3259,[7]10.8369,[8]11.3429,[9]11.7512,[10]10.9615,[11]11.6630,[12]12.3257,[13]13.1468,[14]14.2047,[15]12.4614,[16]12.5278,[17]12.9725,[18]12.4190,[19]12.3208,[20]11.4292,[21]10.3941,[22]10.6435,[23]10.9022,[24]11.0251,
+0.06.362.829 I perplexity: 2.25 seconds per pass - ETA 0.57.674.103 I Final estimate: PPL = 11.0251 +/- 0.43476
+

@@ -1,0 +1,22 @@
+0 block 0 pos -1 WARM bench_d0 54.04 load 12.0
+1 block 0 pos -1 WARM cli_greedy 54.33 load 1.0
+2 block 0 pos -1 WARM server_warm 58.62 load 40.0
+3 block 0 pos -1 WARM pr_bench_d0 73.46 load 11.0
+4 block 0 pos -1 WARM pr_cli_greedy 65.83 load 10.0
+5 block 0 pos 0  bench_d0 58.24 load 48.0
+6 block 0 pos 1  cli_greedy 60.6 load 15.0
+python : Traceback (most recent call last):
+At session2\window_0124.ps1:6 char:1
++ python -X utf8 gap_ab.py run *> (Join-Path $s2 'exp_gap\run_gap_stdou ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "session2\exp_gap\gap_ab.py", line 214, in <module>
+    res = launch(cell, warm)
+  File "session2\exp_gap\gap_ab.py", line 141, in launch
+    res = run_cli(cell)
+  File "session2\exp_gap\gap_ab.py", line 83, in run_cli
+    m = ev[-1]
+        ~~^^^^
+IndexError: list index out of range

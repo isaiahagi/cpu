@@ -1,0 +1,20 @@
+﻿patched src/llama-model.h
+patched src/models/smallthinker.cpp
+patched src/models/smallthinker.cpp
+patched src/models/smallthinker.cpp
+patched src/models/smallthinker.cpp
+patched src/llama-context.cpp
+patched src/llama-context.cpp
+patched src/llama-context.cpp
+done
+exit code 0
+-- UI: embedded 0 assets
+
+Name                   Length LastWriteTime       
+----                   ------ -------------       
+llama-bench.exe      16466432 12/7/2026 2:55:49 AM
+llama-completion.exe 16269824 12/7/2026 2:55:49 AM
+llama-perplexity.exe 16340992 12/7/2026 2:55:49 AM
+llama-server.exe     22834688 12/7/2026 2:55:50 AM
+
+

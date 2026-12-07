@@ -1,0 +1,2 @@
+UNION set=data_text n=12288 static_top1_in=0.99813 union_top1_in=0.99829 extra_rows_mean=1068 median=105 p95=3431 extra_MB_mean=1.3 (+11.0 MB predictor)
+UNION set=data_gen n=6652 static_top1_in=0.99519 union_top1_in=0.99684 extra_rows_mean=3438 median=440 p95=19367 extra_MB_mean=4.3 (+11.0 MB predictor)

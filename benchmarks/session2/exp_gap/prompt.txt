@@ -1,0 +1,5 @@
+<|im_start|>system
+You are SmallThinker. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+Write an essay of about 600 words about how a computer stores data in memory and reads it back, with a short introduction, three sections with headings, and a conclusion.<|im_end|>
+<|im_start|>assistant

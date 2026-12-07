@@ -1,0 +1,4 @@
+chat 5335114 tokens, 53085 distinct
+math 1363417 tokens, 14135 distinct
+python 6388619 tokens, 37948 distinct
+ccode 7766517 tokens, 28713 distinct

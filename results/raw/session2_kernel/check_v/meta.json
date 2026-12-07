@@ -1,0 +1,135 @@
+{
+ "started": "2026-12-07T04:16:06",
+ "binary_sha256": "b70024e4f5f3537e1655037962e3f0acdfe431650e3898d5f2ec047e2ec946c9",
+ "env_LLAMA_GGML": {
+  "LLAMA_ARG_SPEC_TYPE": "ngram-simple"
+ },
+ "steps": [
+  {
+   "step": "V0",
+   "mode": 0,
+   "cmd": [
+    "session2/kernel_sparse/build/bin/llama-completion.exe",
+    "-m",
+    "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf",
+    "-f",
+    "session2/kernel_sparse/prompt.txt",
+    "-n",
+    "8",
+    "--temp",
+    "0",
+    "--seed",
+    "42",
+    "--ignore-eos",
+    "-no-cnv",
+    "--no-display-prompt",
+    "-c",
+    "4096",
+    "-t",
+    "8",
+    "-lv",
+    "5"
+   ],
+   "rc": 0,
+   "finished": "2026-12-07T04:16:11",
+   "lines": [
+    "llama_sparse_up_mode: LLAMA_SPARSE_UP = 0 (stock)"
+   ]
+  },
+  {
+   "step": "V1",
+   "mode": 1,
+   "cmd": [
+    "session2/kernel_sparse/build/bin/llama-completion.exe",
+    "-m",
+    "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf",
+    "-f",
+    "session2/kernel_sparse/prompt.txt",
+    "-n",
+    "8",
+    "--temp",
+    "0",
+    "--seed",
+    "42",
+    "--ignore-eos",
+    "-no-cnv",
+    "--no-display-prompt",
+    "-c",
+    "4096",
+    "-t",
+    "8",
+    "-lv",
+    "5"
+   ],
+   "rc": 0,
+   "finished": "2026-12-07T04:16:13",
+   "lines": [
+    "llama_sparse_up_mode: LLAMA_SPARSE_UP = 1 (sparse up op)",
+    "build_moe_ffn: up of the MoE layers computed by the sparse up op (LLAMA_SPARSE_UP = 1)"
+   ]
+  },
+  {
+   "step": "V2",
+   "mode": 2,
+   "cmd": [
+    "session2/kernel_sparse/build/bin/llama-completion.exe",
+    "-m",
+    "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf",
+    "-f",
+    "session2/kernel_sparse/prompt.txt",
+    "-n",
+    "8",
+    "--temp",
+    "0",
+    "--seed",
+    "42",
+    "--ignore-eos",
+    "-no-cnv",
+    "--no-display-prompt",
+    "-c",
+    "4096",
+    "-t",
+    "8",
+    "-lv",
+    "5"
+   ],
+   "rc": 0,
+   "finished": "2026-12-07T04:16:16",
+   "lines": [
+    "llama_sparse_up_mode: LLAMA_SPARSE_UP = 2 (dense up op)",
+    "build_moe_ffn: up of the MoE layers computed by the dense up op (LLAMA_SPARSE_UP = 2)"
+   ]
+  },
+  {
+   "step": "V3",
+   "mode": 3,
+   "cmd": [
+    "session2/kernel_sparse/build/bin/llama-completion.exe",
+    "-m",
+    "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf",
+    "-f",
+    "session2/kernel_sparse/prompt.txt",
+    "-n",
+    "8",
+    "--temp",
+    "0",
+    "--seed",
+    "42",
+    "--ignore-eos",
+    "-no-cnv",
+    "--no-display-prompt",
+    "-c",
+    "4096",
+    "-t",
+    "8",
+    "-lv",
+    "5"
+   ],
+   "rc": 0,
+   "finished": "2026-12-07T04:16:18",
+   "lines": [
+    "llama_sparse_up_mode: LLAMA_SPARSE_UP = 3 (stock MUL_MAT_ID, plain up weights)"
+   ]
+  }
+ ]
+}

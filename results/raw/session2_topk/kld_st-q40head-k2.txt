@@ -1,0 +1,36 @@
+{
+ "time": "2026-12-07T00:52:08",
+ "label": "st-q40head-k2",
+ "model": "st-q40head-k2.gguf",
+ "tag": "st_orig",
+ "extra": [],
+ "engine": "tools\\llama.cpp-b13024\\llama-perplexity.exe",
+ "env": {},
+ "chunks": 24,
+ "ctx": 512,
+ "seconds": 62,
+ "mean_kld": [
+  0.660354,
+  0.01016
+ ],
+ "median_kld": 0.46466,
+ "p99_kld": 3.789861,
+ "p999_kld": 6.813606,
+ "max_kld": 10.861615,
+ "same_top_p": [
+  62.304,
+  0.62
+ ],
+ "rms_dp": [
+  22.731,
+  0.359
+ ],
+ "ppl_q": [
+  17.121517,
+  0.684796
+ ],
+ "ppl_base": [
+  11.03287,
+  0.434638
+ ]
+}

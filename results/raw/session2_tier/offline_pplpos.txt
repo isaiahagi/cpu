@@ -1,0 +1,10 @@
+HEAD output.weight type q6_K D 1536 V 151936 row_bytes 1260 total_MB 191.4
+SET text positions 12288
+SPLIT text fit 6144 test 6144
+SANITY recomputed_vs_llama_logits max_abs_diff 7.63e-06 over 1600 logits (200 positions)
+TIER keep_file session2\exp_list3\keep3_65536.txt kept 65536 tail 86400 kept_MB 82.58
+TIER type q2_K tail_row_bytes 504 tail_MB 43.55 head_MB 126.12
+TIER set=text n=6120 lse_check_max_abs_diff=8.77e-06
+TIER set=text cat=all type=q2_K rescore_m=none n=6120 kl_mean=0.00422 kl_p99=0.0582 same_top1=0.99493 top40_overlap=0.9886 rescored_rows=0.00
+TIER set=text cat=all type=q2_K rescore_m=1 n=6120 kl_mean=0.00327 kl_p99=0.0329 same_top1=0.99951 top40_overlap=0.9886 rescored_rows=0.03
+TIER set=text cat=all type=q2_K rescore_m=3 n=6120 kl_mean=0.00236 kl_p99=0.0220 same_top1=1.00000 top40_overlap=0.9889 rescored_rows=0.13

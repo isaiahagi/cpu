@@ -1,0 +1,7 @@
+﻿
+To solve this problem, we need to parse a string containing musical note durations separated by spaces and commas into a list of integers representing the beat lengths. The solution involves splitting the input string into individual note durations and converting them into integers.
+
+### Approach
+1. **Problem Analysis**: The input string consists of musical note durations separated by spaces and commas. The goal is to convert this string into a list of integers where each integer represents the beat length of a note.
+2. **Key Insight**: The input string can contain both spaces and commas as delimiters. We need to split the string into parts using these delimiters and then convert
+

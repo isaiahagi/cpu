@@ -1,0 +1,69 @@
+== A. today
+bytes/token 551 MB; model 62.8 tok/s (measured 63-64); 64 tok/s x 545 MB = 34.9 GB/s average
+ceiling at 41.7 GB/s with no other cost: 76.5 tok/s; at paper 51.2 GB/s: 93.9
+
+== B. tok/s allowed by bytes per token (batch 1)
+MB/token | 37.0 GB/s + 1.04 ms | 41.7 GB/s + 1.04 ms | pure bandwidth 41.7 GB/s
+  545    |   63.4              |   70.9              |   76.5
+  500    |   68.7              |   76.7              |   83.4
+  450    |   75.7              |   84.5              |   92.7
+  400    |   84.4              |   94.1              |  104.2
+  350    |   95.2              |  106.0              |  119.1
+  330    |  100.4              |  111.7              |  126.4
+  300    |  109.3              |  121.4              |  139.0
+  250    |  128.3              |  142.1              |  166.8
+  200    |  155.1              |  171.3              |  208.5
+  150    |  196.3              |  215.7              |  278.0
+100 tok/s needs <= 332 MB/token at 37.0 GB/s; <= 374 MB at 41.7 GB/s; with zero other cost <= 417 MB
+
+== C. dense models, tok/s ceiling = 37 GB/s / file
+Qwen3-0.6B Q4_0 (~0.38 GB, CLAIMED size)        97.4  ( 109.7 at 41.7)
+1B Q4 0.65GB                                    56.9  (  64.2 at 41.7)
+Qwen3.5-2B Q4_K_M                               28.9  (  32.6 at 41.7)
+Bonsai-2 2B ternary 0.547GB                     67.6  (  76.2 at 41.7)
+DeepSeek-R1-1.5B                                33.0  (  37.2 at 41.7)
+Bonsai-2 2B measured 48.3 tok/s => effective 26.4 GB/s (kernel-limited, 71% of 37, 63% of 41.7)
+
+== D. several tokens per weight read, SmallThinker (MoE: experts grow, head+attn read once)
+k | experts(real) MB | step MB real | MB per token if all accepted | ceiling tok/s if all accepted (other ops x(1+0.5(k-1)))
+1 |    255          |    551       |    551                       |   62.8   (independent routing step 551 MB)
+2 |    422          |    718       |    359                       |   95.4   (independent routing step 774 MB)
+4 |    679          |    975       |    244                       |  138.2   (independent routing step 1140 MB)
+8 |   1012          |   1308       |    164                       |  199.8   (independent routing step 1635 MB)
+
+needed tokens per step E(k) for 100 tok/s, and acceptance a (chain, E=(1-a^k)/(1-a))
+k=2: need E=2.10 > k, impossible
+k=4: step  28.9 ms -> need E>=2.89 of max 4; needs acceptance per drafted token a>=0.79
+k=8: step  40.0 ms -> need E>=4.00 of max 8; needs acceptance per drafted token a>=0.79
+
+break-even acceptance vs plain decode (64 tok/s) ignoring draft cost:
+k=2: E>=1.32, a>=0.32
+k=4: E>=1.82, a>=0.48
+k=8: E>=2.51, a>=0.61
+
+== E. levers on the bytes (all CALCULATED upper bounds, batch 1, empty chat)
+today                                                            551 MB ->   62.8 tok/s  (   +0% vs model of today)
+head Q6_K -> Q5_K (measured KL moves, see phase3_head_kld)       520 MB ->   66.3 tok/s  (   +6% vs model of today)
+head Q6_K -> Q4_K                                                491 MB ->   69.9 tok/s  (  +11% vs model of today)
+head 2-bit proxy (76 MB) + exact rescore of ~64 rows             436 MB ->   78.0 tok/s  (  +24% vs model of today)
+head SVD/preview r=192 int4 (~15 MB) + exact rescore 2k rows (2.6 MB)   378 MB ->   88.9 tok/s  (  +42% vs model of today)
+head cluster MIPS (1.5 MB centroids + 5% rows 9.5 MB)            371 MB ->   90.4 tok/s  (  +44% vs model of today)
+experts top-4 -> top-3 (no head change)                          487 MB ->   70.4 tok/s  (  +12% vs model of today)
+experts top-4 -> top-2                                           424 MB ->   80.1 tok/s  (  +28% vs model of today)
+exact ReGLU skip, stock repacked layout: up 8-groups 33% + down blocks 11%   514 MB ->   67.0 tok/s  (   +7% vs model of today)
+exact ReGLU skip, row-granular up only (0.76 x 85)               486 MB ->   70.5 tok/s  (  +12% vs model of today)
+up+down skip, relayout, upper bound (0.76 x 170)                 422 MB ->   80.4 tok/s  (  +28% vs model of today)
+gate+up+down skip with perfect predictor (0.76 x 255)            357 MB ->   93.5 tok/s  (  +49% vs model of today)
+attention weights Q4_0 -> 3.5 bit (lossy)                        529 MB ->   65.2 tok/s  (   +4% vs model of today)
+experts Q4_0 -> 3.5 bit (lossy, kernel speed unknown)            494 MB ->   69.4 tok/s  (  +11% vs model of today)
+
+combos:
+head preview (-180) + row-granular up skip (-65)                 306 MB ->  107.4 tok/s  (  +71% vs model of today)
+head preview (-180) + gate-predicted FFN skip (-0.6 x 255 realised)   218 MB ->  144.3 tok/s  ( +130% vs model of today)
+same + memory 41.7 GB/s (wall of today's DIMMs)                  218 MB ->  159.5 tok/s  ( +154% vs model of today)
+same + DDR4-3600/FCLK1800 (+12.5% = 46.9 GB/s)                   218 MB ->  175.8 tok/s  ( +180% vs model of today)
+only memory tuning to 46.9 GB/s                                  551 MB ->   70.0 tok/s  (  +12% vs model of today)
+
+other-op fusion: eliminate all 1.04 ms: 67.2 tok/s at today's bytes;  at 300 MB: 123.3 vs 109.3
+
+L3 trick bound: 16 MB L3 pinned of 551.0 MB = 2.9% of bytes

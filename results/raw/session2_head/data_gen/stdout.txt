@@ -1,0 +1,1 @@
+HEADLAB_RESULT mode gen positions 6652 n_embd 1536 n_vocab 151936 layers 32 n_used 4 n_ff 768 topn 64

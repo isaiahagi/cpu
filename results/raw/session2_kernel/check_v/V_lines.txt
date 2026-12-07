@@ -1,0 +1,32 @@
+Check V: the lines of out_check/V0..V3.log that matter, with their line numbers (full logs are about 550 KB each at -lv 5).
+Extracted 2026-12-07 04:16:55 by vcheck_result.py; pattern: step header, llama_sparse_up_mode, build_moe_ffn, end of the fit step, fallback warnings, eval time.
+
+== V0.log (4270 lines) ==
+    1: # step V0, LLAMA_SPARSE_UP=0, cmd: session2/kernel_sparse/build/bin/llama-completion.exe -m models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf -f session2/kernel_sparse/prompt.txt -n 8 --temp 0 --seed 42 --ignore-eos -no-cnv --no-display-prompt -c 4096 -t 8 -lv 5
+  190: 0.00.182.149 I llama_sparse_up_mode: LLAMA_SPARSE_UP = 0 (stock)
+ 1942: 0.00.247.392 I common_fit_params: successfully fit params to free device memory
+ 4261: 0.04.382.085 I common_perf_print:        eval time =     128.47 ms /     7 runs   (   18.35 ms per token,    54.49 tokens per second)
+       V0.out (8 tokens): '\n## The Digital Memory Vault: How\n\n'
+
+== V1.log (4239 lines) ==
+    1: # step V1, LLAMA_SPARSE_UP=1, cmd: session2/kernel_sparse/build/bin/llama-completion.exe -m models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf -f session2/kernel_sparse/prompt.txt -n 8 --temp 0 --seed 42 --ignore-eos -no-cnv --no-display-prompt -c 4096 -t 8 -lv 5
+  190: 0.00.155.643 I llama_sparse_up_mode: LLAMA_SPARSE_UP = 1 (sparse up op)
+  754: 0.00.170.904 I build_moe_ffn: up of the MoE layers computed by the sparse up op (LLAMA_SPARSE_UP = 1)
+ 1943: 0.00.218.347 I common_fit_params: successfully fit params to free device memory
+ 4230: 0.02.126.297 I common_perf_print:        eval time =     143.29 ms /     7 runs   (   20.47 ms per token,    48.85 tokens per second)
+       V1.out (8 tokens): '\n## The Digital Memory Vault: How\n\n'
+
+== V2.log (4239 lines) ==
+    1: # step V2, LLAMA_SPARSE_UP=2, cmd: session2/kernel_sparse/build/bin/llama-completion.exe -m models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf -f session2/kernel_sparse/prompt.txt -n 8 --temp 0 --seed 42 --ignore-eos -no-cnv --no-display-prompt -c 4096 -t 8 -lv 5
+  190: 0.00.150.562 I llama_sparse_up_mode: LLAMA_SPARSE_UP = 2 (dense up op)
+  754: 0.00.165.947 I build_moe_ffn: up of the MoE layers computed by the dense up op (LLAMA_SPARSE_UP = 2)
+ 1943: 0.00.211.600 I common_fit_params: successfully fit params to free device memory
+ 4230: 0.01.926.329 I common_perf_print:        eval time =     131.97 ms /     7 runs   (   18.85 ms per token,    53.04 tokens per second)
+       V2.out (8 tokens): '\n## The Digital Memory Vault: How\n\n'
+
+== V3.log (4238 lines) ==
+    1: # step V3, LLAMA_SPARSE_UP=3, cmd: session2/kernel_sparse/build/bin/llama-completion.exe -m models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf -f session2/kernel_sparse/prompt.txt -n 8 --temp 0 --seed 42 --ignore-eos -no-cnv --no-display-prompt -c 4096 -t 8 -lv 5
+  190: 0.00.163.102 I llama_sparse_up_mode: LLAMA_SPARSE_UP = 3 (stock MUL_MAT_ID, plain up weights)
+ 1942: 0.00.223.973 I common_fit_params: successfully fit params to free device memory
+ 4229: 0.01.928.257 I common_perf_print:        eval time =     134.52 ms /     7 runs   (   19.22 ms per token,    52.04 tokens per second)
+       V3.out (8 tokens): '\n## The Digital Memory Vault: How\n\n'
