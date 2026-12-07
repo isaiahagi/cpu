@@ -1,0 +1,5 @@
+{"date":"2026-12-06T23:35:54Z","tool":"membw","pattern":"partition","stagger":0,"streams":1,"mode":"read","threads":3,"buf_mib":1024,"passes":10,"gbps_mean":21.64,"gbps_sd":0.96,"gbps_min":20.39,"gbps_max":23.45}
+{"date":"2026-12-06T23:38:57Z","tool":"membw","pattern":"partition","stagger":0,"streams":1,"mode":"read","threads":3,"buf_mib":1024,"passes":10,"gbps_mean":23.99,"gbps_sd":0.88,"gbps_min":22.76,"gbps_max":25.85}
+{"date":"2026-12-06T23:47:26Z","tool":"membw","pattern":"partition","stagger":0,"streams":1,"mode":"read","threads":3,"buf_mib":1024,"passes":10,"gbps_mean":25.02,"gbps_sd":2.86,"gbps_min":22.19,"gbps_max":29.77}
+{"date":"2026-12-06T23:48:34Z","tool":"membw","pattern":"partition","stagger":0,"streams":1,"mode":"read","threads":3,"buf_mib":1024,"passes":15,"gbps_mean":41.25,"gbps_sd":0.87,"gbps_min":38.85,"gbps_max":42.05}
+{"date":"2026-12-07T00:08:53Z","tool":"membw","pattern":"partition","stagger":0,"streams":1,"mode":"read","threads":3,"buf_mib":1024,"passes":10,"gbps_mean":41.32,"gbps_sd":1.64,"gbps_min":38.27,"gbps_max":42.78}
