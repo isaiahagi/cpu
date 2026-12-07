@@ -244,7 +244,7 @@ Scripts are in [benchmarks](benchmarks), patches in [patches](patches), and all 
 - [docs/HYPOTHESES.md](docs/HYPOTHESES.md): the scoreboard of what we predicted and what held up.
 - [docs/MODEL_SURVEY.md](docs/MODEL_SURVEY.md): which top open models can run on a 16 GB CPU-only PC, and the calculated and measured speeds.
 - [docs/RUN_ON_CPU.md](docs/RUN_ON_CPU.md): how to load and run a model with no graphics card (llama.cpp and Ollama), with proof logs of our runs.
-- [docs/REACHING_100.md](docs/REACHING_100.md): the push for 100 tokens/s: reached for many requests at once and for copying work, not for one ordinary chat.
+- [docs/REACHING_100.md](docs/REACHING_100.md): the push for 100 tokens/s: reached for many requests at once and for answers that copy their input, not for one ordinary chat.
 - [docs/TRAINING_ON_CPU.md](docs/TRAINING_ON_CPU.md): what it should take to train and fine-tune models with no graphics card (research and arithmetic, not yet tested).
 - [docs/HOW_WE_MEASURE.md](docs/HOW_WE_MEASURE.md): the rules, tools and traps of our measurements.
 - [docs/GLOSSARY.md](docs/GLOSSARY.md): plain-language meanings of the terms.

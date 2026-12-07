@@ -42,6 +42,7 @@ The SHA256 values above are from session2's `MODEL_HASHES.md` (computed by `tool
 | `exp_nr_quant/` | Part one of `results/session2_b0.md`: `run_part1.py` (the `--no-repack` KL check and the requantized experts; KL only). |
 | `exp_b0/` | The timing window of B0 (the built up-skip op in `llama-bench`, `results/session2_b0.md`) and S0 (`results/session2_speculation.md`): `b0_window.py` and its `prompts.json`. |
 | `exp_s1/` | The speculation sweep (`results/session2_speculation.md`): `s1_window.py`, `make_prompts.py`, `prompts.json`, and the two post-hoc scripts `analyze_s1.py` and `check_kept.py`. |
+| `exp_100/` | The push for 100 tokens/s (write-up: `docs/REACHING_100.md`, not under `results/`): the rules of the confirm run (`README.md`), two probe scripts, `server_confirm.py` and `summarize.py`. Unlike the other experiments, its raw data is inside the folder (`probe/`, `probe2/`, `confirm/launches.jsonl`). |
 | `kernel_sparse/` | The sparse up op (`results/session2_sparse.md`, "Exactness of the built op"): the change as a diff against b13024, `apply_sparse.py` (the same change by anchored edits), `make_diff.py`, `prepare_source.ps1`, `build_sparse.ps1`, the test runner `run_tests.py`, the three check V scripts and the greedy prompt. |
 
 ## Changes made to the scripts for this package

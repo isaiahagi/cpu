@@ -24,6 +24,8 @@ Paths are relative to the repository root. This file lives at `benchmarks/sessio
 - `results/session2_b0.md`: the built up-skip op timed in `llama-bench` (B0: FAIL, 0.153 ms per token slower than the stock path at 4 threads); `--no-repack` (KL 0.005989, 7.6 percent slower); experts requantized to Q3_K or Q2_K from Q4_0 (all fail the quality bar).
 - `results/session2_speculation.md`: n-gram self-speculation in the official `llama-server` on six narrow prompts (S0, S1a, S1b): 2 to 2.5 times the decode speed (112 to 139 tokens/s) on answers that copy the prompt: on the code and Luau prompts the model reproduced its input instead of making the requested change (pure copies, the best case for drafting), and a summary quoted its text; answers that made a requested change gained less (the one code-prompt answer with the rename 1.15 times, on session2's v2 build; a JSON edit 1.3 to 1.5 times, 73 to 83 tokens/s); the gain on the requested code and Luau edits was not measured; nothing on free text, harmful on one refactor prompt (-5.8 percent with this PC's setting, -38.4 percent with key 8, draft 48); ngram-simple changed one greedy text; ngram-mod kept every text on the official program but changed two on session2's v2 build; with the pruned head the gain mostly disappears; how to turn it on and off (`--spec-type`, `LLAMA_ARG_SPEC_TYPE`).
 
+- `docs/REACHING_100.md`: the push for 100 tokens/s (exp_100): 100 and more only as the total of 8 or 16 requests at once (106 to 152 tokens/s, about 10 to 15 each) or on answers that copy their input; not for one ordinary chat.
+
 ## Generated speed reports (every launch listed)
 - `results/session2_topk_launches.md`: speed report of the top-k run.
 - `results/session2_prune_launches.md`: speed report of the pruned-head run.
@@ -96,6 +98,26 @@ Paths are relative to the repository root. This file lives at `benchmarks/sessio
 - `benchmarks/session2/exp_s1/prompts.json`: the warm-up and the six prompts of the sweep.
 - `benchmarks/session2/exp_s1/analyze_s1.py`: post-hoc description of both windows (text identity across programs, geometric means, load sensitivity, draft acceptance, absolute speeds, where texts differ).
 - `benchmarks/session2/exp_s1/check_kept.py`: post-hoc check of which prompt and answer tokens are outside the pruned file's kept set (official `llama-tokenize`, metadata `pruned_head.ids`).
+
+- `benchmarks/session2/exp_100/README.md`: setup and rules of the 100 tokens/s runs (probe, then confirm).
+- `benchmarks/session2/exp_100/probe_batched.ps1`: probe with `llama-batched-bench` (SmallThinker and Qwen3-4B); takes and deletes the lock.
+- `benchmarks/session2/exp_100/probe2_batched.ps1`: second probe (Ling, LFM2.5, 32 sequences); takes and deletes the lock.
+- `benchmarks/session2/exp_100/server_confirm.py`: the confirm run in `llama-server` with 1 to 16 clients; takes and deletes the lock.
+- `benchmarks/session2/exp_100/summarize.py`: prints the table of a `launches.jsonl` and the start of a few answers.
+
+## Raw data: 100 tokens/s runs (exp_100; not included: the server logs)
+- `benchmarks/session2/exp_100/confirm/launches.jsonl`: the 15 launches: load before, tokens, wall time, and every answer with its timings, text and reasoning text.
+- `benchmarks/session2/exp_100/probe/load.txt`: times, machine load and exit codes of the first probe.
+- `benchmarks/session2/exp_100/probe/st_t4.jsonl`: SmallThinker, 4 threads, 1 to 16 sequences.
+- `benchmarks/session2/exp_100/probe/st_t6.jsonl`: SmallThinker, 6 threads.
+- `benchmarks/session2/exp_100/probe/st_t8.jsonl`: SmallThinker, 8 threads.
+- `benchmarks/session2/exp_100/probe/q3_t6.jsonl`: Qwen3-4B-Instruct, 6 threads.
+- `benchmarks/session2/exp_100/probe/q3_t8.jsonl`: Qwen3-4B-Instruct, 8 threads.
+- `benchmarks/session2/exp_100/probe2/load.txt`: times, machine load and exit codes of the second probe.
+- `benchmarks/session2/exp_100/probe2/ling_t8.jsonl`: Ling-3.0-tiny, 8 threads.
+- `benchmarks/session2/exp_100/probe2/lfm8_t8.jsonl`: LFM2.5-8B-A1B, 8 threads.
+- `benchmarks/session2/exp_100/probe2/q3_t8.jsonl`: Qwen3-4B-Instruct, 32 sequences.
+- `benchmarks/session2/exp_100/probe2/st32_t8.jsonl`: SmallThinker, 32 sequences.
 
 ## Raw data: first-principles arithmetic
 - `results/raw/session2_calc/framing_output.txt`: output of `framing.py`.
