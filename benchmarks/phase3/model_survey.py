@@ -13,7 +13,7 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 ENG = os.path.join(ROOT, "tools", "llama.cpp-b13024", "llama-bench.exe")
-THREADS = [3, 4, 5, 6, 8]
+THREADS = [4, 6, 8]   # 3 and 5 were never best in Paper 2; fewer settings keep the sweep of the slow 27B models short
 
 
 def sweep(model):

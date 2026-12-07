@@ -51,7 +51,8 @@ foreach ($m in $todo) {
     }
   }
   "downloading $repo/$file ($([math]::Round($entry.size/1e9,2)) GB)  $(Get-Date -Format s)"
-  & curl.exe -sS -L --fail --retry 3 -C - -o $dest "https://huggingface.co/$repo/resolve/main/$file"
+  # a long-lived connection sometimes slows to 1 to 2 MB/s while a fresh one runs at 18 MB/s or more: give up on a slow stream after 20 s and resume on a new connection
+  & curl.exe -sS -L --fail --retry 30 --retry-delay 2 --retry-all-errors --speed-limit 6000000 --speed-time 20 -C - -o $dest "https://huggingface.co/$repo/resolve/main/$file"
   if ($LASTEXITCODE -ne 0) { throw "curl failed for $file" }
   if ((Get-Item $dest).Length -ne $entry.size) { throw "size mismatch for $file : got $((Get-Item $dest).Length) expected $($entry.size)" }
   if ($SkipHash) { "DOWNLOADED (size ok, hash NOT checked yet) $local  $(Get-Date -Format s)"; continue }
