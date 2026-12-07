@@ -18,8 +18,10 @@ Plain-language meanings of the words used in the papers and results.
 | **attention** | The step where the model looks back at all earlier tokens. It gets slower as the chat gets longer. |
 | **KV cache** | The memory where the model keeps what it needs from earlier tokens for the attention step. |
 | **grouped-query attention (GQA)** | Several query heads share one stored key and value head, which makes the KV cache smaller. SmallThinker has 12 query heads sharing 2. |
+| **sharing ratio** | How many query heads share one stored key and value head (6 in SmallThinker, 3 in Llama 3.2 3B). The more heads share, the more repeated reading the old attention code did. |
 | **flash attention** | A way to do the attention step as one combined operation. In llama.cpp on this CPU it was slower than doing it in three steps at long context for the models we tried, and a little faster with an empty chat. |
 | **kernel** | The small, heavily optimized program that does one operation (for example attention) on the processor. |
+| **prefetch** | Asking the processor to start loading the next piece of data from memory while it still works on the current piece, so it does not have to wait. |
 | **thread** | One worker running in parallel. We find that 4 to 8 threads are best on this 16-thread processor. |
 | **llama.cpp** | The open program we use to run models on the CPU. |
 | **GGUF** | The file format llama.cpp reads. |
@@ -27,6 +29,7 @@ Plain-language meanings of the words used in the papers and results.
 | **perplexity** | How surprised a model is by a text. Lower is better. |
 | **KL divergence** | How far one model's next-word probabilities are from another's (0 means identical). We use it to see if a change alters the answers. |
 | **top word agreement** | How often two versions of a model pick the same most likely next word. |
+| **noise level (of the answers)** | How far a model's answers move when only the order of the arithmetic changes (for example when the number of threads changes). A change that moves the answers no more than that is "inside the noise level"; this test cannot tell it from a harmless change. |
 | **blocked, randomized test** | A timing test where each setting is run in every block in a random order, so slow drifts do not favour one setting. |
 | **Welch interval** | A range that probably contains the true difference between two groups of measurements. If it does not contain zero, the difference is probably real. |
 | **rank test (exact Mann-Whitney)** | A check of whether one group of measurements is systematically higher than another, using only their order. |
