@@ -29,7 +29,7 @@ Every number in the papers comes from a file in this folder. Summaries are writt
 | [phase2_generalize.md](phase2_generalize.md) | Flash attention off on two other models. |
 | [phase2_accuracy_fa0.md](phase2_accuracy_fa0.md) | Question-level answers with flash attention on and off. |
 
-## phase 3: new kernel, quality checks and the model survey
+## phase 3: new kernel (paper 5), quality checks and the model survey
 
 | File | What it shows |
 |---|---|
