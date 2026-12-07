@@ -235,6 +235,7 @@ Plain-language write-ups of what we measured. Licensed CC BY 4.0, see [LICENSE-P
 3. [Where does the time go when a language model reads a long context? Per-operation timing on a CPU](papers/03-context-slowdown-profiling.md)
 4. [A setting that speeds up long context on a CPU: turning flash attention off](papers/04-flash-attention-off-speedup.md)
 5. [A faster attention step for long context on a CPU: our own kernel for one-token generation](papers/05-new-attention-kernel.md)
+6. [Past 100 tokens per second on a CPU with a Qwen model, for one kind of work: code edits](papers/06-qwen-coder-edit-speculation.md)
 
 Scripts are in [benchmarks](benchmarks), patches in [patches](patches), and all raw and summary results in [results](results) (start with the [index](results/README.md)).
 

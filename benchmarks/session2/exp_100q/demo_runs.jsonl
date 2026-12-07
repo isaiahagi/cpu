@@ -1,0 +1,1 @@
+{"time": "2026-12-07 13:01", "rows": [{"setting": "none", "tps": 27.803440680294802, "tokens": 1542, "wall_s": 61.500488099991344, "exact": true}, {"setting": "ngram", "tps": 138.78160557439148, "tokens": 1542, "wall_s": 16.607554599992, "exact": true}]}
