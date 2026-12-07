@@ -1,7 +1,12 @@
-﻿test-backend-ops, FLASH_ATTN_EXT, CPU backend, test mode (not perf mode), patched build.
-FLASH_ATTN_EXT case lines in the full log: 6218 (full log is 1.6 MB and is not published)
-Last lines of the log:
-  6218/6218 tests passed
-  Backend CPU: OK
+test-backend-ops, FLASH_ATTN_EXT, CPU backend, test mode (not perf mode), patched build. In b13024 the test compares the optimized CPU code with the CPU reference path.
+All FLASH_ATTN_EXT cases: 6218 case lines. Last lines of the full log (the 1.6 MB log itself is not published):
+6218/6218 tests passed
+Backend CPU: OK
 1/1 backends passed
 OK
+
+One-token 16-bit-cache subset (cases with nb=1, type_K=f16, type_V=f16; the full log of the default run is tbo_nb1_f16.txt). Tail of each run:
+tbo_nb1_f16.txt: 919/919 tests passed | Backend CPU: OK | 1/1 backends passed | OK
+tbo_nb1_f16_gqa0.txt: 919/919 tests passed | Backend CPU: OK | 1/1 backends passed | OK
+tbo_nb1_f16_valid0.txt: 919/919 tests passed | Backend CPU: OK | 1/1 backends passed | OK
+tbo_nb1_f16_pf0.txt: 919/919 tests passed | Backend CPU: OK | 1/1 backends passed | OK
