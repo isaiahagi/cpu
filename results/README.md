@@ -33,8 +33,11 @@ Every number in the papers comes from a file in this folder. Summaries are writt
 
 | File | What it shows |
 |---|---|
+| [phase3_kernel_speed.md](phase3_kernel_speed.md), [phase3_kernel_st.md](phase3_kernel_st.md) | Speed of the new attention kernel on SmallThinker: old code, new kernel, flash attention off and the official build, at empty, 2048 and 8192 tokens (the second file lists every launch). |
+| [phase3_kernel_llama_speed.md](phase3_kernel_llama_speed.md), [phase3_kernel_llama.md](phase3_kernel_llama.md) | The same test on a second model, Llama 3.2 3B. |
+| [phase3_kl_controls.md](phase3_kl_controls.md) | One rule applied to every answer-shift result (new kernel, flash attention off, output heads) on one common text, with thread-count controls. |
 | [phase3_kernel_correctness.md](phase3_kernel_correctness.md) | The tests we ran on the new long-context attention kernel: llama.cpp's own flash-attention tests, a float64 comparison, and whole-model answer comparisons. Logs in [phase3_kernel_tests](phase3_kernel_tests). |
-| [phase3_fa_off_kld.md](phase3_fa_off_kld.md) | How far flash attention off moves the model's answers. |
+| [phase3_fa_off_kld.md](phase3_fa_off_kld.md) | How far flash attention off moves the model's answers (slightly more than the noise level). |
 | [phase3_head_kld.md](phase3_head_kld.md) | What happens to the answers if the output head is stored with fewer bits. |
 | [phase3_sparsity_routing.md](phase3_sparsity_routing.md) | How many expert neurons are switched off in SmallThinker and how much neighbouring tokens reuse the same experts. |
 | [phase3_pc_noise.md](phase3_pc_noise.md) | Other programs on the PC cut the measured memory read speed by 40 to 48 percent. |
