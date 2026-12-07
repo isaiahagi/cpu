@@ -4,7 +4,7 @@ For each model (cell) and context length: the mean of the launch medians (tokens
 launches. Also the thread count used, the file size and the share of launches that ran while the machine load was above 30 percent.
 usage: survey_table.py NAME [RUN_ID]     (reads results/raw/phase3_NAME_launches.jsonl and benchmarks/phase3/spec_NAME.json; writes results/phase3_NAME_table.md)
 """
-import json, os, statistics as st, sys
+import glob, json, os, re, statistics as st, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -31,7 +31,12 @@ for c in spec["cells"]:
     if not mine:
         out.append(f"| {cid} | | | {c['threads']} | not measured | not measured | |")
         continue
-    size = os.path.getsize(os.path.join(ROOT, c["model"])) / 2**30
+    path = os.path.join(ROOT, c["model"])
+    parts = [path]
+    m = re.search(r"-\d{5}-of-(\d{5})\.gguf$", path)
+    if m:   # a model stored in several files (name-00001-of-00002.gguf): count all parts
+        parts = sorted(glob.glob(re.sub(r"-\d{5}-of-" + m.group(1), "-*-of-" + m.group(1), path)))
+    size = sum(os.path.getsize(p) for p in parts) / 2**30
     kind = next((v for k, v in KIND.items() if cid.startswith(k)), "")
     cols = []
     for d in (0, 2048):

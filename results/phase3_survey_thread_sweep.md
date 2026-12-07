@@ -1,5 +1,7 @@
 ### Phase 3 survey: thread sweep (tokens per second, tg64, depth 0, 2 repeats, one launch per model after one throwaway launch)
 
+This is one short, noisy test (neighbouring thread counts differ by up to about 15 percent between runs). "best" below means the highest value in this one test, not the best thread count; models marked "fixed by us" were not swept.
+
 - SmallThinker-4B-A0.6B-Instruct.Q4_0: thread sweep tok/s {4: 56.0, 6: 59.7, 8: 52.4} -> best 6
 - LFM2.5-8B-A1B-Q4_0: thread sweep tok/s {4: 34.1, 6: 29.7, 8: 31.0} -> best 4
 - Ling-3.0-tiny-Q4_K_M: thread sweep tok/s {4: 33.1, 6: 36.8, 8: 34.0} -> best 6

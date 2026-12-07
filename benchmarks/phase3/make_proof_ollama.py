@@ -1,6 +1,7 @@
 """Phase 3: proof that Ollama can run a model on the CPU only, from a real run.
 
-On the PC we tested, Ollama picks the integrated graphics chip (Vulkan) by default and puts every layer on it. This script asks the local
+On the PC we tested, Ollama put every layer on the integrated graphics chip (Vulkan) because the environment variable OLLAMA_IGPU_ENABLE is set to 1 there (with it unset, Ollama
+drops the integrated GPU; see results/proof/ollama-igpu-log-lines.txt). This script asks the local
 Ollama server for one answer with the option num_gpu = 0, which keeps every layer on the CPU. It keeps what the server returns (load time,
 token counts, durations) and the lines the server wrote to its log while loading the model (they say where the weights were placed).
 The image is a RENDERING of the raw record, not a screenshot of a window; the raw record sits next to it.
@@ -48,7 +49,7 @@ def main():
         with open(LOG, "rb") as f:
             f.seek(start_size)
             new = f.read().decode("utf-8", errors="replace")
-    pats = [r"inference compute", r"load_tensors", r"offload", r"model buffer", r"llama_context: (n_ctx|n_batch)\s", r"starting runner", r"num_gpu", r"layers\.", r"runner.*(started|CPU)"]
+    pats = [r"inference compute", r"load_backend", r"no usable GPU", r"load_tensors", r"offload", r"model buffer", r"llama_context: (n_ctx|n_batch)\s", r"starting runner", r"num_gpu", r"layers\.", r"runner.*(started|CPU)"]
     keep = [clean(re.sub(r"^time=\S+ level=\w+ source=\S+ msg=", "", ln).strip()) for ln in new.splitlines() if any(re.search(p, ln) for p in pats)]
     ev, ed = resp.get("eval_count", 0), resp.get("eval_duration", 1)
     pe, pd = resp.get("prompt_eval_count", 0), resp.get("prompt_eval_duration", 1)

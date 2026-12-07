@@ -1,7 +1,7 @@
 """Phase 3 model survey: speed of many models with one method.
 
 Step 1 (thread sweep). For each model: one throwaway launch first (it only reads the file into the disk cache, so that the first thread count is not
-penalised; our first sweep, without it, ranked 4 threads below 6 for SmallThinker although 4 was best in every dedicated test), then one llama-bench launch
+penalised; our first sweep, without it, ranked 4 threads below 6 for SmallThinker although the dedicated thread test later gave 4 threads the highest empty-chat speed), then one llama-bench launch
 that tests several thread counts at depth 0 (tg64, 2 repeats). The best count is used below.
 Step 2. Writes a speed_ab spec (blocked, randomized, 3 blocks, 3 repeats per launch, depths 0 and 2048 unless changed) with one cell per model and then runs
 benchmarks/phase3/speed_ab.py on it. The same program, the same random-order rules and the same statistics as every other Phase 3 speed test.
@@ -16,7 +16,7 @@ import json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 ENG = os.path.join(ROOT, "tools", "llama.cpp-b13024", "llama-bench.exe")
-THREADS = [4, 6, 8]   # 3 and 5 were never best in Paper 2; fewer settings keep the sweep of the slow 27B models short
+THREADS = [4, 6, 8]   # 3 and 5 were the best count for few models in Paper 2 (5 only for Llama 3.2 3B); fewer settings keep the sweep of the slow 27B models short
 
 
 def sweep(model):
@@ -69,7 +69,9 @@ def main():
     sp = os.path.join(HERE, f"spec_{name}.json")
     json.dump(spec, open(sp, "w", encoding="utf-8"), indent=2)
     open(os.path.join(ROOT, "results", f"phase3_{name}_thread_sweep.md"), "w", encoding="utf-8").write(
-        f"### Phase 3 {name}: thread sweep (tokens per second, tg64, depth 0, 2 repeats, one launch per model after one throwaway launch)\n\n" + "\n".join("- " + x for x in report) + "\n")
+        f"### Phase 3 {name}: thread sweep (tokens per second, tg64, depth 0, 2 repeats, one launch per model after one throwaway launch)\n\n"
+        "This is one short, noisy test (neighbouring thread counts differ by up to about 15 percent between runs). \"best\" below means the highest value in this one test, "
+        "not the best thread count; models marked \"fixed by us\" were not swept.\n\n" + "\n".join("- " + x for x in report) + "\n")
     if cells:
         subprocess.run([sys.executable, "-I", os.path.join(HERE, "speed_ab.py"), sp], cwd=ROOT)
 
