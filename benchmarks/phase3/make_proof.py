@@ -20,7 +20,12 @@ PROMPT = "Explain in two sentences why memory bandwidth limits how fast a langua
 def clean(t):
     t = re.sub(r"[A-Za-z]:(\\\\|\\|/)Users(\\\\|\\|/)[^\\/\s\"']+(\\\\|\\|/)Downloads(\\\\|\\|/)crack-the-cpu", "<project>", t, flags=re.I)
     t = re.sub(r"[A-Za-z]:(\\\\|\\|/)Users(\\\\|\\|/)[^\\/\s\"']+", "<home>", t, flags=re.I)
-    return re.sub(r"user", "user", t, flags=re.I)
+    # bare user name and computer name of whoever runs this script (taken from the environment, never written in this file)
+    for var, rep in (("USERNAME", "user"), ("COMPUTERNAME", "pc")):
+        name = os.environ.get(var, "")
+        if len(name) >= 3:
+            t = re.sub(re.escape(name), rep, t, flags=re.I)
+    return t
 
 
 def main():
