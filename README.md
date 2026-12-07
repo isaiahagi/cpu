@@ -4,7 +4,8 @@
   <p>open research into high-speed, cpu-only language model inference.</p>
   <img alt="Research phase 3" src="https://img.shields.io/badge/research-phase%203-blue?style=flat-square">
   <img alt="CPU only" src="https://img.shields.io/badge/inference-CPU%20only-555555?style=flat-square">
-  <img alt="Peak generation speed 64 tokens per second" src="https://img.shields.io/badge/peak-64%20tok%2Fs-238636?style=flat-square">
+  <img alt="Plain generation speed 64 tokens per second" src="https://img.shields.io/badge/plain-64%20tok%2Fs-238636?style=flat-square">
+  <img alt="Up to 139 tokens per second when the answer reproduces its prompt, with n-gram speculation" src="https://img.shields.io/badge/copy--heavy%20answers-up%20to%20139%20tok%2Fs-d29922?style=flat-square">
   <img alt="Measured and calculated numbers are labelled" src="https://img.shields.io/badge/numbers-labelled-8957e5?style=flat-square">
   <p><a href="#research">research</a> · <a href="#results-so-far">results</a> · <a href="#benchmarks">benchmarks</a> · <a href="#hardware">hardware</a> · <a href="#reproduce">reproduce</a> · <a href="#roadmap">roadmap</a></p>
 </div><hr>
@@ -14,6 +15,8 @@
 `cpu` is an independent research project about how fast a capable language model can write text on an ordinary computer processor, with no graphics card.
 
 Our target is a sustained **40–50+ tokens per second** from models with 2–4 GB of weights, without a noticeable loss in reasoning, coding or instruction following.
+
+**Where we are (2026-12-07).** The unmodified model (SmallThinker-4B-A0.6B) writes about 64 tokens/s with an empty chat. Changes to its output head reach 68 to 76 tokens/s, at a cost that ranges from a small shift of the answers (tiered head, +8%) to miswritten identifiers when copying text (pruned head, +20%). N-gram speculation in `llama-server` reaches 112 to 139 tokens/s, but only on answers that reproduce their prompt; free text is not faster. No setting reaches 100 tokens/s for ordinary writing. The results below say what each number rests on, and [docs/SPEED_LEVERS.md](docs/SPEED_LEVERS.md) puts every lever next to its cost.
 
 We measure first and optimize second. Every measured number in this repository comes with the command that produced it, the raw data and the conditions it was measured under, with a few exceptions that are listed in [docs/HOW_WE_MEASURE.md](docs/HOW_WE_MEASURE.md). A number that was calculated and not measured is labelled as calculated.
 
@@ -196,6 +199,8 @@ python benchmarks\phase3\kld_compare.py text
 python benchmarks\phase3\kld_compare.py base models\MODEL.gguf TAG
 python benchmarks\phase3\kld_compare.py cmp models\OTHER.gguf TAG LABEL -- --flash-attn off
 
+# the second research session's experiments (pruned and tiered head, speculation sweep, skip timing): see benchmarks\session2\README.md
+
 # the attention kernel: apply the patch to the unpacked source copy, then build it
 git apply -p2 patches\ggml-cpu-fa-gqa-decode.patch
 powershell benchmarks\phase3\build_gqa.ps1
@@ -212,8 +217,10 @@ powershell benchmarks\phase3\build_gqa.ps1
 | Where the time goes at long context | Complete |
 | Long-context speed-up by turning flash attention off | Complete; the answers move by about the noise level (at its edge) |
 | New attention kernel for long context | Built, passed every test we ran, and measured: +34% at 2048 tokens, +73% at 8192; second-model check done; answers inside the noise level (tested up to 512 tokens of context) |
-| Speculative decoding on mixture-of-experts models | Measuring (expert reuse measured, check cost next) |
-| Wider survey of recent open models, CPU only | Speed measured for nine more models, including Qwen4-35B-A3B; answer-quality checks next |
+| Reading fewer bytes per token (output head, experts, neuron skip) | Measured: pruned head +19 to +22% (but it miscopies identifiers), tiered head +8%, fewer experts fail the answer-shift rule, the neuron-skip prototype is not faster ([all levers](docs/SPEED_LEVERS.md)) |
+| N-gram speculation (`llama-server`) on mixture-of-experts models | Measured on six prompts: 112 to 139 tokens/s where the answer reproduces its prompt, little or nothing elsewhere ([results](results/session2_speculation.md)); a test on edits the model really makes and draft-model speculation are not done |
+| Wider survey of recent open models, CPU only | Speed measured for nine more models, including Qwen4-35B-A3B; 30-question answer checks done for four of them, a 10-question quiz for the two biggest |
+| Models that are smart, fast, small and light together (an app or MCP server stays open) | Outlined, not started |
 | Reproducible cross-hardware evaluation | Planned |
 
 ## papers
