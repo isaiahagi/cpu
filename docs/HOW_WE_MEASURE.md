@@ -29,7 +29,9 @@ A few things in this repository are not backed by a file you can re-run: the con
 | `benchmarks/phase3/kld_compare.py` | How far a change moves a model's answers (KL divergence and top-word agreement) using llama.cpp's own tool. |
 | `benchmarks/phase3/verify_curve.py` | What it costs to check N tokens at once compared with 1 token (for speculative decoding). |
 | `benchmarks/phase3/sparsity_meter.cpp` | How many expert neurons are off, and how alike neighbouring tokens' experts are. |
+| `benchmarks/phase3/survey_table.py` | Turns the launches of a survey run into one summary table (mean, lowest and highest launch, load check). |
 | `benchmarks/phase3/make_proof.py` | A real CPU-only run, logged in full and rendered as an image. |
+| `benchmarks/phase3/make_proof_ollama.py` | The same for Ollama: one answer with every layer forced onto the CPU, with the server's own log lines. |
 | `benchmarks/quality/` | Question-answering quality (GSM8K, HumanEval, IFEval). |
 
 ## Traps we fell into
@@ -40,3 +42,6 @@ A few things in this repository are not backed by a file you can re-run: the con
 - **`llama-bench` does not sample.** It feeds random next tokens and skips the step that picks the next word (read in the llama.cpp source). Real chat speed can be a little lower than the benchmark speed. We have not measured that gap yet.
 - **Model files that load but print nonsense.** One community ternary file ran fast and wrote garbage. A speed number for such a file means nothing, so every model gets at least a short quality check.
 - **Calculated numbers that sound measured.** We write "calculated" next to every number that is arithmetic, because a calculated ceiling is not a result.
+- **A quick thread sweep is noisy.** The survey picks a thread count per model with one short test (4, 6 and 8 threads, 64 tokens, 2 repeats). For SmallThinker it picked 6 threads, while the blocked test with 5 launches per setting found 4 threads best with an empty chat (64.5 against 61.4 tokens/s, [results](../results/phase3_st_threads.md)). Neighbouring thread counts are within about 10 percent in the quick sweep, so read the thread count of a survey model as "good", not "best".
+- **Our own commands during a run.** In the thread test, one launch made while we were running other commands on the same PC was 9 percent lower than the later launches of the same setting (57.8 against about 63.6 tokens/s, the first 5-thread launch in [phase3_st_threads.md](../results/phase3_st_threads.md)). We cannot prove that the commands caused it. We now start a run and then do only things that use almost no processor time until it ends.
+- **The best thread count depends on the chat length.** For SmallThinker the best count was 4 with an empty chat and 5 with 2048 tokens of chat (+6 percent). A thread count chosen at an empty context is not necessarily best at a long one.
