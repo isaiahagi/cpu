@@ -1,0 +1,186 @@
+{
+ "bitnet-2b4t-tq2_0": {
+  "answers": 90,
+  "requests_with_a_draft_step": 33,
+  "draft_tokens_generated": 4271,
+  "draft_tokens_accepted": 976,
+  "tokens_written": 92160,
+  "accepted_share_of_tokens_written": 0.0106
+ },
+ "bonsai2-2b-q2_0": {
+  "answers": 262,
+  "requests_with_a_draft_step": 198,
+  "draft_tokens_generated": 33291,
+  "draft_tokens_accepted": 15195,
+  "tokens_written": 90905,
+  "accepted_share_of_tokens_written": 0.1672
+ },
+ "bonsai2-4b-q2_0": {
+  "answers": 90,
+  "requests_with_a_draft_step": 52,
+  "draft_tokens_generated": 5180,
+  "draft_tokens_accepted": 2901,
+  "tokens_written": 21359,
+  "accepted_share_of_tokens_written": 0.1358
+ },
+ "gemma-4-e2b-q4km": {
+  "answers": 90,
+  "requests_with_a_draft_step": 55,
+  "draft_tokens_generated": 6766,
+  "draft_tokens_accepted": 3071,
+  "tokens_written": 27778,
+  "accepted_share_of_tokens_written": 0.1106
+ },
+ "inkling-2-mini-iq2xxs": {
+  "answers": 10,
+  "requests_with_a_draft_step": 7,
+  "draft_tokens_generated": 1152,
+  "draft_tokens_accepted": 359,
+  "tokens_written": 4110,
+  "accepted_share_of_tokens_written": 0.0873
+ },
+ "lfm2.5-8b-a1b-q4_0": {
+  "answers": 90,
+  "requests_with_a_draft_step": 89,
+  "draft_tokens_generated": 27251,
+  "draft_tokens_accepted": 10605,
+  "tokens_written": 59827,
+  "accepted_share_of_tokens_written": 0.1773
+ },
+ "lfm3-1.7b-q4km": {
+  "answers": 90,
+  "requests_with_a_draft_step": 58,
+  "draft_tokens_generated": 8842,
+  "draft_tokens_accepted": 2701,
+  "tokens_written": 33784,
+  "accepted_share_of_tokens_written": 0.0799
+ },
+ "ling-3.0-tiny-q4km": {
+  "answers": 90,
+  "requests_with_a_draft_step": 51,
+  "draft_tokens_generated": 7859,
+  "draft_tokens_accepted": 4774,
+  "tokens_written": 21902,
+  "accepted_share_of_tokens_written": 0.218
+ },
+ "llama3.2-3b-q4km": {
+  "answers": 90,
+  "requests_with_a_draft_step": 61,
+  "draft_tokens_generated": 7326,
+  "draft_tokens_accepted": 2799,
+  "tokens_written": 20280,
+  "accepted_share_of_tokens_written": 0.138
+ },
+ "pilot-qwen3.5-2b": {
+  "answers": 14,
+  "requests_with_a_draft_step": 13,
+  "draft_tokens_generated": 1446,
+  "draft_tokens_accepted": 619,
+  "tokens_written": 3994,
+  "accepted_share_of_tokens_written": 0.155
+ },
+ "qwen3-4b-inst-q4km": {
+  "answers": 90,
+  "requests_with_a_draft_step": 43,
+  "draft_tokens_generated": 4196,
+  "draft_tokens_accepted": 2473,
+  "tokens_written": 23223,
+  "accepted_share_of_tokens_written": 0.1065
+ },
+ "qwen3.5-2b-q4km": {
+  "answers": 90,
+  "requests_with_a_draft_step": 63,
+  "draft_tokens_generated": 14177,
+  "draft_tokens_accepted": 7937,
+  "tokens_written": 33100,
+  "accepted_share_of_tokens_written": 0.2398
+ },
+ "qwen3.5-4b-q4km": {
+  "answers": 90,
+  "requests_with_a_draft_step": 50,
+  "draft_tokens_generated": 5951,
+  "draft_tokens_accepted": 2798,
+  "tokens_written": 22628,
+  "accepted_share_of_tokens_written": 0.1237
+ },
+ "qwen4-35b-a3b-iq1s": {
+  "answers": 10,
+  "requests_with_a_draft_step": 3,
+  "draft_tokens_generated": 180,
+  "draft_tokens_accepted": 18,
+  "tokens_written": 1656,
+  "accepted_share_of_tokens_written": 0.0109
+ },
+ "smallthinker-4b-a0.6b-q4_0_ctl": {
+  "answers": 90,
+  "requests_with_a_draft_step": 59,
+  "draft_tokens_generated": 7563,
+  "draft_tokens_accepted": 4849,
+  "tokens_written": 18813,
+  "accepted_share_of_tokens_written": 0.2577
+ },
+ "smallthinker-4b-a0.6b-q4_0_fa0": {
+  "answers": 90,
+  "requests_with_a_draft_step": 58,
+  "draft_tokens_generated": 6658,
+  "draft_tokens_accepted": 4012,
+  "tokens_written": 19174,
+  "accepted_share_of_tokens_written": 0.2092
+ },
+ "smallthinker-4b-a0.6b-q4_0": {
+  "answers": 90,
+  "requests_with_a_draft_step": 59,
+  "draft_tokens_generated": 7385,
+  "draft_tokens_accepted": 4701,
+  "tokens_written": 18696,
+  "accepted_share_of_tokens_written": 0.2514
+ },
+ "smallthinker-head-q4k": {
+  "answers": 90,
+  "requests_with_a_draft_step": 57,
+  "draft_tokens_generated": 8588,
+  "draft_tokens_accepted": 4484,
+  "tokens_written": 20242,
+  "accepted_share_of_tokens_written": 0.2215
+ },
+ "smallthinker-head-q5k": {
+  "answers": 90,
+  "requests_with_a_draft_step": 57,
+  "draft_tokens_generated": 6688,
+  "draft_tokens_accepted": 4024,
+  "tokens_written": 17862,
+  "accepted_share_of_tokens_written": 0.2253
+ },
+ "smallthinker-prune65k-headoff": {
+  "answers": 90,
+  "requests_with_a_draft_step": 58,
+  "draft_tokens_generated": 5523,
+  "draft_tokens_accepted": 2571,
+  "tokens_written": 17492,
+  "accepted_share_of_tokens_written": 0.147
+ },
+ "smallthinker-prune65k-headon2": {
+  "answers": 90,
+  "requests_with_a_draft_step": 58,
+  "draft_tokens_generated": 6987,
+  "draft_tokens_accepted": 3496,
+  "tokens_written": 17729,
+  "accepted_share_of_tokens_written": 0.1972
+ },
+ "smallthinker-prune65k": {
+  "answers": 90,
+  "requests_with_a_draft_step": 56,
+  "draft_tokens_generated": 6378,
+  "draft_tokens_accepted": 3286,
+  "tokens_written": 17605,
+  "accepted_share_of_tokens_written": 0.1867
+ },
+ "smallthinker-tier65k": {
+  "answers": 90,
+  "requests_with_a_draft_step": 58,
+  "draft_tokens_generated": 5815,
+  "draft_tokens_accepted": 2915,
+  "tokens_written": 17575,
+  "accepted_share_of_tokens_written": 0.1659
+ }
+}

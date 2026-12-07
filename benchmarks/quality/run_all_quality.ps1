@@ -23,7 +23,11 @@ $set = @(
   @('gemma-4-e2b-q4km',          'gemma-4-E2B-it-Q4_K_M.gguf'),
   # the two large models run at about 8 to 9 tokens per second: run them with -Tasks gsm8k -NGsm 10 -Slots 1 (a small probe, not a full evaluation)
   @('qwen4-35b-a3b-iq1s',        'qwen4\Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf'),
-  @('inkling-2-mini-iq2xxs',     'Inkling-2-Mini-UD-IQ2_XXS.gguf')
+  @('inkling-2-mini-iq2xxs',     'Inkling-2-Mini-UD-IQ2_XXS.gguf'),
+  # SmallThinker with the output head stored in fewer bits (files made by make_head_variants.py); run with -NGsm 30 -NHe 30 -NIfeval 30
+  @('smallthinker-head-q5k',     'variants\SmallThinker-4B-A0.6B-head-q5_k.gguf'),
+  @('smallthinker-head-q4k',     'variants\SmallThinker-4B-A0.6B-head-q4_k.gguf'),
+  @('smallthinker-head-q40',     'variants\SmallThinker-4B-A0.6B-head-q4_0.gguf')
 )
 $want = if ($Models) { $Models -split ',' } else { @() }
 foreach ($m in $set) {

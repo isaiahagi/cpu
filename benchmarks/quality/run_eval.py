@@ -1,7 +1,9 @@
-"""Quality harness: GSM8K (reasoning), HumanEval (coding), IFEval (instruction following).
+r"""Quality harness: GSM8K (reasoning), HumanEval (coding), IFEval (instruction following).
 
 Starts llama-server for one model, sends greedy (temperature 0) chat requests in parallel slots,
 scores locally, and appends one JSON line per item (resumable). No training, no custom engine.
+The server inherits the environment of this script; since 2026-12-07 the meta file records every LLAMA_ and GGML_ variable
+(for example LLAMA_ARG_SPEC_TYPE, which switches on n-gram self-speculation in llama-server; see docs/HOW_WE_MEASURE.md).
 
 Fixed item order: GSM8K and IFEval use a seeded shuffle (seed 0) so the first N items form a
 reproducible subset that can be extended later; HumanEval uses all 164 tasks in file order.
@@ -181,7 +183,9 @@ def main():
     ife = [ife[i] for i in order][: a.n_ifeval]
 
     srv = Server(a)
-    meta = {"date": datetime.datetime.now().isoformat(timespec="seconds"), "model": a.model, "cmd": srv.cmd, "no_think": a.no_think}
+    # environment switches that change what the engine does (the server inherits this environment); runs made before this line was added have no "env" key
+    env = {k: v for k, v in sorted(os.environ.items()) if k.startswith(("LLAMA_", "GGML_"))}
+    meta = {"date": datetime.datetime.now().isoformat(timespec="seconds"), "model": a.model, "cmd": srv.cmd, "no_think": a.no_think, "env": env}
     json.dump(meta, open(os.path.join(raw, f"quality_{a.name}_meta.json"), "w"), indent=1)
     try:
         if "gsm8k" in tasks:

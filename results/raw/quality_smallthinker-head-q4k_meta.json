@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-07T01:00:35",
+ "model": "<project>\\models\\variants\\SmallThinker-4B-A0.6B-head-q4_k.gguf",
+ "cmd": [
+  "<project>\\tools\\llama.cpp-b13024\\llama-server.exe",
+  "-m",
+  "<project>\\models\\variants\\SmallThinker-4B-A0.6B-head-q4_k.gguf",
+  "-c",
+  "24576",
+  "-np",
+  "6",
+  "-t",
+  "8",
+  "-tb",
+  "8",
+  "--port",
+  "8085",
+  "--host",
+  "127.0.0.1",
+  "--no-webui"
+ ],
+ "no_think": true
+}
