@@ -17,32 +17,38 @@
 `test-backend-ops` in test mode, CPU backend, FLASH_ATTN_EXT. In b13024 it compares the optimized CPU code with the CPU reference path. All 6218 flash-attention cases passed. Most of those cases do not reach the new kernel (they have other shapes, or more than one query token). The one-token, 16-bit-cache subset (919 cases; some of them still run the stock code because of the other conditions above) passed 919 of 919 with the default settings and with each of the three switches changed. The patch adds cases for query-head ratios and head sizes that were missing. Logs: `phase3_kernel_tests/tbo_summary.txt` and `tbo_nb1_f16.txt` (the 1.6 MB log of all 6218 cases is not published).
 
 #### 2. Our random-input test (`benchmarks/phase3/fa_gqa_test.cpp`)
-720 input cases and 3960 kernel runs per variant: cache lengths 512 to 8192 (including lengths that are not multiples of 256), 1, 2, 3, 4, 6 and 8 query heads per key/value head, head sizes 64 and 128, masks (none, causal with padded tail, random holes, sliding-window-like, everything masked), 1 to 8 threads. Masked key/value rows were filled with NaN to show that they never reach the output. Worst error against a float64 reference over all runs (`phase3_kernel_tests/run.txt`, per-case table in `fa_gqa_test_table.txt`):
+After the first review we extended the test grid. The final run has 2880 input cases and 15,840 kernel runs per variant: cache lengths 512 to 8192 (including lengths that are not multiples of 256), 1 to 8 query heads per key/value head (5 and 7 were added), head sizes 64, 72, 80, 96, 128 and 256 (72, 80, 96 and 256 were added), masks (none, causal with padded tail, random holes, sliding-window-like, everything masked), 1 to 8 threads, plus runs with sinks and with large query values. Masked key/value rows were filled with NaN to show that they never reach the output. Worst error against a float64 reference over all runs (`phase3_kernel_tests/run_extended.txt`, per-case table in `fa_gqa_test_table_extended.txt`):
 
 | kernel | max absolute error | max normalized mean squared error | NaN or Inf |
 |---|---|---|---|
-| stock | 8.68e-06 | 5.42e-11 | 0 |
-| new | 2.97e-06 | 3.17e-12 | 0 |
+| stock | 9.90e-06 | 5.24e-11 | 0 |
+| new | 2.85e-06 | 3.48e-12 | 0 |
 
-The largest difference between new and stock outputs was 8.0e-06. The pass rule is that in every case the new kernel's error is within 4 times the stock error (absolute) and 16 times (squared). The worst single-case ratios were 1.57 and 1.19. So in some single cases the new kernel's error was larger than the stock kernel's, by at most 1.57 times, while its largest error over all runs was smaller.
+The largest difference between new and stock outputs was 9.1e-06. The pass rule is that in every case the new kernel's error is within 4 times the stock error (absolute) and 16 times (squared). The worst single-case ratios were 1.86 and 1.14. So in some single cases the new kernel's error was larger than the stock kernel's, by at most 1.86 times, while its largest error over all runs was smaller. The first, smaller run (720 cases, 3960 runs per variant, head sizes 64 and 128, 1 to 8 heads without 5 and 7) gave the same picture (stock 8.68e-06, new 2.97e-06; logs `run.txt` and `fa_gqa_test_table.txt`).
 
-Not covered yet: 5 and 7 query heads per key/value head (the kernel allows them but no test runs them), head sizes 72, 80, 96 and 256 in the float64 test (they appear only in a few backend-test cases with a looser limit), and a sink value of minus infinity. These tests are planned.
+Still not covered: a sink value of minus infinity (the stock code behaves the same way there, and real sinks are finite), and quantized caches (the kernel does not apply to them).
+#### 3. Whole model, SmallThinker-4B-A0.6B Q4_0: how far the answers move
 
-#### 3. Whole model, SmallThinker-4B-A0.6B Q4_0, one token per batch, 2 pieces of 1024 tokens (small test)
-Reference run: stock kernel, 4 threads. `llama-perplexity` with `--kl-divergence`; the text was chosen by the person who ran the test and was not recorded. Logs: `kld_*.txt` and `ppl_*.txt` in `phase3_kernel_tests/`.
+**Final test (common text, controls, one rule).** The same 12,288-token text and 24 pieces of 512 tokens as the other answer-shift tests, one token per batch, the same program, reference = stock attention with 8 threads. Full table and the rule: [phase3_kl_controls.md](phase3_kl_controls.md). In short:
+
+| row | mean KL divergence | median | same top token (%) | verdict |
+|---|---|---|---|---|
+| stock attention, 4 threads (control) | 0.00454 +/- 0.00015 | 0.00125 | 96.94 +/- 0.22 | defines the noise level |
+| stock attention, 3 threads (control) | 0.00465 +/- 0.00022 | 0.00121 | 96.60 +/- 0.23 | defines the noise level |
+| new kernel, 8 threads | 0.00452 +/- 0.00022 | 0.00122 | 97.01 +/- 0.22 | inside the noise level |
+| new kernel, 4 threads | 0.00419 +/- 0.00013 | 0.00120 | 96.96 +/- 0.22 | inside the noise level |
+
+Changing the thread count of the old code (which changes how partial sums are combined) moves the answers by a mean KL divergence of about 0.0045, and the top token changes for about 1 token in 30. The new kernel moves them by the same amount or less. So the new kernel is inside the noise that any change of arithmetic order produces in this model, by the rule in the controls file. That does not prove that nothing changed: the test cannot see a shift smaller than the noise, and the noise level rests on two controls. The likely reason for the noise (not tested) is that SmallThinker picks 4 of 32 experts per token, so a tiny rounding difference can change a close choice.
+
+**First, smaller test (kept for the record).** Before the controls existed, the same question was asked on a smaller text that was not recorded (2 pieces of 1024 tokens, about 1,000 scored tokens, stock kernel with 4 threads as the reference). Logs: kld_*.txt and ppl_*.txt in phase3_kernel_tests/.
 
 | run | kernel | threads | perplexity | mean KL divergence from the reference | same top token (%) |
 |---|---|---|---|---|---|
 | reference | stock | 4 | 15.193 | 0 | 100 |
 | repeat of the reference | stock | 4 | 15.193 | (identical) | |
 | thread-count control | stock | 3 | 15.264 | 0.00557 +/- 0.00055 | 96.1 +/- 0.6 |
-| thread-count control | stock | 2 | 15.243 | not run | |
 | new kernel | new | 4 | 15.126 | 0.00485 +/- 0.00026 | 96.4 +/- 0.6 |
-| new kernel | new | 3 | 15.271 | not run | |
-| new kernel, stock split of the padded length | new | 4 | 15.224 | not run | |
 
-Reading it. The stock code gives exactly the same answer when repeated (perplexity 15.1928 twice), so it is deterministic for a given thread count. Changing its thread count from 4 to 3 changes how partial sums are combined and moved the answers by a mean KL divergence of 0.0056 in this test; the top token changed for about 1 token in 25. The new kernel moved them by 0.0049, the same size. The likely reason (not tested) is that SmallThinker picks 4 of 32 experts per token, so a tiny rounding difference can change a close choice. If that is right, the new kernel is inside the noise that any change of arithmetic order produces. `phase3_fa_off_kld.md` and `phase3_head_kld.md` show changes of the same size.
+The stock code gives exactly the same answer when repeated (perplexity 15.1928 twice), so it is deterministic for a given thread count. This test used a different text and a smaller sample, which is why its numbers differ a little from the final test above; it points the same way.
 
-Limits of this test: only about 1,000 scored tokens (the standard error of each KL value is 0.0003 to 0.0005), one model, a text that was not recorded, and a single thread-count control. We are repeating it on the common 24 x 512 text of the other two files, with several thread counts for the stock code, and will then apply one rule to the kernel, flash attention off and the output head.
-
-Other limits: the new kernel has every thread scan the mask from both ends to find the cached positions in use (extra work that the speed numbers include). It also relies on two details of the stock code that combines the partial results, so a future change there would need the patch to be revisited. Speed is not measured in this file; see `phase3_kernel_speed.md` once the timing runs are finished.
+**Other limits.** The new kernel has every thread scan the mask from both ends to find the cached positions in use (extra work that the speed numbers include). It also relies on two details of the stock code that combines the partial results, so a future change there would need the patch to be revisited. Speed is in [phase3_kernel_speed.md](phase3_kernel_speed.md) and [phase3_kernel_llama_speed.md](phase3_kernel_llama_speed.md).
