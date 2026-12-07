@@ -3,3 +3,4 @@
 {"date":"2026-12-06T23:47:26Z","tool":"membw","pattern":"partition","stagger":0,"streams":1,"mode":"read","threads":3,"buf_mib":1024,"passes":10,"gbps_mean":25.02,"gbps_sd":2.86,"gbps_min":22.19,"gbps_max":29.77}
 {"date":"2026-12-06T23:48:34Z","tool":"membw","pattern":"partition","stagger":0,"streams":1,"mode":"read","threads":3,"buf_mib":1024,"passes":15,"gbps_mean":41.25,"gbps_sd":0.87,"gbps_min":38.85,"gbps_max":42.05}
 {"date":"2026-12-07T00:08:53Z","tool":"membw","pattern":"partition","stagger":0,"streams":1,"mode":"read","threads":3,"buf_mib":1024,"passes":10,"gbps_mean":41.32,"gbps_sd":1.64,"gbps_min":38.27,"gbps_max":42.78}
+{"date":"2026-12-07T02:10:36Z","tool":"membw","pattern":"partition","stagger":0,"streams":1,"mode":"read","threads":3,"buf_mib":1024,"passes":10,"gbps_mean":41.02,"gbps_sd":0.56,"gbps_min":39.89,"gbps_max":41.82}
