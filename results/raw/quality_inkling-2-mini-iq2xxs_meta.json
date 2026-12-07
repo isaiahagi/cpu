@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-06T23:10:07",
+ "model": "<project>\\models\\Inkling-2-Mini-UD-IQ2_XXS.gguf",
+ "cmd": [
+  "<project>\\tools\\llama.cpp-b13024\\llama-server.exe",
+  "-m",
+  "<project>\\models\\Inkling-2-Mini-UD-IQ2_XXS.gguf",
+  "-c",
+  "4096",
+  "-np",
+  "1",
+  "-t",
+  "8",
+  "-tb",
+  "8",
+  "--port",
+  "8085",
+  "--host",
+  "127.0.0.1",
+  "--no-webui"
+ ],
+ "no_think": true
+}
