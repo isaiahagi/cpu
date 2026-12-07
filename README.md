@@ -22,6 +22,8 @@ We measure first and optimize second. Every measured number in this repository c
 
 We look at memory bandwidth, mixture-of-experts models, sparse activation, ternary weights, CPU kernels and speculative decoding.
 
+**New track: training on a CPU.** Open models should be open to change as well as to run, whatever hardware you have. We have started asking what it takes to train a tiny model from scratch and to fine-tune open models with no graphics card. So far this is reading and arithmetic only: we have not trained anything yet. Start with [Training and fine-tuning on a plain CPU](docs/TRAINING_ON_CPU.md).
+
 ## results so far
 
 1. **Memory speed is the limit, not the processor's math.** This PC reads memory at about 41.7 GB/s at best. A model can write at most that number divided by the bytes it reads for each token. In paper 2 real speeds were about 60 to 75 percent of that ceiling; on a quiet PC in Phase 3 seven dense 4-bit models reached 71 to 100 percent of a 41 GB/s ceiling (calculated from speed times file size, [table](docs/MODEL_SURVEY.md)). ([paper 1](papers/01-memory-bandwidth-limits.md), [paper 2](papers/02-eight-model-benchmark.md), [paper 3](papers/03-context-slowdown-profiling.md))
@@ -221,6 +223,7 @@ powershell benchmarks\phase3\build_gqa.ps1
 | N-gram speculation (`llama-server`) on mixture-of-experts models | Measured on six prompts: 112 to 139 tokens/s where the answer reproduces its prompt, little or nothing elsewhere ([results](results/session2_speculation.md)); a test on edits the model really makes and draft-model speculation are not done |
 | Wider survey of recent open models, CPU only | Speed measured for nine more models, including Qwen4-35B-A3B; 30-question answer checks done for four of them, a 10-question quiz for the two biggest |
 | Models that are smart, fast, small and light together (an app or MCP server stays open) | Outlined, not started |
+| Training and fine-tuning on a CPU only ([page](docs/TRAINING_ON_CPU.md)) | Literature research done; no training run or timed yet |
 | Reproducible cross-hardware evaluation | Planned |
 
 ## papers
@@ -241,6 +244,7 @@ Scripts are in [benchmarks](benchmarks), patches in [patches](patches), and all 
 - [docs/HYPOTHESES.md](docs/HYPOTHESES.md): the scoreboard of what we predicted and what held up.
 - [docs/MODEL_SURVEY.md](docs/MODEL_SURVEY.md): which top open models can run on a 16 GB CPU-only PC, and the calculated and measured speeds.
 - [docs/RUN_ON_CPU.md](docs/RUN_ON_CPU.md): how to load and run a model with no graphics card (llama.cpp and Ollama), with proof logs of our runs.
+- [docs/TRAINING_ON_CPU.md](docs/TRAINING_ON_CPU.md): what it should take to train and fine-tune models with no graphics card (research and arithmetic, not yet tested).
 - [docs/HOW_WE_MEASURE.md](docs/HOW_WE_MEASURE.md): the rules, tools and traps of our measurements.
 - [docs/GLOSSARY.md](docs/GLOSSARY.md): plain-language meanings of the terms.
 
