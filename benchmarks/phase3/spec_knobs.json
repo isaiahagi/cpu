@@ -1,5 +1,6 @@
 {
   "name": "knobs",
+  "_status": "NOT RUN. The first plan (empty chat and 2048 tokens of chat, 5 blocks). It was cut to an empty chat and 4 blocks for time; the run is spec_knobs_fast.json. The long-chat part was never run. No launch file exists for this spec.",
   "threads": 4,
   "depths": [0, 2048],
   "blocks": 5,

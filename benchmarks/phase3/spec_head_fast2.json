@@ -1,0 +1,17 @@
+{
+  "name": "head_fast2",
+  "threads": 4,
+  "depths": [0],
+  "blocks": 6,
+  "reps": 3,
+  "n_gen": 128,
+  "seed": 73,
+  "engine": "tools/llama.cpp-b13024/llama-bench.exe",
+  "cells": [
+    {"id": "orig-q6k", "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf"},
+    {"id": "head-q5k", "model": "models/variants/SmallThinker-4B-A0.6B-head-q5_k.gguf"},
+    {"id": "head-q4k", "model": "models/variants/SmallThinker-4B-A0.6B-head-q4_k.gguf"},
+    {"id": "head-q40", "model": "models/variants/SmallThinker-4B-A0.6B-head-q4_0.gguf"}
+  ],
+  "compare": [["orig-q6k", "head-q5k"], ["orig-q6k", "head-q4k"], ["orig-q6k", "head-q40"]]
+}

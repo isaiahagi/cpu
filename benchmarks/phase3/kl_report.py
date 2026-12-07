@@ -55,7 +55,7 @@ def verdict(r):
 
 
 out = ["### Phase 3: one rule for every answer-shift result, on one common text (measured)\n",
-       "SmallThinker-4B-A0.6B Q4_0. Every row was measured the same way: the same 12,288-token text (24 pieces of 512 tokens, the second half of each piece scored, 6,144 scored tokens), the same program (`tools/build/gqa`, llama.cpp b13024 with the kernel patch, stock attention unless the row says otherwise), one token per batch (like real generation) and the same reference: the stock attention code with 8 threads. KL divergence is how far the next-token probabilities moved from the reference (0 = identical); \"same top\" is how often both pick the same most likely token. Tools: `benchmarks/phase3/kld_controls.ps1`, `kld_head_decode.ps1`, `kld_compare.py`; raw data `results/raw/phase3_kld.jsonl` (labels starting `gq-`).\n",
+       "SmallThinker-4B-A0.6B Q4_0. Every row was measured the same way: the same 12,288-token text (24 pieces of 512 tokens, the second half of each piece scored, 255 positions per piece, 6,120 scored tokens), the same program (`tools/build/gqa`, llama.cpp b13024 with the kernel patch, stock attention unless the row says otherwise), one token per batch (like real generation) and the same reference: the stock attention code with 8 threads. KL divergence is how far the next-token probabilities moved from the reference (0 = identical); \"same top\" is how often both pick the same most likely token. Tools: `benchmarks/phase3/kld_controls.ps1`, `kld_head_decode.ps1`, `kld_compare.py`; raw data `results/raw/phase3_kld.jsonl` (labels starting `gq-`).\n",
        "| row | what changed | mean KL (+/- SE) | median KL | 99.9th percentile | same top (%) | verdict |", "|---|---|---|---|---|---|---|"]
 for label, what, kind in ORDER:
     if label not in rows:
@@ -76,6 +76,6 @@ out += ["",
         "- An output-head change cannot change which experts a token uses (the head is the last step), so its shift is a real change of the model's output, not noise. The head rows say how large that change is compared with the noise, not that it is harmless.",
         "- The limit uses only the standard error of the control, not that of the row being judged. The standard errors printed by `llama-perplexity` treat tokens as independent, although neighbouring tokens in a piece are not, so they are probably too small. Under the rule as written, a change with the same true mean as the control would go over the limit about 8 percent of the time. A paired comparison per token would be stronger; we did not do it.",
         "- Contexts of at most 512 tokens: each piece is 512 tokens and only the second half is scored, and the new kernel only runs once the padded cache holds 512 positions, so it ran only for the later part of each piece. The speed claims are at 2048 and 8192 tokens. We did not run an answer test with a longer context.",
-        "- One model, one text, 6,144 scored tokens."]
+        "- One model, one text, 6,120 scored tokens."]
 open(os.path.join(ROOT, "results", "phase3_kl_controls.md"), "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
 print("\n".join(out))

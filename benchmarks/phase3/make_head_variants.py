@@ -1,6 +1,6 @@
 """Phase 3, track B: make copies of the SmallThinker GGUF where ONLY the output head (output.weight) is stored with fewer bits.
 
-SmallThinker's output head is 191 MB of the roughly 545 MB read for every token (35 percent). In the original file it is Q6_K.
+SmallThinker's output head is 191 MB of the roughly 551 MB read for every token (35 percent). In the original file it is Q6_K.
 We re-quantize only that tensor (llama-quantize --allow-requantize --output-tensor-type TYPE ... Q4_0). Every other tensor is already Q4_0
 or F32, and llama-quantize copies a tensor unchanged when its type already matches the target type. This script PROVES that by hashing every
 tensor's bytes in the original and in each variant and listing any difference besides output.weight.
