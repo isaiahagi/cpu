@@ -6,7 +6,9 @@
 #         add -SkipHash to download now and check the SHA256 later (run again without -SkipHash): hashing 20 GB uses a CPU core and the disk cache,
 #         which we do not want during timing runs. With -SkipHash only the file size is checked.
 # Approved by the owner on 2026-12-06 (small set and the Qwen4 test; "I don't mind if they don't work").
-param([Parameter(Mandatory=$true)][ValidateSet('small','qwen4','all')][string]$Set, [switch]$SkipHash)
+#         -Set survey: DeepSeek-R1-Distill-Qwen-1.5B, DeepSeek-R1-0528-Qwen3-8B, Gemma-4-E2B-it, Inkling-2-Mini (UD-IQ2_XXS), Ternary-Bonsai-2.5-27B (Q2_0): about 25.4 GB
+#         (owner asked on 2026-12-06 for DeepSeek, distilled and other top Hugging Face models to be tried on the CPU).
+param([Parameter(Mandatory=$true)][ValidateSet('small','qwen4','survey','all')][string]$Set, [switch]$SkipHash)
 $ErrorActionPreference = 'Stop'
 $root   = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $models = Join-Path $root 'models'
@@ -21,9 +23,16 @@ $sets = @{
     @('unsloth/Qwen4-35B-A3B-GGUF', 'UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf', 'qwen4\Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf'),
     @('unsloth/Qwen4-35B-A3B-GGUF', 'UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf', 'qwen4\Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf')
   )
+  survey = @(
+    @('unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF', 'DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf', 'DeepSeek-R1-Distill-Qwen-1.5B-Q4_K_M.gguf'),
+    @('unsloth/gemma-4-E2B-it-GGUF',                'gemma-4-E2B-it-Q4_K_M.gguf',                'gemma-4-E2B-it-Q4_K_M.gguf'),
+    @('unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF',     'DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf',     'DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf'),
+    @('prism-ml/Ternary-Bonsai-2.5-27B-GGUF',       'Ternary-Bonsai-2.5-27B-Q2_0.gguf',          'Ternary-Bonsai-2.5-27B-Q2_0.gguf'),
+    @('unsloth/Inkling-2-Mini-GGUF',                'Inkling-2-Mini-UD-IQ2_XXS.gguf',            'Inkling-2-Mini-UD-IQ2_XXS.gguf')
+  )
 }
 
-$todo = if ($Set -eq 'all') { $sets['small'] + $sets['qwen4'] } else { $sets[$Set] }
+$todo = if ($Set -eq 'all') { $sets['small'] + $sets['survey'] + $sets['qwen4'] } else { $sets[$Set] }
 foreach ($m in $todo) {
   $repo, $file, $local = $m
   $dest = Join-Path $models $local
