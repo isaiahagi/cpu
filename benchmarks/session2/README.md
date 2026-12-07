@@ -39,6 +39,9 @@ The SHA256 values above are from session2's `MODEL_HASHES.md` (computed by `tool
 | `calc/` | `framing.py`: the first-principles arithmetic (no measurements). |
 | `exp_topk/`, `exp_prune/`, `exp_gap/`, `exp_sparse/`, `exp_head/` | The scripts of each experiment. See each README for the exact commands. |
 | `exp_tier/` | The tiered-head scripts (`results/session2_tier.md`): patch scripts (tiered v1 and patch v2), the three build scripts (unmodified source, tiered v1, v2), the stock-file test and check scripts, the two timing runners with their window scripts, and the 3 prompts of check A. `build_stock.ps1` builds only `llama-perplexity` and `llama-completion`; the `llama-bench` used by the `b_st_*` timing cells was built later in the same build folder by a command that is not in any script (its build log shows the 4 extra build steps). |
+| `exp_nr_quant/` | Part one of `results/session2_b0.md`: `run_part1.py` (the `--no-repack` KL check and the requantized experts; KL only). |
+| `exp_b0/` | The timing window of B0 (the built up-skip op in `llama-bench`, `results/session2_b0.md`) and S0 (`results/session2_speculation.md`): `b0_window.py` and its `prompts.json`. |
+| `exp_s1/` | The speculation sweep (`results/session2_speculation.md`): `s1_window.py`, `make_prompts.py`, `prompts.json`, and the two post-hoc scripts `analyze_s1.py` and `check_kept.py`. |
 | `kernel_sparse/` | The sparse up op (`results/session2_sparse.md`, "Exactness of the built op"): the change as a diff against b13024, `apply_sparse.py` (the same change by anchored edits), `make_diff.py`, `prepare_source.ps1`, `build_sparse.ps1`, the test runner `run_tests.py`, the three check V scripts and the greedy prompt. |
 
 ## Changes made to the scripts for this package
@@ -50,6 +53,10 @@ Six changes:
 - `tools/hash_models.py`: the file list is the six-file list that wrote the hashes used here. A seventh entry, for a model of a later, unfinished experiment, was added to the original afterwards and is left out.
 - `exp_tier/tier_ab2.py`: one marked comment line at the top on `tier_ab.py` (`benchmarks/session2/DISCLOSURES.md` item 24); without it the file is the one whose SHA256 was logged before the repeat run.
 - `tools/gguf_add_pruned_head.py`: the docstring now says what the checks do: 256 bytes at offsets 0 and 4096 of each original tensor, plus a hash of the kept rows. The original docstring claimed sampled hashes of the start, middle and end of each tensor and a full hash of `output.weight`. The code is unchanged (marked in the docstring).
+
+The scripts of `exp_nr_quant/`, `exp_b0/` and `exp_s1/` are unchanged (their SHA256 values are in `benchmarks/session2/DISCLOSURES.md` item 30).
+
+The runners `exp_nr_quant/run_part1.py`, `exp_b0/b0_window.py` and `exp_s1/s1_window.py` write the project's lock file `TIMING_LOCK.txt` and delete it at the end. They refuse to start while a lock under 3 hours old exists, and overwrite an older one without asking.
 
 Not included: `exp_head/headana.cpp` (it now holds code of a later, unfinished experiment), built programs, model files, the downloaded text, the large binary dumps, and the withheld derived files listed in `results/session2_sources.md`.
 
@@ -113,14 +120,14 @@ Other behaviour (SOURCE-READ): the pruned or tiered head is on whenever the mode
 
 - Every build command published here configures with `-DLLAMA_USE_PREBUILT_UI=OFF`. Reason: b13024's default (ON) downloads a prebuilt web UI from Hugging Face at build time. This happened in the session2 builds before 02:52 (pruned, tiered and the sparse up op build) and was not approved; the web UI was never served (the server runs used `--no-webui`).
 - The patched builds are MSVC builds (`exp_prune/build_pruned.ps1`); the official b13024 release used as a reference is a different compiler build (`results/build_info.md`). Compare answers only within one build.
-- On the test PC the user-level environment variable `LLAMA_ARG_SPEC_TYPE=ngram-simple` was set (it predates the project). `llama-server` reads it: n-gram self-speculation, which shows as "draft acceptance" lines in its log. `llama-bench`, `llama-completion` and `llama-perplexity` do not read it. It was set during all of the main project's 30-question runs, including the pruned-head run. Clear it, or set it on purpose, when you compare server results.
+- On the test PC the user-level environment variable `LLAMA_ARG_SPEC_TYPE=ngram-simple` was set (it predates the project). `llama-server` reads it: n-gram self-speculation, which shows as "draft acceptance" lines in its log. `llama-bench`, `llama-completion` and `llama-perplexity` do not read it. It was set during all of the main project's 30-question runs, including the pruned-head run. Clear it, or set it on purpose, when you compare server results. What it does to server speed and to the greedy text was measured later: `results/session2_speculation.md`.
 
 ## Third-party data and licences (summary; details and attribution lines in `results/session2_sources.md`)
 
 Only token ids derived from these sources are in this package, never their text or code. Token-count tables are withheld until the owner decides (they are the closest thing to the NC and SA licensed chat data). Nothing downloaded was executed.
 - Kept lists v1 and v2 (`results/raw/session2_prune/keep_*.txt`, `keep2_*.txt`): from Stanford Alpaca (CC BY-NC 4.0), Databricks Dolly 15k (CC BY-SA 3.0), the GSM8K train split (MIT), the Python standard library and the llama.cpp b13024 sources.
 - Extra, list v3 without AutoMapper (`results/raw/session2_keep3_noautomapper/`): adds 15 public code repositories (MIT, Apache-2.0 or dual) and the Leipzig news corpora; no GSM8K.
-- **Leipzig Corpora Collection:** terms page https://wortschatz.uni-leipzig.de/en/usage . The downloadable corpora are CC BY per the terms page as read by the main session (CLAIMED; owner can confirm). Only counts and ids derived from them, no text. Attribution lines:
+- **Leipzig Corpora Collection:** terms page https://wortschatz.uni-leipzig.de/en/usage . The downloadable corpora are CC BY: on 2026-12-07 the session that maintains this repository read the terms page in a browser (nothing was downloaded or accepted; the page showed no gate). It says: "The data and applications provided by the project are protected by copyright. They are made available free of charge for private and scientific use under the Creative Commons licence CC BY-NC." and "The text corpora offered for download are made available under the Creative Commons licence CC BY." We rely on the second, more specific sentence. Only ids are published; counts are withheld; no text. Attribution lines:
   - Leipzig Corpora Collection (2024): English news corpus based on material from 2024, 100K sentences (eng_news_2024_100K). Leipzig Corpora Collection. Dataset. https://downloads.wortschatz-leipzig.de/corpora/eng_news_2024_100K.tar.gz
   - Leipzig Corpora Collection (2024): French news corpus based on material from 2024, 100K sentences (fra_news_2024_100K). Leipzig Corpora Collection. Dataset. https://downloads.wortschatz-leipzig.de/corpora/fra_news_2024_100K.tar.gz
   - Leipzig Corpora Collection (2024): Spanish news corpus based on material from 2024, 100K sentences (spa_news_2024_100K). Leipzig Corpora Collection. Dataset. https://downloads.wortschatz-leipzig.de/corpora/spa_news_2024_100K.tar.gz

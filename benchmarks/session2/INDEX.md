@@ -4,7 +4,7 @@ Paths are relative to the repository root. This file lives at `benchmarks/sessio
 
 ## Package files
 - `benchmarks/session2/INDEX.md`: this list.
-- `benchmarks/session2/DISCLOSURES.md`: inconsistencies found in the session2 material (items 1 to 28, cited by the experiment pages), changes made in the published copies, what was left out and why, licence judgment calls, what was and was not tested for this package.
+- `benchmarks/session2/DISCLOSURES.md`: inconsistencies found in the session2 material (items 1 to 32, cited by the experiment pages), changes made in the published copies, what was left out and why, licence judgment calls, what was and was not tested for this package.
 
 ## Patches
 - `patches/llama-b13024-pruned-tiered-head-v2.patch`: patch v2, the pruned-head change plus an optional low-bit tail and guards G1 to G5 (3 files under `src/`); the patch to use; checks A, B, C and its timing in `results/session2_tier.md`.
@@ -16,11 +16,13 @@ Paths are relative to the repository root. This file lives at `benchmarks/sessio
 ## Experiment READMEs (plain language; every number labelled MEASURED, CALCULATED or CLAIMED)
 - `results/session2_calc.md`: first-principles arithmetic of bytes per token against tokens per second (no measurements).
 - `results/session2_topk.md`: experts per token reduced from 4 to 3 or 2 (speed and KL divergence); fails the quality rule.
-- `results/session2_prune.md`: pruned-vocabulary output head (65,536 of 151,936 rows); 73.7 tokens/s; at the line of its quality rule (fails by one position without a junk answer), never a candidate.
+- `results/session2_prune.md`: pruned-vocabulary output head (65,536 of 151,936 rows); 73.7 tokens/s; at the line of its quality rule (fails by one position without a junk answer), never a candidate; it miscopies identifiers outside its kept list, in Python, Roblox Luau and JSON (`results/session2_speculation.md`, `benchmarks/session2/DISCLOSURES.md` item 32).
 - `results/session2_gap.md`: real-prompt speed (llama-completion, llama-server) against llama-bench, for the original and the pruned file.
-- `results/session2_sparse.md`: skipping inactive expert up rows: replay benchmark (row-granular skip passes its rule, group-of-8 skip fails) and the exactness check of the built op (exact against the dense op in the same plain layout; against the stock program mean KL 0.005231, same top 96.683 percent).
+- `results/session2_sparse.md`: skipping inactive expert up rows: replay benchmark (row-granular skip passes its rule, group-of-8 skip fails) and the exactness check of the built op (exact against the dense op in the same plain layout; against the stock program mean KL 0.005231, same top 96.683 percent); its replay speeds are retracted as model speeds after the B0 timing run (`results/session2_b0.md`, `benchmarks/session2/DISCLOSURES.md` item 29).
 - `results/session2_head.md`: offline head and expert studies: certified fallback (dead), the authors' head predictor and its union with the static list, expert neuron sparsity.
 - `results/session2_tier.md`: tiered output head (65,536 exact rows plus a Q2_K tail, patch v2): +8.2 percent in llama-bench and +5.1 percent on real text, both clear; KL 0.004191; no recommendation over the Q4_0 head (96.3 percent of its real-text speed, bar 97); checks A, B, C.
+- `results/session2_b0.md`: the built up-skip op timed in `llama-bench` (B0: FAIL, 0.153 ms per token slower than the stock path at 4 threads); `--no-repack` (KL 0.005989, 7.6 percent slower); experts requantized to Q3_K or Q2_K from Q4_0 (all fail the quality bar).
+- `results/session2_speculation.md`: n-gram self-speculation in the official `llama-server` on six narrow prompts (S0, S1a, S1b): 2 to 2.5 times the decode speed (112 to 139 tokens/s) on answers that copy the prompt: on the code and Luau prompts the model reproduced its input instead of making the requested change (pure copies, the best case for drafting), and a summary quoted its text; answers that made a requested change gained less (the one code-prompt answer with the rename 1.15 times, on session2's v2 build; a JSON edit 1.3 to 1.5 times, 73 to 83 tokens/s); the gain on the requested code and Luau edits was not measured; nothing on free text, harmful on one refactor prompt (-5.8 percent with this PC's setting, -38.4 percent with key 8, draft 48); ngram-simple changed one greedy text; ngram-mod kept every text on the official program but changed two on session2's v2 build; with the pruned head the gain mostly disappears; how to turn it on and off (`--spec-type`, `LLAMA_ARG_SPEC_TYPE`).
 
 ## Generated speed reports (every launch listed)
 - `results/session2_topk_launches.md`: speed report of the top-k run.
@@ -86,6 +88,14 @@ Paths are relative to the repository root. This file lives at `benchmarks/sessio
 - `benchmarks/session2/kernel_sparse/check_v_rule.py`: appended the purpose and rule of check V to the README before it ran.
 - `benchmarks/session2/kernel_sparse/check_v_run.py`: runs check V (8 tokens per mode at `-lv 5`, under the lock).
 - `benchmarks/session2/kernel_sparse/check_v_result.py`: writes `check_v/V_lines.txt` and appends the result of check V to the README.
+- `benchmarks/session2/exp_nr_quant/run_part1.py`: part one: N0, N1, builds and tensor checks of V1 to V3, their KL runs; takes and deletes the project's lock (`results/session2_b0.md`).
+- `benchmarks/session2/exp_b0/b0_window.py`: the B0/S0 timing window: plan, smoke, run (takes and deletes the lock), report (B0 in `results/session2_b0.md`, S0 in `results/session2_speculation.md`).
+- `benchmarks/session2/exp_b0/prompts.json`: the warm-up and the three S0 prompts (essay, code rewrite, JSON).
+- `benchmarks/session2/exp_s1/s1_window.py`: runner of the speculation sweep: plan, smoke, screen (S1a), select, confirm (S1b), report (takes and deletes the lock for the windows).
+- `benchmarks/session2/exp_s1/make_prompts.py`: writes `prompts.json` (copies the S0 warm-up, essay and code prompts from `exp_b0/prompts.json`, adds four).
+- `benchmarks/session2/exp_s1/prompts.json`: the warm-up and the six prompts of the sweep.
+- `benchmarks/session2/exp_s1/analyze_s1.py`: post-hoc description of both windows (text identity across programs, geometric means, load sensitivity, draft acceptance, absolute speeds, where texts differ).
+- `benchmarks/session2/exp_s1/check_kept.py`: post-hoc check of which prompt and answer tokens are outside the pruned file's kept set (official `llama-tokenize`, metadata `pruned_head.ids`).
 
 ## Raw data: first-principles arithmetic
 - `results/raw/session2_calc/framing_output.txt`: output of `framing.py`.
@@ -188,6 +198,112 @@ Paths are relative to the repository root. This file lives at `benchmarks/sessio
 - `results/raw/session2_kernel/check_v/V1.out`: check V: 8-token text, mode 1.
 - `results/raw/session2_kernel/check_v/V2.out`: check V: 8-token text, mode 2.
 - `results/raw/session2_kernel/check_v/V3.out`: check V: 8-token text, mode 3.
+
+## Raw data: the B0/S0 timing window (exp_b0; not included: the console output, not kept; the smoke runs; its 15 S0 server logs are listed under the speculation sweep)
+- `results/raw/session2_b0/original_README.md`: the window's original README, as found (cells, order and rules of B0 and S0, written before the data; names `package_notes/NEXT_STEPS.md`, not published).
+- `results/raw/session2_b0/launches.jsonl`: every launch of run b020261207T052820 (10 warm-ups, 40 B0, 15 S0): command, `LLAMA_*`/`GGML_*` environment, machine load before it, values; S0 lines hold every request with its text.
+- `results/raw/session2_b0/report_b020261207T052820.md`: generated report of the window: B0 and S0 tables, comparisons, decisions, every launch.
+
+## Raw data: part one of results/session2_b0.md, KL only (exp_nr_quant; not included: the 1.86 GB base logits file and the three variant models, deleted after hashing; the smoke runs)
+- `results/raw/session2_b0/part_one/original_README.md`: the experiment's original README, as found (setup, steps and rules written before the data; names session2's plan `package_notes/NEXT_STEPS.md`, not published).
+- `results/raw/session2_b0/part_one/steps.jsonl`: one line per step of `run_part1.py`: environment and program SHA256 at the start, each command with exit code and times, the SHA256 check of N0, the tensor checks of V1 to V3, the lock removal.
+- `results/raw/session2_b0/part_one/results.json`: parsed KL results of N1 and V1 to V3, with the expert bytes of each variant.
+- `results/raw/session2_b0/part_one/N0.out`: llama-perplexity writing the base logits file (original file, repack on): standard output.
+- `results/raw/session2_b0/part_one/N0.log`: llama-perplexity writing the base logits file (original file, repack on): log (standard error; the project folder shown as `<project>\`).
+- `results/raw/session2_b0/part_one/N1.out`: `--no-repack` against the N0 base: standard output.
+- `results/raw/session2_b0/part_one/N1.log`: `--no-repack` against the N0 base: log (standard error).
+- `results/raw/session2_b0/part_one/V1.out`: V1 (experts Q3_K) against the N0 base: standard output.
+- `results/raw/session2_b0/part_one/V1.log`: V1 (experts Q3_K) against the N0 base: log (standard error).
+- `results/raw/session2_b0/part_one/V2.out`: V2 (gate and up Q3_K) against the N0 base: standard output.
+- `results/raw/session2_b0/part_one/V2.log`: V2 (gate and up Q3_K) against the N0 base: log (standard error).
+- `results/raw/session2_b0/part_one/V3.out`: V3 (experts Q2_K) against the N0 base: standard output.
+- `results/raw/session2_b0/part_one/V3.log`: V3 (experts Q2_K) against the N0 base: log (standard error).
+- `results/raw/session2_b0/part_one/build_V1.out`: llama-quantize making V1 (gate, up, down Q3_K): standard output.
+- `results/raw/session2_b0/part_one/build_V1.log`: llama-quantize making V1: log, every tensor with its type (standard error; the project folder shown as `<project>\`).
+- `results/raw/session2_b0/part_one/build_V2.out`: llama-quantize making V2 (gate and up Q3_K): standard output.
+- `results/raw/session2_b0/part_one/build_V2.log`: llama-quantize making V2: log, every tensor with its type (standard error; the project folder shown as `<project>\`).
+- `results/raw/session2_b0/part_one/build_V3.out`: llama-quantize making V3 (gate, up, down Q2_K): standard output.
+- `results/raw/session2_b0/part_one/build_V3.log`: llama-quantize making V3: log, every tensor with its type (standard error; the project folder shown as `<project>\`).
+- `results/raw/session2_b0/part_one/large_files_sha256.txt`: SHA256 and size of the base logits file and the three variant models, computed before they were deleted.
+
+## Raw data: speculation sweep (exp_s1, and the S0 server logs of exp_b0; not included: the S1a console output, not kept; the 17 smoke-test server logs)
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s004_s_none.log`: llama-server log of S0 launch 4 (cell s_none) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s006_s_simple.log`: llama-server log of S0 launch 6 (cell s_simple) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s007_s_mod.log`: llama-server log of S0 launch 7 (cell s_mod) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s019_s_none.log`: llama-server log of S0 launch 19 (cell s_none) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s020_s_simple.log`: llama-server log of S0 launch 20 (cell s_simple) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s022_s_mod.log`: llama-server log of S0 launch 22 (cell s_mod) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s034_s_simple.log`: llama-server log of S0 launch 34 (cell s_simple) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s037_s_mod.log`: llama-server log of S0 launch 37 (cell s_mod) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s038_s_none.log`: llama-server log of S0 launch 38 (cell s_none) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s041_s_none.log`: llama-server log of S0 launch 41 (cell s_none) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s043_s_simple.log`: llama-server log of S0 launch 43 (cell s_simple) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s049_s_mod.log`: llama-server log of S0 launch 49 (cell s_mod) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s057_s_none.log`: llama-server log of S0 launch 57 (cell s_none) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s061_s_simple.log`: llama-server log of S0 launch 61 (cell s_simple) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/b020261207T052820_s064_s_mod.log`: llama-server log of S0 launch 64 (cell s_mod) in the B0/S0 window, run b020261207T052820 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/original_README.md`: the experiment's original README, as found (setup, prompts, settings, selection rule and decision rules, written before the data; names `exp_b0/RESULTS.md`, not published).
+- `results/raw/session2_speculation/launches.jsonl`: every launch of both windows (S1a s1a20261207T054921, 18; S1b s1b20261207T060105, 36): command, `LLAMA_*`/`GGML_*` environment, load before it, warm-up, and every request with its timings, draft counts, text and text SHA256.
+- `results/raw/session2_speculation/report_s1a20261207T054921.md`: generated report of S1a (screening, single requests; no decision rests on it).
+- `results/raw/session2_speculation/selection.json`: output of the fixed selection rule on S1a, written before S1b: reference texts, picks, ratios, confirmation set, composition setting.
+- `results/raw/session2_speculation/report_s1b20261207T060105.md`: generated report of S1b: tables, decisions by the rules, composition table, every launch.
+- `results/raw/session2_speculation/confirm_stdout.txt`: console output of the S1b run (the S1a console output was not kept, item 31).
+- `results/raw/session2_speculation/analysis_s1.md`: output of `analyze_s1.py` (written after both windows; descriptive, no decision rests on it).
+- `results/raw/session2_speculation/check_kept.md`: output of `check_kept.py`: tokens of the prompts and answers outside the pruned file's kept set.
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_000_mapk_k4_d16.log`: llama-server log of launch 0 (cell mapk_k4_d16) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_001_mod_k16_d32_min4.log`: llama-server log of launch 1 (cell mod_k16_d32_min4) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_002_none.log`: llama-server log of launch 2 (cell none) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_003_mod_k24_d64_min48.log`: llama-server log of launch 3 (cell mod_k24_d64_min48) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_004_mapk_k12_d48.log`: llama-server log of launch 4 (cell mapk_k12_d48) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_005_sim_k12_d16.log`: llama-server log of launch 5 (cell sim_k12_d16) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_006_sim_k4_d8.log`: llama-server log of launch 6 (cell sim_k4_d8) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_007_sim_k4_d48.log`: llama-server log of launch 7 (cell sim_k4_d48) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_008_sim_k8_d16.log`: llama-server log of launch 8 (cell sim_k8_d16) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_009_sim_k8_d32.log`: llama-server log of launch 9 (cell sim_k8_d32) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_010_none.log`: llama-server log of launch 10 (cell none) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_011_sim_k4_d32.log`: llama-server log of launch 11 (cell sim_k4_d32) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_012_sim_k4_d16.log`: llama-server log of launch 12 (cell sim_k4_d16) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_013_sim_k12_d32.log`: llama-server log of launch 13 (cell sim_k12_d32) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_014_sim_k8_d8.log`: llama-server log of launch 14 (cell sim_k8_d8) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_015_none.log`: llama-server log of launch 15 (cell none) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_016_sim_k12_d48.log`: llama-server log of launch 16 (cell sim_k12_d48) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1a20261207T054921_017_sim_k8_d48.log`: llama-server log of launch 17 (cell sim_k8_d48) of run s1a20261207T054921 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_000_sim_k12_d16.log`: llama-server log of launch 0 (cell sim_k12_d16) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_001_sim_k12_d48.log`: llama-server log of launch 1 (cell sim_k12_d48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_002_none.log`: llama-server log of launch 2 (cell none) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_003_mod_k16_d32_min4.log`: llama-server log of launch 3 (cell mod_k16_d32_min4) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_004_sim_k8_d48.log`: llama-server log of launch 4 (cell sim_k8_d48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_005_mod_k24_d64_min48.log`: llama-server log of launch 5 (cell mod_k24_d64_min48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_006_p_off_none.log`: llama-server log of launch 6 (cell p_off_none) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_007_p_off_best.log`: llama-server log of launch 7 (cell p_off_best) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_008_p_on_none.log`: llama-server log of launch 8 (cell p_on_none) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_009_p_on_best.log`: llama-server log of launch 9 (cell p_on_best) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_010_sim_k8_d48.log`: llama-server log of launch 10 (cell sim_k8_d48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_011_p_on_none.log`: llama-server log of launch 11 (cell p_on_none) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_012_mod_k16_d32_min4.log`: llama-server log of launch 12 (cell mod_k16_d32_min4) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_013_p_off_best.log`: llama-server log of launch 13 (cell p_off_best) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_014_none.log`: llama-server log of launch 14 (cell none) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_015_p_off_none.log`: llama-server log of launch 15 (cell p_off_none) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_016_mod_k24_d64_min48.log`: llama-server log of launch 16 (cell mod_k24_d64_min48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_017_sim_k12_d16.log`: llama-server log of launch 17 (cell sim_k12_d16) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_018_sim_k12_d48.log`: llama-server log of launch 18 (cell sim_k12_d48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_019_p_on_best.log`: llama-server log of launch 19 (cell p_on_best) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_020_mod_k16_d32_min4.log`: llama-server log of launch 20 (cell mod_k16_d32_min4) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_021_p_off_none.log`: llama-server log of launch 21 (cell p_off_none) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_022_sim_k12_d48.log`: llama-server log of launch 22 (cell sim_k12_d48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_023_p_on_best.log`: llama-server log of launch 23 (cell p_on_best) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_024_mod_k24_d64_min48.log`: llama-server log of launch 24 (cell mod_k24_d64_min48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_025_p_off_best.log`: llama-server log of launch 25 (cell p_off_best) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_026_sim_k12_d16.log`: llama-server log of launch 26 (cell sim_k12_d16) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_027_sim_k8_d48.log`: llama-server log of launch 27 (cell sim_k8_d48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_028_p_on_none.log`: llama-server log of launch 28 (cell p_on_none) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_029_none.log`: llama-server log of launch 29 (cell none) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_030_sim_k8_d48.log`: llama-server log of launch 30 (cell sim_k8_d48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_031_none.log`: llama-server log of launch 31 (cell none) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_032_sim_k12_d16.log`: llama-server log of launch 32 (cell sim_k12_d16) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_033_mod_k16_d32_min4.log`: llama-server log of launch 33 (cell mod_k16_d32_min4) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_034_mod_k24_d64_min48.log`: llama-server log of launch 34 (cell mod_k24_d64_min48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
+- `results/raw/session2_speculation/server_logs/s1b20261207T060105_035_sim_k12_d48.log`: llama-server log of launch 35 (cell sim_k12_d48) of run s1b20261207T060105 (the project folder shown as `<project>\`).
 
 ## Raw data: head and expert studies
 - `results/raw/session2_head/run_dump_stdout.txt`: console output of the two dumps.

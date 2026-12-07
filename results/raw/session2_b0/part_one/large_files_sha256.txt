@@ -1,0 +1,6 @@
+SHA256 of the large files of exp_nr_quant part one, computed 2026-12-07 05:42:53 with PowerShell Get-FileHash, before deleting them (the main session agreed to the deletion).
+file | bytes | sha256 | written
+session2/exp_nr_quant/out/base_n0.bin | 1859794772 | 3a89c8174ec66166d2ee761a52fb1b0fa70e4f08a4625e2eadaab712b5bf1d09 | 2026-12-07T05:21:25
+session2/exp_nr_quant/models/SmallThinker-4B-A0.6B-Instruct.V1.gguf | 1991580768 | da7f2a61e1918db7234828fc4e410829fa6522810faf0e07ade9e559cc4199ee | 2026-12-07T05:22:40
+session2/exp_nr_quant/models/SmallThinker-4B-A0.6B-Instruct.V2.gguf | 2152012896 | 56ac8a6b4f9c824c8690a43230bbbb56bdf66a0ce97bd5bf68167ebe338057e4 | 2026-12-07T05:23:38
+session2/exp_nr_quant/models/SmallThinker-4B-A0.6B-Instruct.V3.gguf | 1623530592 | af35b598e4f1654b4852a53a07d57cb5b0b016f6d9a74fe549a638f6c652116c | 2026-12-07T05:25:19

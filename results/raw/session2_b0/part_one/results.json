@@ -1,0 +1,182 @@
+{
+ "started": "2026-12-07T05:20:27",
+ "env": {
+  "LLAMA_ARG_SPEC_TYPE": "ngram-simple"
+ },
+ "binaries_sha256": {
+  "llama-perplexity (stock MSVC)": "73145f74255bdde78a71fba4f521fa75ae7c7a68099f0cd19f66b91ff13ad108",
+  "llama-quantize (official)": "ffc4fca6e0daae9b8ac428127a24665194619d8158ec51691b67f420582828ad",
+  "llama-quantize-impl.dll": "fa4260b3816b935ea89ebcd8cfe8489c9b7df44ed868df57fc4b49ee8d0d395f",
+  "llama.dll (official, used by llama-quantize)": "573583a4efdd7c247123536a96f481e6652786243662066a912c6e5344b4b26c"
+ },
+ "N0_sha256": "3a89c8174ec66166d2ee761a52fb1b0fa70e4f08a4625e2eadaab712b5bf1d09",
+ "N0_matches_reference": true,
+ "N1": {
+  "mean_kld": [
+   "0.005989",
+   "0.000215"
+  ],
+  "max_kld": [
+   "0.605098"
+  ],
+  "p999_kld": [
+   "0.197336"
+  ],
+  "median_kld": [
+   "0.002003"
+  ],
+  "same_top": [
+   "96.503",
+   "0.235"
+  ],
+  "ppl_q": [
+   "11.016722",
+   "0.434404"
+  ],
+  "ppl_base": [
+   "11.012580"
+  ],
+  "ppl_ratio": [
+   "1.000376",
+   "0.001818"
+  ],
+  "rms_dp": [
+   "1.771"
+  ]
+ },
+ "orig_expert_bytes": 2038431744,
+ "variants": {
+  "V1": {
+   "spec": {
+    "ffn_gate_exps": "q3_k",
+    "ffn_up_exps": "q3_k",
+    "ffn_down_exps": "q3_k"
+   },
+   "quantize_rc": 0,
+   "file_bytes": 1991580768,
+   "expert_bytes": 1557135360,
+   "verify_problems": [],
+   "kl": {
+    "mean_kld": [
+     "0.100597",
+     "0.001942"
+    ],
+    "max_kld": [
+     "3.242474"
+    ],
+    "p999_kld": [
+     "1.423946"
+    ],
+    "median_kld": [
+     "0.055810"
+    ],
+    "same_top": [
+     "85.098",
+     "0.455"
+    ],
+    "ppl_q": [
+     "11.122830",
+     "0.431583"
+    ],
+    "ppl_base": [
+     "11.012580"
+    ],
+    "ppl_ratio": [
+     "1.010011",
+     "0.007001"
+    ],
+    "rms_dp": [
+     "8.027"
+    ]
+   }
+  },
+  "V2": {
+   "spec": {
+    "ffn_gate_exps": "q3_k",
+    "ffn_up_exps": "q3_k"
+   },
+   "quantize_rc": 0,
+   "file_bytes": 2152012896,
+   "expert_bytes": 1717567488,
+   "verify_problems": [],
+   "kl": {
+    "mean_kld": [
+     "0.063612",
+     "0.001343"
+    ],
+    "max_kld": [
+     "2.108947"
+    ],
+    "p999_kld": [
+     "1.030705"
+    ],
+    "median_kld": [
+     "0.032541"
+    ],
+    "same_top": [
+     "87.712",
+     "0.420"
+    ],
+    "ppl_q": [
+     "11.159969",
+     "0.440509"
+    ],
+    "ppl_base": [
+     "11.012580"
+    ],
+    "ppl_ratio": [
+     "1.013384",
+     "0.005455"
+    ],
+    "rms_dp": [
+     "6.218"
+    ]
+   }
+  },
+  "V3": {
+   "spec": {
+    "ffn_gate_exps": "q2_k",
+    "ffn_up_exps": "q2_k",
+    "ffn_down_exps": "q2_k"
+   },
+   "quantize_rc": 0,
+   "file_bytes": 1623530592,
+   "expert_bytes": 1189085184,
+   "verify_problems": [],
+   "kl": {
+    "mean_kld": [
+     "0.323743",
+     "0.005600"
+    ],
+    "max_kld": [
+     "7.019041"
+    ],
+    "p999_kld": [
+     "4.019185"
+    ],
+    "median_kld": [
+     "0.197693"
+    ],
+    "same_top": [
+     "73.905",
+     "0.561"
+    ],
+    "ppl_q": [
+     "12.868953",
+     "0.502204"
+    ],
+    "ppl_base": [
+     "11.012580"
+    ],
+    "ppl_ratio": [
+     "1.168568",
+     "0.014000"
+    ],
+    "rms_dp": [
+     "14.893"
+    ]
+   }
+  }
+ },
+ "finished": "2026-12-07T05:26:08"
+}

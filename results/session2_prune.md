@@ -7,6 +7,13 @@
 The other costs:
 - The full model's top 40 tokens are all kept at only 84.3 percent (text) and 59.5 percent (chat) of steps. So sampled output (llama.cpp's default chain starts with top-k 40) meets a missing token among the top 40 at about 16 percent (text) and 40 percent (chat) of steps. All three 30-question tests of the main project were greedy.
 - The model is very unlikely to write Chinese or other non-Latin scripts. This is CALCULATED from the list, not measured: 41 of 25,619 Chinese-character tokens are kept, 45 of 4,122 Cyrillic, 22 of 3,634 Arabic, 0 Hebrew, 0 Thai; all 256 single-byte tokens are kept, so any text can still be spelled one byte at a time.
+- [Added 2026-12-07 after the speculation sweep, `results/session2_speculation.md`:] It miscopies identifiers that are outside its kept list, in Python as well as Roblox Luau and JSON. MEASURED with the head on (v2 program, one prompt each, 6 requests):
+  - Luau script prompt: `FindFirstChild("Coin")` where the script says `FindFirstChild("Coins")`, among other changes (`benchmarks/session2/DISCLOSURES.md` item 32);
+  - JSON edit: seven keys renamed that it should have copied (for example `max_players` became `max_users`, `difficulty` became `diff`) and one key invented (`harbor_diff`);
+  - Python code prompt: `summarize_order` for `summarize_orders`, and the keys `"Quantity"` and `"Discount"` for `"quantity"` and `"discount"` (the code would raise a KeyError);
+  - Python refactor: `monthly_payout` for `monthly_payment`, and the second function left out.
+  - Outside the 65,536 kept rows: 10.3 percent of the Luau prompt's tokens and 13.3 percent of the official program's answer tokens (for example `Coins`, id 69602, `FirstChild`, id 85661, and the tab-indented `\tlocal`), and 1.2 to 1.6 percent on the two Python prompts.
+  - Likely cause (post-hoc check, not tested by restoring the tokens): these identifiers were rare in the four sources of the list, Python among them (`benchmarks/session2/DISCLOSURES.md` item 32).
 - In the main project's 30-question tests (greedy), the pruned head answered fewer questions correctly (below).
 - It needs a patched llama.cpp (our MSVC build) and a new model file 82.8 MB bigger than the original.
 

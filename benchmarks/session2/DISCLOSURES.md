@@ -1,10 +1,12 @@
 # session2: disclosures
 
-Paths are relative to the repository root. This file lives at `benchmarks/session2/DISCLOSURES.md`. The experiment pages (`results/session2_*.md`) and `benchmarks/session2/INDEX.md` point here by item number (items 1 to 28) or section number.
+Paths are relative to the repository root. This file lives at `benchmarks/session2/DISCLOSURES.md`. The experiment pages (`results/session2_*.md`) and `benchmarks/session2/INDEX.md` point here by item number (items 1 to 32) or section number.
 
-The session2 package was made with review notes that are not published (they name unfinished work). This is their public version. It keeps their item numbers 1 to 23 and adds items 24 to 28. Nothing was fixed in the originals or hidden in the package: where a page corrects an original, the page says so.
+The session2 package was made with review notes that are not published (they name unfinished work). This is their public version. It keeps their item numbers 1 to 23 and adds items 24 to 32. Nothing was fixed in the originals or hidden in the package: where a page corrects an original, the page says so.
 
 Labels as in the experiment pages: MEASURED (run here, raw file named), CALCULATED (arithmetic from measured inputs), CLAIMED (someone else says so), SOURCE-READ (read in source code, nothing run).
+
+Who is who: "the session2 author" wrote this package. "The project's other session" coordinates the project, set some of the rules and bars used here, and publishes the pages. The original READMEs, scripts and notes copied as found call it "the main session"; the pages call its own experiments "the main project".
 
 ## 1. How the copies were made
 
@@ -12,6 +14,7 @@ Labels as in the experiment pages: MEASURED (run here, raw file named), CALCULAT
 - Originals that changed while the package was made: `exp_head/README.md` and `exp_prune/README.md` (correction note added 02:01 to 02:02), `exp_head/headana.cpp` (changed 01:50 and 02:02; withheld, section 4), `tools/hash_models.py` (one entry added 02:12; left out of the copy, section 3).
 - At 02:49 a note was appended to the original READMEs of the top-k, pruned-head, real-prompt and up-skip experiments. It pointed to an independent review and to the session's report, neither of which is published. In the copies its pointer sentence is replaced (section 3).
 - The pages were corrected after independent reviews. Each correction is stated in the page it concerns.
+- The files of part one, the B0 timing window and the speculation sweep (`results/session2_b0.md`, `results/session2_speculation.md`) were added to the package after the last of those runs ended at 06:19:21.
 
 ## 2. Inconsistencies found
 
@@ -64,17 +67,17 @@ Labels as in the experiment pages: MEASURED (run here, raw file named), CALCULAT
 
 **Item 14. "(partial)" in the exp_prune coverage table is not explained.**
 - `results/raw/session2_prune/original_README.md` lines 51 to 52: the v1 32,768 and 65,536 gen top1_in values are marked "(partial)", and nothing in the README or the session log says what is partial.
-- Status: an independent review re-ran `cover.py` on the dumps and found that these v1 gen rows came from part of the chat set. Full-set values, as given by the coordinating session from that review and not recomputed for this package: 93.13 / 9.2 / 6.8 at 32,768 rows and 98.39 / 53.5 / 1.55 at 65,536 (top-1 / top-40 / dropped mass), against 94.9 / 11.1 / 5.1 and 98.45 / 54.8 / 1.5 in the original. `results/session2_prune.md` shows the full-set values and says what the original showed.
+- Status: an independent review re-ran `cover.py` on the dumps and found that these v1 gen rows came from part of the chat set. Full-set values, as given by the project's other session from that review and not recomputed for this package: 93.13 / 9.2 / 6.8 at 32,768 rows and 98.39 / 53.5 / 1.55 at 65,536 (top-1 / top-40 / dropped mass), against 94.9 / 11.1 / 5.1 and 98.45 / 54.8 / 1.5 in the original. `results/session2_prune.md` shows the full-set values and says what the original showed.
 
 **Item 15. Clock times written by the author are estimates.**
 - The session log (not published), entry 02:00 to 02:20: some clock times the author wrote earlier ran ahead of the computer clock, and file system times are the record. The cases named there are not in this package.
 - An independent review found more: the exp_gap fix note "01:33" (the rerun started 01:31:06, `gap_ab.py` saved 01:30:49), exp_topk "00:38" (the first launch, a warm-up, was at 00:37:36), exp_sparse "01:27, BEFORE the real run" (the first replay ran 01:26:05 to 01:27:57).
 - Status: every "rule written before the data" statement in the experiment pages says what the author states, whether the file system can confirm it, and what the files do confirm (spec files, seeded launch order, script file times). File times were read from file metadata (creation and last-write times).
 
-**Item 16. Two small differences between the coordinating session's figures and the raw files (raw files used).**
-- Head off against the official build: the coordinating session wrote "61.86 vs 61.85". `results/session2_prune_launches.md` prints 61.86 (p65k-off) and 61.84 (official-orig). The package uses 61.84.
-- 2 experts, perplexity against llama.cpp's base: the coordinating session wrote "+48.0%". From `kld_s2.jsonl`: 16.322582 / 11.03287 = +47.945%, which rounds to +47.9%. The package uses +47.9%. The other three (+7.4%, +11.9%, +55.2%) match (CALCULATED: 7.359, 11.897, 55.186).
-- Status: the coordinating session agreed that the raw values are right.
+**Item 16. Two small differences between figures of the project's other session and the raw files (raw files used).**
+- Head off against the official build: the project's other session wrote "61.86 vs 61.85". `results/session2_prune_launches.md` prints 61.86 (p65k-off) and 61.84 (official-orig). The package uses 61.84.
+- 2 experts, perplexity against llama.cpp's base: the project's other session wrote "+48.0%". From `kld_s2.jsonl`: 16.322582 / 11.03287 = +47.945%, which rounds to +47.9%. The package uses +47.9%. The other three (+7.4%, +11.9%, +55.2%) match (CALCULATED: 7.359, 11.897, 55.186).
+- Status: the project's other session agreed that the raw values are right.
 
 **Item 17. Perplexity cost of the tiered head: +0.45 percent against +0.33 percent.**
 - `exp_tier/README.md` line 46 (raw copy `results/raw/session2_tier/original_README.md`): perplexity 11.0619 against 11.0126, +0.45%. That is PPL(Q)/PPL(base) from the KL mode of `llama-perplexity` (`kld/cmp_tier_vs_off.txt`: 1.004482). PPL(base) comes from the base file, which stores log-probabilities in 16 bits, and reads low even when a program is compared with itself: `kld/cmp_stock_vs_stock.txt` prints PPL(Q)/PPL(base) = 1.001134 for the unmodified build against its own reference.
@@ -125,6 +128,58 @@ Labels as in the experiment pages: MEASURED (run here, raw file named), CALCULAT
 - `results/raw/session2_kernel/original_README.md` line 69 (as found): "the b13024 zip has CRLF line endings and so does the diff". The published diff, byte-identical to the original, has 381 lines and no carriage return (MEASURED); the five source files it changes have CRLF line endings.
 - An independent review checked that it applies cleanly to pristine copies of the five files (`git apply --check`, also with `core.autocrlf=false`, and GNU `patch -p1 --dry-run`); applied, the five files were byte-identical to the source tree that was built. `benchmarks/session2/INDEX.md` states the LF endings; the original README stays as found.
 
+**Item 29. The replay-based speeds of the up-row skip are retracted as model speeds.**
+- `results/session2_sparse.md` gave a CALCULATED effect of about -0.8 ms per token from the replay benchmark (pruned file 73.7 to about 78 tokens/s, original 61.8 to about 65, "+5 to +6 percent"). `results/session2_calc.md` lists the row-granular up skip in two rows of its first-principles table (486 MB, 70.5 tokens/s; 306 MB, 107.4 tokens/s with a head preview).
+- The B0 timing window then timed the built op (`results/session2_b0.md`, MEASURED, `llama-bench`, original file, 4 threads, rule written before the data). The op was 0.153 ms per token slower than the stock path of the same program (-1.0 percent, interval -2.8 to +0.9, not clear). The skip itself saves 0.141 ms against the dense op in the same layout (0.475 ms at 3 threads), and the plain layout costs 0.294 ms (not clear; at 3 threads 0.534 ms, -3.1 percent, clear).
+- Status: both pages carry a marked note at the place of the claim. The replay results, the exactness results and the original README copy are unchanged. Found by the session2 author's own timing run.
+
+**Item 30. Rule files of part one, the B0 window and the speculation sweep: SHA256 values logged before the runs.**
+- The session log (not published) recorded these values before each run:
+  - 05:20:17, full values: part one's README `e02349f0a5568aeb5633e95938972f75bb002fd7fcd0f9e4473f40541932408c` and `run_part1.py` `2a7432cab8f9bae1d4ad622afb5d64e91605eec157101c7e1bad82c907ee7e38`. The first step started 05:20:27.
+  - 05:27:29, first 16 hex digits: the B0 window's README `5b4c6bf00ff6c408`, `prompts.json` `52c806fa2fcffd8b` and `b0_window.py` `2279e9274f6b1048`. The window started 05:28:20.
+  - 05:49:12, first 16 hex digits: the sweep's README `a021389149abee80`, `prompts.json` `ec6f24094cc83a95`, `make_prompts.py` `b9579d6e8e249749` and `s1_window.py` `89bcaa92939a41c4`. The first S1a launch started 05:49:23.
+  - 06:00:41: `selection.json` `28c741df102be1bd`, written 06:00:26 by the fixed rule. The first S1b launch started 06:01:07.
+- Full SHA256 values of the published copies, which are byte-identical to the originals:
+  - `results/raw/session2_b0/original_README.md` `5b4c6bf00ff6c4086c471073a03781b8d8e435204d5a609ba39bc2cf62b520f7`;
+  - `benchmarks/session2/exp_b0/prompts.json` `52c806fa2fcffd8bc7fa330eb2aee1de8da5becbf8a62bad5d5fd6bdb7092552`;
+  - `benchmarks/session2/exp_b0/b0_window.py` `2279e9274f6b104855baee1de51cb99eee8346b245d1a3a5730e8751a3925f13`;
+  - `results/raw/session2_speculation/original_README.md` `a021389149abee8075434ced54a1988a3ed485f589cf1c555e4c09722a4811a2`;
+  - `benchmarks/session2/exp_s1/prompts.json` `ec6f24094cc83a9589ee2dca34c1d118c232343706fba8e352a99659156bf5c6`;
+  - `benchmarks/session2/exp_s1/make_prompts.py` `b9579d6e8e2497496387c108a51ab5092822ff103ceae0a17c0005a51e5fd0e0`;
+  - `benchmarks/session2/exp_s1/s1_window.py` `89bcaa92939a41c48fdded2b7adc499998d522ac9a831e720be9933b893ad62d`;
+  - `results/raw/session2_speculation/selection.json` `28c741df102be1bd3533a120e14c4c239072603ec983e9faa1112c211960bc76`;
+  - part one's two files as logged above (`results/raw/session2_b0/part_one/original_README.md`, `benchmarks/session2/exp_nr_quant/run_part1.py`);
+  - written after the data, for identification only: `benchmarks/session2/exp_s1/analyze_s1.py` `22c2d28579b0fe19a72f13530b5e9852122bcd8ad76efc860e6c810d7971ccdc` and `benchmarks/session2/exp_s1/check_kept.py` `c5186ecfe0835147a6dca4c638c449a204f5c3e21a115f1777d0276a3e031f68`.
+- The files' last-write times agree: part one 05:18:57 and 05:19:55; the B0 window 05:23:17 to 05:24:35; the sweep 05:45:38 to 05:47:20.
+- `analyze_s1.py` and `check_kept.py` were written after S1b. Their outputs describe and explain the results; no decision rests on them. `check_kept.py` was corrected twice before the published run: printing the result failed on a character the Windows console could not show, and the tokenizer's space mark was then shown as a symbol. The counts did not change between the first and the published run.
+
+**Item 31. What the new raw folders do not hold.**
+- The console output of part one, of the B0 window and of S1a went to the session's temporary task output and was not kept. Part one's step records are `steps.jsonl` and `results.json`, and every launch value of the two windows is in the launch files and reports. S1b's console output is `confirm_stdout.txt`.
+- Deleted after hashing, with the agreement of the project's other session: part one's 1.86 GB base logits file and the three variant models (`results/raw/session2_b0/part_one/large_files_sha256.txt`).
+- The original READMEs name `package_notes/NEXT_STEPS.md` (session2's plan) and `exp_b0/RESULTS.md` (session2's result note on the window). Neither is published; the window's results are in `results/session2_b0.md` and `results/session2_speculation.md`.
+- Machine load in the sweep:
+  - In S1a (screening only), launches 0, 7 and 15 began above 30 percent (45, 47 and 34).
+  - In S1b, launch 0 began at 57 percent, and launch 3's load is null in `launches.jsonl` (not recorded).
+  - The sweep's README has no load rule. With both S1b launches left out, every S1b decision is unchanged (`results/raw/session2_speculation/analysis_s1.md`, section C).
+
+**Item 32. The pruned head miscopies identifiers outside its kept list, in Python, Roblox Luau and JSON (found after `results/session2_prune.md` was published).**
+- MEASURED in the speculation sweep (`results/session2_speculation.md`, S1b, v2 program, pruned file, one prompt per type, 6 head-on requests each: 3 without and 3 with speculation), against the head-off answers of the same program:
+  - Luau: `FindFirstChild("Coins")` copied as `FindFirstChild("Coin")` without speculation and as `FindFirstChild("playerstats")` with it. The head-on answer without speculation also:
+    - indents with spaces instead of the script's tabs;
+    - renames `getCoins` to `getCoinPlayer`, and then indexes the function (`getCoinPlayer[player]`) instead of calling it;
+    - writes `script:FindFirstChild("pad")` for `script.Parent` and `hit:FindFirstChild("character")` for `hit.Parent`;
+    - calls `Players:FindPlayerFromCharacter`, which is not a Roblox API (the script calls `Players:GetPlayerFromCharacter`);
+    - drops the `PlayerRemoving` cleanup;
+    - like the official answer, does not add the requested feature (the official answer is the input script byte for byte).
+  - JSON edit: seven keys renamed that the head-off answer copies exactly (`max_players` became `max_users`, `round_length_seconds` `round_duration`, `friendly_fire` `friendly`, `voice_chat` `voice`, `difficulty` `diff`, `bonus_per_capture` `capture`, `admins` `managers`) and one key invented (`"harbor_diff": "hard"`); all 6 requests.
+  - Python code prompt: `summarize_order` for `summarize_orders`, the keys `"quantity"` and `"discount"` written as `"Quantity"` and `"Discount"` (the code would raise a KeyError), and the requested rename not done (the official answer did not make it either: it is the input code unchanged up to the 256-token cap); all 6 requests.
+  - Python refactor: `monthly_payout` where the task asked for `monthly_payment`, and the second function `schedule` left out (142 tokens against 247); all 6 requests.
+  - Summary: wording changed ("The librarians" became "The staff").
+  - On the JSON, Python and summary prompts the head-on answers are the same with and without speculation, so the text check of the speculation rule passed although the answers are wrong copies.
+- Outside the 65,536 kept ids (`results/raw/session2_speculation/check_kept.md`, MEASURED): 10.3 percent of the Luau prompt's tokens and 13.3 percent of the official program's Luau answer tokens, among them `Coins` (id 69602), `FirstChild` (id 85661) and the tab-indented `\tlocal` and `\tlast` (these two counted in a post-hoc re-run of the same tokenization; `check_kept.md` lists only 8 example tokens per prompt); 1.2 to 1.6 percent on the two Python prompts (among them `_orders`, `quantity`, `discount`, `_payment`); 3.4 and 3.5 percent on the JSON edit.
+- Likely cause (post-hoc check, not tested by restoring the tokens): these tokens are not in the kept list. The list was counted on four sources: English instruction data, GSM8K, the Python standard library and the llama.cpp sources. Python was one of them, so the miscopied names are identifiers that were rare in its four sources, not only names from other languages.
+- Status: `results/session2_prune.md` keeps its statements and has a marked bullet added to its list of costs.
+
 ## 3. Changes made in the published copies (all marked where the reader sees them)
 
 Original READMEs (`results/raw/session2_*/original_README.md`):
@@ -133,6 +188,7 @@ Original READMEs (`results/raw/session2_*/original_README.md`):
 - `session2_gap` and `session2_tier`: the heading of the notes of 03:33:56 is reworded for this package (marked); the original names the review by an internal name.
 - `session2_tier`: a marked note after the runner line of the repeat-run rule (item 24).
 - `session2_sparse`: the note of 04:20:57 on the exactness of the built op, appended to the original, is appended here too (its path pointer changed to the package page, marked "[pointer changed for this package]").
+- `session2_b0`, `session2_b0/part_one` and `session2_speculation`: as found, byte-identical to the originals (SHA256 in item 30).
 - `session2_tier` (apart from the two changes above) and `session2_kernel` are otherwise as found. Both name files that are not in this package (for the tiered experiment, items 20 and 21).
 
 Scripts (`benchmarks/session2/`):
@@ -145,6 +201,8 @@ Scripts (`benchmarks/session2/`):
 Raw data:
 - Absolute paths made relative to the project root (forward slashes inside JSON): `results/raw/session2_gap/launches.jsonl` (115 places), `run_gap_stdout.txt` (4), `results/raw/session2_head/run_dump_stdout.txt` (12), `data_text/stderr.txt` (1), `data_gen/stderr.txt` (1); `results/raw/session2_tier/offline_pplpos.txt` and 15 `llama-perplexity` logs in `kld/` (27 places). Every line of the jsonl files was checked: each original line re-serialises to itself, then parse, rewrite, dump, parse again.
 - `results/raw/session2_kernel/e_runs/`: in the 13 P and G `.log` files the absolute project folder is replaced by `<project>\` (16 places).
+- The absolute project folder is replaced by `<project>\` in `results/raw/session2_b0/part_one/` (4 logs, 16 places) and `results/raw/session2_speculation/server_logs/` (69 logs, 69 places); nothing else in them is changed. In each server log the one place is the model file's path in the `loading model` line; no other file path is in them. `results/raw/session2_b0/part_one/large_files_sha256.txt` is converted from UTF-8 with a byte-order mark to UTF-8 without; the text is unchanged. The launch files, reports, `selection.json`, `confirm_stdout.txt` and the two analysis outputs are copied unchanged (they hold relative paths only).
+- Pages: `results/session2_sparse.md` and `results/session2_calc.md` carry marked notes on the retraction (item 29); `results/session2_prune.md` carries a marked bullet on the identifiers outside its kept list (item 32).
 - Encodings converted to UTF-8 without a byte-order mark: from UTF-16 LE the 5 `kld_st-*.txt` logs and the 4 `data_text/*`, `data_gen/*` logs; from UTF-8 with a byte-order mark `window_gap2.ps1`, `run_gap_stdout.txt`, `run_gap2_stdout.txt`, `results_gen.txt`, `results_text.txt`. The text is unchanged. The greedy text files of the tiered experiment are byte-exact copies (byte-order mark kept), because their SHA256 values are cited.
 - llama-bench JSON: no host or user fields were present; `model_filename` holds file names only; `cpu_info` kept.
 - Launch reports: the raw-data path is mapped to `results/raw/session2_*` (marked), with title notes in `results/session2_gap_launches.md` (3 of 9 cells use the patched build) and `results/session2_tier_launches.md` (which build each cell ran), and a top note in `results/raw/session2_tier/report_tier20261207T022624.md` (first run, does not count by its validity rule, not used).
@@ -155,14 +213,15 @@ Raw data:
 - The session overview files (report, session log, plan, sources list, model hash list): they mention unfinished work and research notes. The SHA256 values of the model hash list are repeated in the experiment pages; the sources and licences are in `results/session2_sources.md`.
 - Files of later or unfinished experiments, other research notes, and everything on the never-include list: model files, built programs, the Python environment, llama.cpp sources, downloaded text, binary dumps.
 - Derived files withheld for licence reasons: every token-count table, and the files derived with AutoMapper (`results/session2_sources.md`).
-- Large or redundant raw files: the 1.9 GB logits files of the tiered experiment and the three 1.86 GB logits files of the kernel tests (SHA256 values in `results/raw/session2_tier/kld_bin_sha256.txt` and `results/raw/session2_kernel/kld_base_sha256.txt`; the kernel files were deleted after hashing), the `.err` logs of the tiered experiment, the Q2_K tail bytes, the kernel tests' smoke runs and exit-code files, and the full check V logs (about 550 KB each; the lines that matter are in `check_v/V_lines.txt`).
+- From part one, the B0 window and the speculation sweep: the smoke tests (the part-one quantizer dry run, 1 B0 and 17 S1 server logs), the console output of part one (its records are `steps.jsonl` and `results.json`), of the B0 window and of S1a (not kept, item 31), and session2's own result notes per experiment (the pages take their numbers from the generated reports and raw files).
+- Large or redundant raw files: the base logits file (1.86 GB) and the three variant models of part one (deleted after hashing, `results/raw/session2_b0/part_one/large_files_sha256.txt`), the 1.9 GB logits files of the tiered experiment and the three 1.86 GB logits files of the kernel tests (SHA256 values in `results/raw/session2_tier/kld_bin_sha256.txt` and `results/raw/session2_kernel/kld_base_sha256.txt`; the kernel files were deleted after hashing), the `.err` logs of the tiered experiment, the Q2_K tail bytes, the kernel tests' smoke runs and exit-code files, and the full check V logs (about 550 KB each; the lines that matter are in `check_v/V_lines.txt`).
 
 ## 5. Licence judgment calls
 
-- The kept lists `keep_*.txt` (v1) and `keep2_*.txt` (v2) are derived from downloaded third-party text (Stanford Alpaca CC BY-NC 4.0, Databricks Dolly 15k CC BY-SA 3.0, GSM8K train MIT) and local files (the Python standard library, PSF License Version 2; the llama.cpp b13024 sources, MIT). They hold token ids only, no text. v2 was allowed by the coordinating session; v1 comes from the same sources and is published on the same basis.
+- The kept lists `keep_*.txt` (v1) and `keep2_*.txt` (v2) are derived from downloaded third-party text (Stanford Alpaca CC BY-NC 4.0, Databricks Dolly 15k CC BY-SA 3.0, GSM8K train MIT) and local files (the Python standard library, PSF License Version 2; the llama.cpp b13024 sources, MIT). They hold token ids only, no text. v2 was allowed by the project's other session; v1 comes from the same sources and is published on the same basis.
 - No token-count table is published until the owner decides (they are the closest thing to the NC and SA licensed chat data): exp_prune's `counts.json` (same sources as v1 and v2, without AutoMapper or Leipzig) and the counts of the AutoMapper-free v3 list.
 - AutoMapper: its licence (the Reciprocal Public License 1.5 or a commercial licence with access terms) is unclear for this use, so no ids, counts or text derived from it are published. The measurements of the tiered file are published, although its kept list was counted with AutoMapper included (item 22).
-- The AutoMapper-free v3 list is published: its sources are 15 public code repositories (MIT, Apache-2.0 or dual licences, from the licence files in the downloaded archives) and the Leipzig news corpora, which are CC BY per their terms page as read by the main session (CLAIMED; the page was not opened by the session2 author).
+- The AutoMapper-free v3 list is published: its sources are 15 public code repositories (MIT, Apache-2.0 or dual licences, from the licence files in the downloaded archives) and the Leipzig news corpora (terms page https://wortschatz.uni-leipzig.de/en/usage). The downloadable corpora are CC BY: on 2026-12-07 the session that maintains this repository read the terms page in a browser (nothing was downloaded or accepted; the page showed no gate). It says: "The data and applications provided by the project are protected by copyright. They are made available free of charge for private and scientific use under the Creative Commons licence CC BY-NC." and "The text corpora offered for download are made available under the Creative Commons licence CC BY." We rely on the second, more specific sentence. The session2 author did not open the page.
 - The sanity texts (`sanity_*.out`) contain model output, kept as evidence for the failure they show.
 - The prebuilt web UI that b13024's build downloaded (`results/session2_sources.md`, "Build-time download") was embedded only in builds that are not published, and never served. Its licence was not checked.
 
@@ -171,4 +230,5 @@ Raw data:
 - Patches: `patches/llama-b13024-pruned-head.patch` and `patches/llama-b13024-pruned-tiered-head-v2.patch` were applied with `git apply` to clean copies of the 3 files of the b13024 source; each result is byte-identical to the source tree that was built and measured. `benchmarks/session2/kernel_sparse/sparse_up.diff` was written by `make_diff.py`, which checked that it applies to the pristine source; an independent review applied it to pristine copies and got the built files byte for byte (item 28). None was built or run from the package.
 - The recomputed means of the top-k, pruned-head and real-prompt launch files match their three speed reports.
 - Each hand-over of the package came with a privacy scan of the whole package (user name, computer name, email parts, owner name, user paths, drive paths) and a check that every file is listed in `benchmarks/session2/INDEX.md` and every listed file exists.
+- When part one, the B0 window and the speculation sweep were added: the scripts and original READMEs are byte-identical to the originals, and their SHA256 values match those logged before the runs (item 30). The decision tables of `results/session2_b0.md` and `results/session2_speculation.md` are copied from the generated reports; the CALCULATED values there come from `analyze_s1.py` and the speed model. Privacy scan and INDEX check as above.
 - Not done: no experiment was rerun from the package, no script was run from the package layout, and the reproduce commands marked "reconstructed" were not executed.
