@@ -25,7 +25,7 @@ We look at memory bandwidth, mixture-of-experts models, sparse activation, terna
 2. **The fastest model we found is SmallThinker-4B-A0.6B at about 61 tokens/s** with an empty chat. It is a mixture-of-experts model: it holds 4B weights but reads only about 0.6B of them per token. ([paper 2](papers/02-eight-model-benchmark.md))
 3. **Long chats slow it down.** At 2048 tokens of chat it writes about 38–40 tokens/s, and about 18–19 at 8192. The slow part is the attention step, which reads memory at about 7 GB/s while the weight steps read at 36–38 GB/s. ([paper 3](papers/03-context-slowdown-profiling.md))
 4. **Turning flash attention off speeds up long chats**: +20% at 2048 tokens and +56% at 8192 (interval +34% to +79%, and the default setting ran at two different speeds at 8192), and 7% slower with an empty chat. ([paper 4](papers/04-flash-attention-off-speedup.md)) It moves the model's answers by about as much as a small thread-count test did (KL divergence about 0.0056). We are repeating that test on one common text before we say whether this is noise or a real change. ([results](results/phase3_fa_off_kld.md))
-5. **A new attention kernel for long chats** passed every test we ran: all 6218 flash-attention cases of llama.cpp's own backend test (only some of them reach the new kernel, see the correctness page) and our own float64 comparison, where its largest error was smaller than the stock kernel's (3.0e-6 against 8.7e-6). The patch is in [patches](patches). Its speed result is still being measured. ([correctness results](results/phase3_kernel_correctness.md))
+5. **A new attention kernel for long chats makes SmallThinker 34% faster at 2048 tokens (38.8 to 52.0 tokens/s) and 73% faster at 8192 tokens (18.9 to 32.8)**, with no clear change at an empty chat. It beats turning flash attention off by 17% at 8192 tokens (clear) and by about 10% at 2048 tokens (not clear in the declared analysis). It passed every test we ran: all 6218 flash-attention cases of llama.cpp's own backend test (only some of them reach the new kernel) and our own float64 comparison, where its largest error was smaller than the stock kernel's (3.0e-6 against 8.7e-6). The patch is in [patches](patches). ([speed results](results/phase3_kernel_speed.md), [correctness results](results/phase3_kernel_correctness.md)) Whether it changes the model's answers beyond rounding noise is being re-checked on one common text.
 6. **Fewer bits for the output head is not clearly free.** At 4.5 bits (Q4_K, Q4_0) the model's top word changes for 1 token in 12 to 8 (KL divergence 0.019 to 0.037), clearly more than the harmless changes above. At 5.5 bits the change is 1 token in 22 (KL 0.0049), about the size of those harmless changes, so we cannot yet tell if it hurts; its speed is not measured yet. An 8-bit KV cache gave no speed gain at 2048 tokens (not clear at 8192, [paper 4](papers/04-flash-attention-off-speedup.md)). ([head results](results/phase3_head_kld.md))
 7. **Other programs on the PC matter a lot.** With Roblox Studio drawing on the integrated graphics, the measured memory read speed fell from 41 to 22–24 GB/s, and with a download running (machine about 67% busy, cause not identified) to 25 GB/s. ([results](results/phase3_pc_noise.md))
 
@@ -49,7 +49,19 @@ Speed is tokens per second written (decode) at the best thread count for each mo
 | Qwen3-4B-Instruct | dense | 6 | 11.7 | 8.6 | 93% | 97% | 80% |
 | Qwen3.5-4B | dense | 6 | 9.0 | 8.6 | 93% | 100% | 87% |
 
-<sub>All runs use unmodified llama.cpp b13024 (CPU backend). No other heavy work was started on purpose, but the machine load was not recorded before Phase 3. The wider model survey for Phase 3 (more recent open models, CPU only) is in progress and will be added here with the same method; the candidate list is in [docs/MODEL_SURVEY.md](docs/MODEL_SURVEY.md).</sub>
+#### long chats with the new attention kernel (Phase 3, quiet machine, load recorded)
+
+SmallThinker-4B-A0.6B, 4 threads, mean of 4 launches ([details](results/phase3_kernel_speed.md)):
+
+| Context | Old code | Flash attention off | **New kernel** | Official llama.cpp |
+|---|---|---|---|---|
+| empty | 61.7 | 60.4 | **63.4** | 63.3 |
+| 2048 tokens | 38.8 | 47.4 | **52.0** | 40.4 |
+| 8192 tokens | 18.9 | 28.0 | **32.8** | 21.4 |
+
+On this quieter machine the empty-chat speed of the official build is 63.3, higher than the 60.9 of paper 2, which was measured with other programs running.
+
+<sub>The table above uses unmodified llama.cpp b13024 (CPU backend). No other heavy work was started on purpose, but the machine load was not recorded before Phase 3. The wider model survey for Phase 3 (more recent open models, CPU only) is in progress and will be added here with the same method; the candidate list is in [docs/MODEL_SURVEY.md](docs/MODEL_SURVEY.md).</sub>
 
 ## hardware
 
@@ -116,7 +128,7 @@ powershell benchmarks\phase3\build_gqa.ps1
 | Quality evaluation (GSM8K, HumanEval, IFEval, 30 questions each) | Complete; larger runs planned |
 | Where the time goes at long context | Complete |
 | Long-context speed-up by turning flash attention off | Complete; whether it changes the answers is being re-checked on one common text |
-| New attention kernel for long context | Built, passed every test we ran; speed measurement in progress |
+| New attention kernel for long context | Built, passed every test we ran, and measured: +34% at 2048 tokens, +73% at 8192; second-model check and answer re-check in progress |
 | Speculative decoding on mixture-of-experts models | Measuring (expert reuse measured, check cost next) |
 | Wider survey of recent open models, CPU only | In progress |
 | Reproducible cross-hardware evaluation | Planned |
