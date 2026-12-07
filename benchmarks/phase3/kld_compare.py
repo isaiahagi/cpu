@@ -17,7 +17,7 @@ import json, os, random, re, subprocess, sys, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-PPL = os.path.join(ROOT, "tools", "llama.cpp-b13024", "llama-perplexity.exe")
+PPL = os.environ.get("KLD_ENGINE") or os.path.join(ROOT, "tools", "llama.cpp-b13024", "llama-perplexity.exe")  # KLD_ENGINE: another llama-perplexity program (for example the kernel build)
 TEXT = os.path.join(ROOT, "models", "variants", "kld_text.txt")
 LOGDIR = os.path.join(ROOT, "models", "variants")
 OUT = os.path.join(ROOT, "results", "raw", "phase3_kld.jsonl")
@@ -93,6 +93,7 @@ def main():
         txt, secs = run(model, extra, "cmp", tag)
         r = parse(txt)
         rec = {"time": datetime.datetime.now().isoformat(timespec="seconds"), "label": label, "model": os.path.basename(model), "tag": tag, "extra": extra,
+               "engine": os.path.relpath(PPL, ROOT) if PPL.startswith(ROOT) else os.path.basename(PPL), "env": {k: v for k, v in os.environ.items() if k.startswith("GGML_FA_")},
                "chunks": CHUNKS, "ctx": CTX, "seconds": round(secs), **r}
         open(OUT, "a", encoding="utf-8").write(json.dumps(rec) + "\n")
         print(json.dumps(rec, indent=1))
