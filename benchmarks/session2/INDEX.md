@@ -25,6 +25,7 @@ Paths are relative to the repository root. This file lives at `benchmarks/sessio
 - `results/session2_speculation.md`: n-gram self-speculation in the official `llama-server` on six narrow prompts (S0, S1a, S1b): 2 to 2.5 times the decode speed (112 to 139 tokens/s) on answers that copy the prompt: on the code and Luau prompts the model reproduced its input instead of making the requested change (pure copies, the best case for drafting), and a summary quoted its text; answers that made a requested change gained less (the one code-prompt answer with the rename 1.15 times, on session2's v2 build; a JSON edit 1.3 to 1.5 times, 73 to 83 tokens/s); the gain on the requested code and Luau edits was not measured; nothing on free text, harmful on one refactor prompt (-5.8 percent with this PC's setting, -38.4 percent with key 8, draft 48); ngram-simple changed one greedy text; ngram-mod kept every text on the official program but changed two on session2's v2 build; with the pruned head the gain mostly disappears; how to turn it on and off (`--spec-type`, `LLAMA_ARG_SPEC_TYPE`).
 
 - `docs/REACHING_100.md`: the push for 100 tokens/s (exp_100): 100 and more only as the total of 8 or 16 requests at once (106 to 152 tokens/s, about 10 to 15 each) or on answers that copy their input; not for one ordinary chat.
+- `papers/06-qwen-coder-edit-speculation.md`: Qwen2.5-Coder-1.5B writes above 100 tokens/s (110 to 145) on four of six code-edit tasks with n-gram speculation (exp_100q); writing speed only (77 to 92 counting the prompt), one of the six edits exactly right; the 3B stays below 80; not for chat.
 
 ## Generated speed reports (every launch listed)
 - `results/session2_topk_launches.md`: speed report of the top-k run.
@@ -104,6 +105,30 @@ Paths are relative to the repository root. This file lives at `benchmarks/sessio
 - `benchmarks/session2/exp_100/probe2_batched.ps1`: second probe (Ling, LFM2.5, 32 sequences); takes and deletes the lock.
 - `benchmarks/session2/exp_100/server_confirm.py`: the confirm run in `llama-server` with 1 to 16 clients; takes and deletes the lock.
 - `benchmarks/session2/exp_100/summarize.py`: prints the table of a `launches.jsonl` and the start of a few answers.
+
+- `benchmarks/session2/exp_100q/README.md`: rules of the Qwen2.5-Coder edit runs (probe, then confirm) and publishing notes.
+- `benchmarks/session2/exp_100q/spec_probe.py`: exploratory probe of speculation settings on shortened code and a chat question.
+- `benchmarks/session2/exp_100q/confirm.py`: the confirm run (6 edit tasks, 2 models, with and without speculation); takes and deletes the lock.
+- `benchmarks/session2/exp_100q/resume.py`: runs the confirm cells missing after the run was stopped; takes and deletes the lock.
+- `benchmarks/session2/exp_100q/analyze.py`: summarizes the confirm results.
+- `benchmarks/session2/exp_100q/demo.py`: the demonstration run behind `demo.png`.
+- `benchmarks/session2/exp_100q/chain.ps1`: runs `resume.py`, then grades both coder models.
+- `benchmarks/session2/exp_100q/run_eval_local.py`: copy of `benchmarks/quality/run_eval.py` with only its paths changed.
+- `benchmarks/session2/exp_100q/inputs/exp_100/server_confirm.py`: edited file 1 (a copy of `exp_100/server_confirm.py`).
+- `benchmarks/session2/exp_100q/inputs/exp_s3/checks.py`: edited file 2, the checker code of a planned, not yet run edit test.
+- `benchmarks/session2/exp_100q/inputs/exp_s3/test_checks.py`: edited file 3, the tests of that checker.
+
+## Raw data: Qwen2.5-Coder edit runs (exp_100q; not included: the server logs and run metadata)
+- `benchmarks/session2/exp_100q/confirm/results.jsonl`: the 48 results: load, speed, token counts, timings, draft counts, correctness and the full answer text.
+- `benchmarks/session2/exp_100q/spec/results.jsonl`: the 36 probe results.
+- `benchmarks/session2/exp_100q/demo_runs.jsonl`: the demonstration run.
+- `benchmarks/session2/exp_100q/demo.png`: picture of the demonstration run.
+- `benchmarks/session2/exp_100q/quality/quality_coder1.5b_gsm8k.jsonl`: Qwen2.5-Coder-1.5B, 30 math questions.
+- `benchmarks/session2/exp_100q/quality/quality_coder1.5b_humaneval.jsonl`: Qwen2.5-Coder-1.5B, 30 coding tasks.
+- `benchmarks/session2/exp_100q/quality/quality_coder1.5b_ifeval.jsonl`: Qwen2.5-Coder-1.5B, 30 instruction prompts.
+- `benchmarks/session2/exp_100q/quality/quality_coder3b_gsm8k.jsonl`: Qwen2.5-Coder-3B, 30 math questions.
+- `benchmarks/session2/exp_100q/quality/quality_coder3b_humaneval.jsonl`: Qwen2.5-Coder-3B, 30 coding tasks.
+- `benchmarks/session2/exp_100q/quality/quality_coder3b_ifeval.jsonl`: Qwen2.5-Coder-3B, 30 instruction prompts.
 
 ## Raw data: 100 tokens/s runs (exp_100; not included: the server logs)
 - `benchmarks/session2/exp_100/confirm/launches.jsonl`: the 15 launches: load before, tokens, wall time, and every answer with its timings, text and reasoning text.
