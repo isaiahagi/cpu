@@ -5,20 +5,18 @@ ANSWER:
 
 ## The Short Answer
 
-It's not about **storing** the model — it's about **running** it. Here's the key insight:
+A "normal" PC can't run a 35B model from scratch — but it can **run an already-compressed version** of it. Think of it like this:
 
-**A 35-billion-parameter model in 16-bit precision is roughly 70 GB of data.** A typical PC has 16–32 GB of RAM. So you *can't* load the whole thing at once. But you don't need to.
+- A 35B model in full precision (FP16) needs ~70 GB of RAM. That's server territory.
+- But if you **quantize** it down to 4-bit precision, it shrinks to ~17–20 GB.
+- Now it fits on a regular PC with 32 GB of RAM.
 
-## The Real Reasons
+## How It Works (In Plain Words)
 
-1. **Streaming / Layer-by-Layer Loading**
-   You don't need all 35 billion parameters in memory simultaneously. The model can be loaded **one layer at a time**, computing outputs as it goes — like reading a book one page at a time instead of having the entire library on your desk.
+1. **Quantization** — Instead of storing every number with 16 bits of precision, you store it with only 4 bits. The model "loses" a tiny bit of accuracy, but it still works surprisingly well. It's like compressing a photo from PNG to JPEG — slightly blurry, but still recognizable.
 
-2. **Quantization**
-   Instead of storing each parameter as a 16-bit number, you can compress them to 4-bit or even 2-bit values. A 35B model that normally needs ~70 GB can shrink to **~10–17 GB** — fitting on a normal PC.
+2. **It's not fast** — The PC is doing a lot of math slowly. You might get 1–5 tokens per second, which is fine for casual use but not for real-time applications.
 
-3. **Disk as RAM (Memory Mapping)**
-   The model file sits on your SSD. The OS only pulls in the parts it needs *right now*. You're essentially using your hard drive as a slow, massive brain.
+3. **RAM is the bottleneck, not the CPU** — The model has to be loaded into memory. If it fits in RAM, the CPU can shuffle the numbers around. A GPU would be faster, but it's not strictly necessary.
 
-4. **It's Slow, Not Impossible**
-   It might generate one word every few seconds instead of instantly. But it *
+4. **Tools like llama.cpp** — These programs are specifically designed

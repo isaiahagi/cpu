@@ -40,6 +40,9 @@ while ($true) {
     $gpu = 0.0
     foreach ($k in $byType.Keys) { if ($byType[$k] -gt $gpu) { $gpu = $byType[$k] } }
     $gpu = [math]::Min(100, $gpu)
+    # the same counter, only the instances that belong to the model server process (names start with pid_<id>_)
+    $gpuProc = 0.0
+    foreach ($s in $g.CounterSamples) { if ($s.InstanceName -like ('pid_{0}_*' -f $ServerPid)) { $gpuProc += $s.CookedValue } }
   }
   $usedGB = $totalGB - ($availMB / 1024)
   $now = Get-Date
@@ -58,9 +61,15 @@ while ($true) {
   Row ('  LIVE STATS   ' + $cpuName)
   Row ('  ' + ('=' * 74))
   Row ('  CPU, all {0} threads    : {1,5:N0} %   [{2}]' -f $cores, $cpu, (Bar $cpu))
-  if ($gpu -ne $null) { Row ('  Graphics chip (GPU)    : {0,5:N0} %   [{1}]' -f $gpu, (Bar $gpu)) } else { Row '  Graphics chip (GPU)    : n/a' }
-  Row ('  Memory in use          : {0,5:N1} of {1:N1} GB   [{2}]' -f $usedGB, $totalGB, (Bar (100 * $usedGB / $totalGB)))
-  Row ('  Model process memory   : {0,5:N1} GB   (model file: 21 GB, read from the SSD)' -f $ws)
+  if ($gpu -ne $null) {
+    Row ('  Graphics, all programs : {0,5:N0} %   [{1}]' -f $gpu, (Bar $gpu))
+    Row ('  Graphics, model process: {0,5:N0} %' -f $gpuProc)
+  } else {
+    Row '  Graphics, all programs : n/a'
+    Row '  Graphics, model process: n/a'
+  }
+  Row ('  Memory in use          : {0,5:N1} of {1:N1} GiB   [{2}]' -f $usedGB, $totalGB, (Bar (100 * $usedGB / $totalGB)))
+  Row ('  Model process memory   : {0,5:N1} GiB   (the model file is 19.8 GiB)' -f $ws)
   Row ('  SSD read speed         : {0,5:N0} MB/s' -f ($disk / 1MB))
   Row ('  Cores the model keeps busy : {0,4:N1} of {1}' -f $busy, $cores)
   Row ('  ' + ('-' * 74))
@@ -71,6 +80,6 @@ while ($true) {
   }
   Row ('  Time                   : {0:mm\:ss}' -f ($now - $t0))
   Row ''
-  Row '  This llama.cpp build is CPU only (no graphics backend, flag -ngl 0).'
-  Row '  The graphics line counts every program on the PC, not only the model.'
+  Row '  Setup (text from our script, not measured): llama.cpp CPU build, -ngl 0.'
+  Row '  Graphics line 1: every program on the PC. Line 2: the model process only.'
 }

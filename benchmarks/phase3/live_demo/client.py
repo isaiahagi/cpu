@@ -53,7 +53,7 @@ os.system("chcp 65001 >nul")   # the console may not be able to show every chara
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 os.system("mode con cols=104 lines=36")
 title("connecting")
-print(" Qwen4-35B-A3B (UD-IQ1_S file, 21 GB) on this PC's CPU. No graphics card is used.")
+print(" Qwen4-35B-A3B (UD-IQ1_S, 19.8 GiB) on this PC's CPU. Setup (our text): CPU build, -ngl 0.")
 print(" " + "-" * 100)
 print(" You: " + PROMPT)
 print()
