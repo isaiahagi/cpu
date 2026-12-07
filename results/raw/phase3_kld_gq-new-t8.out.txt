@@ -1,0 +1,45 @@
+{
+ "time": "2026-12-06T20:31:45",
+ "label": "gq-new-t8",
+ "model": "SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf",
+ "tag": "gq_dec",
+ "extra": [
+  "-b",
+  "1",
+  "-ub",
+  "1",
+  "-t",
+  "8"
+ ],
+ "engine": "tools\\build\\gqa\\bin\\llama-perplexity.exe",
+ "env": {
+  "GGML_FA_GQA": "1"
+ },
+ "chunks": 24,
+ "ctx": 512,
+ "seconds": 380,
+ "mean_kld": [
+  0.004521,
+  0.000221
+ ],
+ "median_kld": 0.00122,
+ "p99_kld": 0.045417,
+ "p999_kld": 0.12743,
+ "max_kld": 0.983075,
+ "same_top_p": [
+  97.01,
+  0.218
+ ],
+ "rms_dp": [
+  1.511,
+  0.056
+ ],
+ "ppl_q": [
+  11.028408,
+  0.435176
+ ],
+ "ppl_base": [
+  11.010969,
+  0.433827
+ ]
+}
