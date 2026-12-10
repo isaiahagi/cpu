@@ -2,6 +2,8 @@
 
 **Status: reading and arithmetic only (7 December 2026). We have not trained anything yet.**
 
+**Update, 10 December 2026:** two third-party CPU LoRA runs, text-to-speech and speech-to-text options, and a plan for the first five experiments are in [Training on the CPU-only PC: an update and a first-experiment plan](TRAINING_FIRST_EXPERIMENTS.md). The new sources move the planning speed to about 150 GFLOP/s (range 100 to 250, CALCULATED, mainly from one third-party run), and still nothing has been trained here.
+
 **On paper, a desktop with only a CPU should be able to train a tiny language model from scratch and fine-tune a small open model, if you are patient.** The reference PC here is a Ryzen 7 5700G (8 cores, AVX2, no AVX-512) with 16 GB of DDR4-3200 memory and Windows 11. **What looks practical (estimates, CALCULATED from assumed speeds and memory):** models of about 1 to 10 million parameters from scratch, and LoRA fine-tuning of models up to roughly 1 billion parameters, with 2 billion possible but tight. **What takes too long:** 100 million parameters from scratch means weeks to months, and 1 billion means years. **What does not fit:** training 1 billion parameters from scratch in standard precision, or full fine-tuning much above 0.6 billion. **No training was run or timed on the reference PC.** Every training time for it below is arithmetic built on an assumed speed.
 
 ## How to read the numbers

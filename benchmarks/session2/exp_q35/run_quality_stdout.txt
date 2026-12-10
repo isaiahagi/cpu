@@ -1,0 +1,218 @@
+== KL 0.8B 10:18:21
+Traceback (most recent call last):
+  File "<project>\session2\exp_q35\kld_q35.py", line 104, in <module>
+    main()
+    ~~~~^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 89, in main
+    txt, secs = run(model, extra, "base", tag)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 61, in run
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1554, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+{
+ "time": "2026-12-10T10:18:23",
+ "label": "official program, stock file (build control)",
+ "model": "Qwen3.5-0.8B-Q4_0.gguf",
+ "tag": "q08full",
+ "extra": [],
+ "engine": "tools\\llama.cpp-b13024\\llama-perplexity.exe",
+ "env": {},
+ "chunks": 12,
+ "ctx": 512,
+ "seconds": 2
+}
+Traceback (most recent call last):
+  File "<project>\session2\exp_q35\kld_q35.py", line 104, in <module>
+    main()
+    ~~~~^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 93, in main
+    txt, secs = run(model, extra, "cmp", tag)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 61, in run
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1554, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+Traceback (most recent call last):
+  File "<project>\session2\exp_q35\kld_q35.py", line 104, in <module>
+    main()
+    ~~~~^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 93, in main
+    txt, secs = run(model, extra, "cmp", tag)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 61, in run
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1554, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+Traceback (most recent call last):
+  File "<project>\session2\exp_q35\kld_q35.py", line 104, in <module>
+    main()
+    ~~~~^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 93, in main
+    txt, secs = run(model, extra, "cmp", tag)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 61, in run
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1554, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+== KL 4B 10:18:24
+Traceback (most recent call last):
+  File "<project>\session2\exp_q35\kld_q35.py", line 104, in <module>
+    main()
+    ~~~~^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 89, in main
+    txt, secs = run(model, extra, "base", tag)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 61, in run
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1554, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+Traceback (most recent call last):
+  File "<project>\session2\exp_q35\kld_q35.py", line 104, in <module>
+    main()
+    ~~~~^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 93, in main
+    txt, secs = run(model, extra, "cmp", tag)
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>\session2\exp_q35\kld_q35.py", line 61, in run
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 554, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 1554, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+== 30-question tests 10:18:25
+    from instruction_following_eval import instructions
+  File "<project>\benchmarks\quality\instruction_following_eval\instructions.py", line 24, in <module>
+    from absl import logging
+ModuleNotFoundError: No module named 'absl'
+[gsm8k] 10/30 done, 60.1 gen tok/s aggregate, 1.9 min

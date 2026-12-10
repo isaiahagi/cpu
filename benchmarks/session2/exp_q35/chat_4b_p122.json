@@ -1,0 +1,11 @@
+{
+  "prompts": "prompts_chat.txt", "rounds": 3, "seed": 20261212, "port": 8097, "threads": 5, "max_tokens": 256,
+  "note": "added after the 30-question tests showed the 65,536-row head breaks code on the 4B: the 121,929-row head with and without MTP, with the stock cells again",
+  "configs": [
+    {"id": "4b_stock",       "server": "tools/llama.cpp-b13024/llama-server.exe",     "model": "models/qwen35_mtp/Qwen3.5-4B-Q4_0.gguf", "n_prompts": 4},
+    {"id": "4b_stock_mtp3",  "server": "tools/llama.cpp-b13024/llama-server.exe",     "model": "models/qwen35_mtp/Qwen3.5-4B-Q4_0.gguf", "n_prompts": 4, "args": ["--spec-type", "draft-mtp", "--spec-draft-n-max", "3"]},
+    {"id": "4b_p122",        "server": "session2/build/prunedq/bin/llama-server.exe", "model": "session2/models_q35/q4B-p121929.gguf", "n_prompts": 4},
+    {"id": "4b_p122_mtp3",   "server": "session2/build/prunedq/bin/llama-server.exe", "model": "session2/models_q35/q4B-p121929.gguf", "n_prompts": 4, "args": ["--spec-type", "draft-mtp", "--spec-draft-n-max", "3", "--no-spec-draft-backend-sampling"]},
+    {"id": "4b_off_mtp3",    "server": "session2/build/prunedq/bin/llama-server.exe", "model": "session2/models_q35/q4B-p121929.gguf", "n_prompts": 4, "env": {"LLAMA_PRUNED_HEAD": "0"}, "args": ["--spec-type", "draft-mtp", "--spec-draft-n-max", "3"]}
+  ]
+}

@@ -1,0 +1,38 @@
+== llama-bench 09:39:44
+
+| depth | base | test | mean diff | percent of base | 95 percent interval (percent of base) | Mann-Whitney p | ranges | verdict |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 08_stock | 08_off | +3.80 | +7.3% | -7.1% to +21.7% | 0.841 | overlap | not clear |
+| 0 | 08_stock | 08_p65 | +17.99 | +34.6% | +17.9% to +51.2% | 0.008 | no overlap | clear |
+| 0 | 08_stock | 08_p98 | +13.61 | +26.2% | +7.4% to +44.9% | 0.056 | overlap | not clear |
+| 0 | 08_stock | 08_p122 | +10.90 | +20.9% | +1.6% to +40.3% | 0.095 | overlap | not clear |
+| 0 | 2b_stock | 2b_p65 | +6.45 | +24.6% | +11.9% to +37.3% | 0.008 | no overlap | clear |
+| 0 | 4b_stock | 4b_p65 | +1.89 | +16.4% | +6.9% to +25.9% | 0.016 | overlap | not clear |
+
+CPU load of the whole machine just before each measured launch (percent): median 4, max 59. Launches with load above 30: [9, 10, 11, 28, 34].
+Flag check: launches whose reported depth or thread count did not match the request: none. flash_attn values seen: ['-1']. build_commit seen: 2ed8d0971, unknown. GGML_FA_* switches in effect (per launch, as recorded): ['{}'].
+
+### Every launch (warm-ups marked)
+
+| seq | block | pos | warmup | cell | depth | start | repeats | median | load |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 0 | yes | 08_p122 | 0 | 2026-12-10T09:39:46 | 43.5 | 43.53 | 48.0 |
+| 2 | 1 | 0 | yes | 08_off | 0 | 2026-12-10T09:39:52 | 43.8 | 43.83 | 49.0 |
+| 3 | 1 | 0 | yes | 08_p98 | 0 | 2026-12-10T09:39:57 | 68.8 | 68.78 | 46.0 |
+| 4 | 1 | 0 | yes | 2b_p65 | 0 | 2026-12-10T09:40:02 | 23.6 | 23.57 | 5.0 |
+| 5 | 1 | 0 | yes | 4b_p65 | 0 | 2026-12-10T09:40:10 | 13.3 | 13.27 | 15.0 |
+| 6 | 1 | 0 | yes | 08_stock | 0 | 2026-12-10T09:40:25 | 50.5 | 50.52 | 18.0 |
+| 7 | 1 | 0 | yes | 2b_stock | 0 | 2026-12-10T09:40:31 | 26.5 | 26.54 | 5.0 |
+| 8 | 1 | 0 | yes | 4b_stock | 0 | 2026-12-10T09:40:40 | 10.2 | 10.15 | 3.0 |
+| 9 | 1 | 1 |  | 08_stock | 0 | 2026-12-10T09:40:58 | 46.7, 54.0, 49.9 | 49.87 | 52.0 |
+| 10 | 1 | 2 |  | 08_p65 | 0 | 2026-12-10T09:41:09 | 60.8, 63.3, 59.9 | 60.78 | 59.0 |
+| 11 | 1 | 3 |  | 2b_stock | 0 | 2026-12-10T09:41:17 | 20.5, 24.0, 25.0 | 24.00 | 41.0 |
+| 12 | 1 | 4 |  | 4b_stock | 0 | 2026-12-10T09:41:37 | 10.8, 10.9, 10.2 | 10.84 | 13.0 |
+| 13 | 1 | 5 |  | 08_off | 0 | 2026-12-10T09:42:17 | 55.5, 55.9, 55.5 | 55.53 | 2.0 |
+== chats 09:57:51
+2 4b_p65_mtp3 0 21.87
+2 4b_p65_mtp3 1 25.6
+2 4b_p65_mtp3 2 24.47
+2 4b_p65_mtp3 3 19.02
+done chat20261210T095751
+== done 10:18:09

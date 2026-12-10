@@ -1,0 +1,8 @@
+Explain how a hash table works and when you would use one instead of a list. Give a short Python example.
+Write a Python function that returns the n-th Fibonacci number using iteration, with a docstring and two example calls.
+A shop sells pencils at 3 for $1.20 and notebooks at $2.50 each. Maya buys 12 pencils and 3 notebooks and pays with a $20 bill. How much change does she get? Show your steps.
+Write a short, friendly email to a coworker asking to move our Thursday meeting to Friday afternoon.
+Give me five practical tips for studying for a math exam, as a numbered list with one sentence each.
+What is the difference between TCP and UDP? Answer in a short table and then one paragraph.
+Escribe un párrafo corto en español sobre por qué es importante dormir bien.
+Convert this to JSON with keys name, age and city: Sara is 31 and lives in Lisbon; Tom is 45 and lives in Oslo.

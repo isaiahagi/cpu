@@ -1,0 +1,6 @@
+Per-prompt speed ratios against 4b_stock, run chat20261210T121819 (same prompt, same round), mean (min to max):
+  4b_stock_mtp3: x1.613 (1.320 to 2.056), n=12
+  4b_off_mtp3: x1.578 (1.235 to 1.991), n=12
+  4b_p122: x1.114 (1.078 to 1.175), n=12
+  4b_p122_mtp3: x1.866 (1.252 to 2.253), n=12
+Text: 4b_p122_mtp3 vs 4b_off_mtp3 identical in 12 of 12 replies

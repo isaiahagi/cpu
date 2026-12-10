@@ -1,0 +1,18 @@
+{
+  "name": "q35",
+  "threads": 4, "depths": [0], "blocks": 5, "reps": 3, "n_gen": 128, "seed": 20261210,
+  "n_gram_note": "llama-bench never uses speculation, so every value is plain writing speed",
+  "engine": "tools/llama.cpp-b13024/llama-bench.exe",
+  "cells": [
+    {"id": "08_stock", "model": "models/qwen35_mtp/Qwen3.5-0.8B-Q4_0.gguf"},
+    {"id": "08_off",   "engine": "session2/build/prunedq/bin/llama-bench.exe", "model": "session2/models_q35/q08-p65536.gguf", "env": {"LLAMA_PRUNED_HEAD": "0"}},
+    {"id": "08_p65",   "engine": "session2/build/prunedq/bin/llama-bench.exe", "model": "session2/models_q35/q08-p65536.gguf"},
+    {"id": "08_p98",   "engine": "session2/build/prunedq/bin/llama-bench.exe", "model": "session2/models_q35/q08-p98304.gguf"},
+    {"id": "08_p122",  "engine": "session2/build/prunedq/bin/llama-bench.exe", "model": "session2/models_q35/q08-p121929.gguf"},
+    {"id": "2b_stock", "model": "models/qwen35_mtp/Qwen3.5-2B-Q4_0.gguf"},
+    {"id": "2b_p65",   "engine": "session2/build/prunedq/bin/llama-bench.exe", "model": "session2/models_q35/q2B-p65536.gguf"},
+    {"id": "4b_stock", "model": "models/qwen35_mtp/Qwen3.5-4B-Q4_0.gguf"},
+    {"id": "4b_p65",   "engine": "session2/build/prunedq/bin/llama-bench.exe", "model": "session2/models_q35/q4B-p65536.gguf"}
+  ],
+  "compare": [["08_stock", "08_off"], ["08_stock", "08_p65"], ["08_stock", "08_p98"], ["08_stock", "08_p122"], ["2b_stock", "2b_p65"], ["4b_stock", "4b_p65"]]
+}

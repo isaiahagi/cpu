@@ -1,0 +1,1 @@
+{"time": "2026-12-10T10:18:23", "label": "official program, stock file (build control)", "model": "Qwen3.5-0.8B-Q4_0.gguf", "tag": "q08full", "extra": [], "engine": "tools\\llama.cpp-b13024\\llama-perplexity.exe", "env": {}, "chunks": 12, "ctx": 512, "seconds": 2}

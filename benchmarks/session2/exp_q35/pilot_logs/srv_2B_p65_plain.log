@@ -1,0 +1,35 @@
+0.00.003.987 I srv  llama_server: initializing ...
+0.00.005.412 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.005.523 I srv  init_listene: The UI is disabled
+0.00.005.527 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.005.679 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.013.131 I srv    load_model: loading model 'session2/models_q35/q2B-p65536.gguf'
+0.00.983.467 W model has unused tensor blk.24.attn_norm.weight (size = 8192 bytes) -- ignoring
+0.00.983.482 W model has unused tensor blk.24.post_attention_norm.weight (size = 8192 bytes) -- ignoring
+0.00.983.515 W model has unused tensor blk.24.attn_q.weight (size = 4718592 bytes) -- ignoring
+0.00.983.535 W model has unused tensor blk.24.attn_k.weight (size = 589824 bytes) -- ignoring
+0.00.983.555 W model has unused tensor blk.24.attn_v.weight (size = 589824 bytes) -- ignoring
+0.00.983.591 W model has unused tensor blk.24.attn_output.weight (size = 2359296 bytes) -- ignoring
+0.00.983.611 W model has unused tensor blk.24.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+0.00.983.617 W model has unused tensor blk.24.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+0.00.983.624 W model has unused tensor blk.24.ffn_gate.weight (size = 7077888 bytes) -- ignoring
+0.00.983.645 W model has unused tensor blk.24.ffn_down.weight (size = 7077888 bytes) -- ignoring
+0.00.983.666 W model has unused tensor blk.24.ffn_up.weight (size = 7077888 bytes) -- ignoring
+0.00.983.688 W model has unused tensor blk.24.nextn.eh_proj.weight (size = 8912896 bytes) -- ignoring
+0.00.983.711 W model has unused tensor blk.24.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+0.00.983.718 W model has unused tensor blk.24.nextn.hnorm.weight (size = 8192 bytes) -- ignoring
+0.00.983.755 W model has unused tensor blk.24.nextn.shared_head_norm.weight (size = 8192 bytes) -- ignoring
+0.02.377.424 I cmn          init: llama threadpool init, n_threads = 5
+0.02.503.223 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.02.508.488 I srv  server_run_i: model loaded
+0.02.508.559 I srv  server_on_li: listening on http://127.0.0.1:8096
+0.03.783.541 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.03.783.588 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.07.183.788 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  31.49 t/s, tg_3s =  31.81 t/s
+0.10.183.918 I slot print_timing: id  0 | task 0 | n_gen =    194, tg =  31.41 t/s, tg_3s =  31.33 t/s
+0.12.101.401 I slot print_timing: id  0 | task 0 | prompt eval time =     256.99 ms /    36 tokens (    7.14 ms per token,   140.08 tokens per second)
+0.12.101.408 I slot print_timing: id  0 | task 0 |        eval time =    8061.42 ms /   256 tokens (   31.61 ms per token,    31.63 tokens per second)
+0.12.101.409 I slot print_timing: id  0 | task 0 |       total time =    8318.41 ms /   292 tokens
+0.12.101.410 I slot print_timing: id  0 | task 0 |    graphs reused =        254
+0.12.101.411 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.12.101.453 I slot      release: id  0 | task 0 | stop processing: n_tokens = 291, truncated = 0

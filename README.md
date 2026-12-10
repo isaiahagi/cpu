@@ -16,7 +16,7 @@
 
 Our target is a sustained **40–50+ tokens per second** from models with 2–4 GB of weights, without a noticeable loss in reasoning, coding or instruction following.
 
-**Where we are (2026-12-07).** The unmodified model (SmallThinker-4B-A0.6B) writes about 64 tokens/s with an empty chat. Changes to its output head reach 66 to 76 tokens/s, at a cost that ranges from a small shift of the answers (tiered head, +8%) to miswritten identifiers when copying text (pruned head, +20%). N-gram speculation in `llama-server` reaches 112 to 139 tokens/s of writing speed on answers that reproduce or quote their prompt; answers that copy less gain less, and free text is not faster. With the same method, Qwen2.5-Coder-1.5B wrote 110 to 145 tokens/s on four of six code-edit tasks (77 to 92 counting the time to read the file), but got only one of the six edits exactly right ([paper 6](papers/06-qwen-coder-edit-speculation.md)). No setting we tested reaches 100 tokens/s for one ordinary chat. The total of many requests at once does: 106 to 111 tokens/s with 8 and about 150 with 16, at 10 to 15 tokens/s each ([how, and what did not get there](docs/REACHING_100.md)). The results below say what each number rests on, and [docs/SPEED_LEVERS.md](docs/SPEED_LEVERS.md) puts every lever next to its cost.
+**Where we are (2026-12-07).** The unmodified model (SmallThinker-4B-A0.6B) writes about 64 tokens/s with an empty chat. Changes to its output head reach 66 to 76 tokens/s, at a cost that ranges from a small shift of the answers (tiered head, +8%) to miswritten identifiers when copying text (pruned head, +20%). N-gram speculation in `llama-server` reaches 112 to 139 tokens/s of writing speed on answers that reproduce or quote their prompt; answers that copy less gain less, and free text is not faster. With the same method, Qwen2.5-Coder-1.5B wrote 110 to 145 tokens/s on four of six code-edit tasks (77 to 92 counting the time to read the file), but got only one of the six edits exactly right ([paper 6](papers/06-qwen-coder-edit-speculation.md)). **A Qwen model now passes 60 tokens/s in a real chat:** Qwen3.5-0.8B wrote 60.5 tokens/s with an output head trimmed to the 121,929 tokens our texts use (51.0 with the official program; the same text as the untrimmed head in the same program in all eight test chats), 64.5 with its own draft layer (MTP); a harder trim reached 71.5 but broke the answers (22 of 90 questions against about 40). MTP made the smarter Qwen3.5-4B 1.5 to 1.6 times as fast (12.1 to 18.3 tokens/s) ([paper 7](papers/07-qwen35-past-60-in-a-real-chat.md)). No setting we tested reaches 100 tokens/s for one ordinary chat. The total of many requests at once does: 106 to 111 tokens/s with 8 and about 150 with 16, at 10 to 15 tokens/s each ([how, and what did not get there](docs/REACHING_100.md)). The results below say what each number rests on, and [docs/SPEED_LEVERS.md](docs/SPEED_LEVERS.md) puts every lever next to its cost.
 
 We measure first and optimize second. Every measured number in this repository comes with the command that produced it, the raw data and the conditions it was measured under, with some exceptions, noted in [docs/HOW_WE_MEASURE.md](docs/HOW_WE_MEASURE.md) and on the result pages. A number that was calculated and not measured is labelled as calculated.
 
@@ -247,7 +247,7 @@ python benchmarks\phase3\kld_compare.py cmp models\OTHER.gguf TAG LABEL -- --fla
 | 100 tokens/s ([page](docs/REACHING_100.md)) | Reached in total with 8 or more requests at once, and in writing speed on some copy-heavy answers; not for one ordinary chat |
 | Wider survey of recent open models, CPU only | Speed measured for nine more models, including Qwen4-35B-A3B; 30-question answer checks done for four of them, a 10-question quiz for the two biggest |
 | Models that are smart, fast, small and light together (an app or MCP server stays open) | Planned, not started |
-| Training and fine-tuning on a CPU only ([page](docs/TRAINING_ON_CPU.md)) | Literature research done; nothing trained or timed yet |
+| Training and fine-tuning on a CPU only ([page](docs/TRAINING_ON_CPU.md), [update](docs/TRAINING_FIRST_EXPERIMENTS.md)) | Literature research done and updated with a plan for five first experiments; nothing trained or timed yet |
 | Reproducible cross-hardware evaluation | Planned |
 
 ## papers
@@ -260,6 +260,7 @@ Plain-language write-ups of what we measured. Licensed CC BY 4.0, see [LICENSE-P
 4. [A setting that speeds up long context on a CPU: turning flash attention off](papers/04-flash-attention-off-speedup.md)
 5. [A faster attention step for long context on a CPU: our own kernel for one-token generation](papers/05-new-attention-kernel.md)
 6. [Past 100 tokens per second on a CPU with a Qwen model, for one kind of work: code edits](papers/06-qwen-coder-edit-speculation.md)
+7. [Qwen past 60 tokens per second in a real chat on a CPU: a trimmed output head and Qwen3.5's own draft layer](papers/07-qwen35-past-60-in-a-real-chat.md)
 
 Scripts are in [benchmarks](benchmarks), patches in [patches](patches), and raw and summary results in [results](results) (start with the [index](results/README.md)), except the 100 tokens/s and code-edit runs, whose data is in [benchmarks/session2](benchmarks/session2).
 
@@ -271,6 +272,7 @@ Scripts are in [benchmarks](benchmarks), patches in [patches](patches), and raw 
 - [docs/RUN_ON_CPU.md](docs/RUN_ON_CPU.md): how to load and run a model with no graphics card (llama.cpp and Ollama), with proof logs of our runs.
 - [docs/REACHING_100.md](docs/REACHING_100.md): the push for 100 tokens/s: reached for many requests at once and for answers that copy their input, not for one ordinary chat.
 - [docs/TRAINING_ON_CPU.md](docs/TRAINING_ON_CPU.md): what it should take to train and fine-tune models with no graphics card (research and arithmetic, not yet tested).
+- [docs/TRAINING_FIRST_EXPERIMENTS.md](docs/TRAINING_FIRST_EXPERIMENTS.md): an update with third-party CPU fine-tuning runs, text-to-speech and speech-to-text options, and the first five experiments we plan.
 - [docs/HOW_WE_MEASURE.md](docs/HOW_WE_MEASURE.md): the rules, tools and traps of our measurements.
 - [docs/GLOSSARY.md](docs/GLOSSARY.md): plain-language meanings of the terms.
 

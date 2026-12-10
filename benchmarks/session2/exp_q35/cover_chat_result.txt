@@ -1,0 +1,8 @@
+08_stock: 1411 tokens in 8 replies
+  list 65536: 94.90% of tokens kept; replies with a dropped token: 7/8; distinct dropped ids: 53
+  list 98304: 99.01% of tokens kept; replies with a dropped token: 4/8; distinct dropped ids: 7
+  list 121929: 100.00% of tokens kept; replies with a dropped token: 0/8; distinct dropped ids: 0
+4b_stock: 883 tokens in 4 replies
+  list 65536: 95.92% of tokens kept; replies with a dropped token: 4/4; distinct dropped ids: 24
+  list 98304: 98.53% of tokens kept; replies with a dropped token: 2/4; distinct dropped ids: 4
+  list 121929: 100.00% of tokens kept; replies with a dropped token: 0/4; distinct dropped ids: 0

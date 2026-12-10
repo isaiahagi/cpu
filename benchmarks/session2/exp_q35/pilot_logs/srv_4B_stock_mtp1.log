@@ -1,0 +1,25 @@
+0.00.004.069 I srv  llama_server: initializing ...
+0.00.023.617 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.023.855 I srv  init_listene: The UI is disabled
+0.00.023.861 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.024.026 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.033.968 I srv    load_model: loading model 'models/qwen35_mtp/Qwen3.5-4B-Q4_0.gguf'
+0.03.182.108 I cmn          init: llama threadpool init, n_threads = 5
+0.03.466.017 I common_speculative_init_result: creating MTP draft context against the target model 'models/qwen35_mtp/Qwen3.5-4B-Q4_0.gguf'
+0.03.472.459 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.03.473.588 W h_nextn_dev_alloc: the device has no events, extracting the h_nextn rows to host memory
+0.03.507.767 I srv  server_run_i: model loaded
+0.03.507.845 I srv  server_on_li: listening on http://127.0.0.1:8096
+0.04.924.821 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.04.924.861 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.13.018.510 I slot print_timing: id  0 | task 0 | n_gen =    101, tg =  13.51 t/s, tg_3s =  13.64 t/s
+0.16.089.968 I slot print_timing: id  0 | task 0 | n_gen =    143, tg =  13.56 t/s, tg_3s =  13.67 t/s
+0.19.168.498 I slot print_timing: id  0 | task 0 | n_gen =    189, tg =  13.87 t/s, tg_3s =  14.94 t/s
+0.22.256.047 I slot print_timing: id  0 | task 0 | n_gen =    228, tg =  13.64 t/s, tg_3s =  12.63 t/s
+0.24.073.236 I slot print_timing: id  0 | task 0 | prompt eval time =     691.58 ms /    36 tokens (   19.21 ms per token,    52.05 tokens per second)
+0.24.073.243 I slot print_timing: id  0 | task 0 |        eval time =   18458.21 ms /   256 tokens (   72.39 ms per token,    13.81 tokens per second)
+0.24.073.244 I slot print_timing: id  0 | task 0 |       total time =   19149.79 ms /   292 tokens
+0.24.073.245 I slot print_timing: id  0 | task 0 |    graphs reused =        138
+0.24.073.246 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.24.073.250 I slot print_timing: id  0 | task 0 | draft acceptance = 0.82143 (  115 accepted /   140 generated), mean len =  1.82
+0.24.074.190 I slot      release: id  0 | task 0 | stop processing: n_tokens = 291, truncated = 0

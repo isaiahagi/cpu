@@ -1,0 +1,259 @@
+== KL 0.8B 10:26:03
+baseline saved for tag q08full in 26 s
+0.01.250.110 W model has unused tensor blk.24.nextn.eh_proj.weight (size = 2228224 bytes) -- ignoring
+0.01.250.160 W model has unused tensor blk.24.nextn.enorm.weight (size = 4096 bytes) -- ignoring
+0.01.250.182 W model has unused tensor blk.24.nextn.hnorm.weight (size = 4096 bytes) -- ignoring
+0.01.250.262 W model has unused tensor blk.24.nextn.shared_head_norm.weight (size = 4096 bytes) -- ignoring
+0.01.648.306 I cmn          init: llama threadpool init, n_threads = 8
+0.01.715.133 I 
+0.01.715.213 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.717.150 I perplexity: saving all logits to <project>\models\variants\kld_base_q08full.bin
+0.01.717.158 I perplexity: tokenizing the input ..
+0.01.775.559 I perplexity: tokenization took 58.384 ms
+0.01.775.670 I perplexity: calculating perplexity over 12 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.03.714.222 I perplexity: 1.90 seconds per pass - ETA 0.25.447.701 I Final estimate: PPL = 10.2475 +/- 0.53762
+{
+ "time": "2026-12-10T10:26:53",
+ "label": "official program, stock file (build control)",
+ "model": "Qwen3.5-0.8B-Q4_0.gguf",
+ "tag": "q08full",
+ "extra": [],
+ "engine": "tools\\llama.cpp-b13024\\llama-perplexity.exe",
+ "env": {},
+ "chunks": 12,
+ "ctx": 512,
+ "seconds": 24,
+ "mean_kld": [
+  0.001269,
+  2.8e-05
+ ],
+ "median_kld": 0.000897,
+ "p99_kld": 0.006816,
+ "p999_kld": 0.014544,
+ "max_kld": 0.026712,
+ "same_top_p": [
+  98.203,
+  0.24
+ ],
+ "rms_dp": [
+  0.88,
+  0.026
+ ],
+ "ppl_q": [
+  10.247844,
+  0.537678
+ ],
+ "ppl_base": [
+  10.223095,
+  0.534023
+ ]
+}
+{
+ "time": "2026-12-10T10:27:18",
+ "label": "same program, head off, other file (self control)",
+ "model": "q08-p98304.gguf",
+ "tag": "q08full",
+ "extra": [],
+ "engine": "session2\\build\\prunedq\\bin\\llama-perplexity.exe",
+ "env": {
+  "LLAMA_PRUNED_HEAD": "0"
+ },
+ "chunks": 12,
+ "ctx": 512,
+ "seconds": 25,
+ "mean_kld": [
+  0.0,
+  0.0
+ ],
+ "median_kld": 0.0,
+ "p99_kld": 3.5e-05,
+ "p999_kld": 4.7e-05,
+ "max_kld": 5.6e-05,
+ "same_top_p": [
+  100.0,
+  0.0
+ ],
+ "rms_dp": [
+  0.001,
+  0.0
+ ],
+ "ppl_q": [
+  10.247485,
+  0.537618
+ ],
+ "ppl_base": [
+  10.223095,
+  0.534023
+ ]
+}
+{
+ "time": "2026-12-10T10:27:43",
+ "label": "pruned head 65536 rows",
+ "model": "q08-p65536.gguf",
+ "tag": "q08full",
+ "extra": [],
+ "engine": "session2\\build\\prunedq\\bin\\llama-perplexity.exe",
+ "env": {},
+ "chunks": 12,
+ "ctx": 512,
+ "seconds": 24,
+ "same_top_p": [
+  96.732,
+  0.321
+ ],
+ "rms_dp": [
+  11.303,
+  0.808
+ ],
+ "ppl_base": [
+  10.223095,
+  0.534023
+ ]
+}
+{
+ "time": "2026-12-10T10:28:08",
+ "label": "pruned head 98304 rows",
+ "model": "q08-p98304.gguf",
+ "tag": "q08full",
+ "extra": [],
+ "engine": "session2\\build\\prunedq\\bin\\llama-perplexity.exe",
+ "env": {},
+ "chunks": 12,
+ "ctx": 512,
+ "seconds": 25,
+ "same_top_p": [
+  99.575,
+  0.118
+ ],
+ "rms_dp": [
+  4.152,
+  0.804
+ ],
+ "ppl_base": [
+  10.223095,
+  0.534023
+ ]
+}
+{
+ "time": "2026-12-10T10:28:34",
+ "label": "pruned head 121929 rows",
+ "model": "q08-p121929.gguf",
+ "tag": "q08full",
+ "extra": [],
+ "engine": "session2\\build\\prunedq\\bin\\llama-perplexity.exe",
+ "env": {},
+ "chunks": 12,
+ "ctx": 512,
+ "seconds": 25,
+ "same_top_p": [
+  99.967,
+  0.033
+ ],
+ "rms_dp": [
+  1.108,
+  0.553
+ ],
+ "ppl_base": [
+  10.223095,
+  0.534023
+ ]
+}
+== KL 4B 10:28:34
+baseline saved for tag q4full in 136 s
+0.01.169.200 W model has unused tensor blk.32.nextn.eh_proj.weight (size = 13926400 bytes) -- ignoring
+0.01.169.236 W model has unused tensor blk.32.nextn.enorm.weight (size = 10240 bytes) -- ignoring
+0.01.169.252 W model has unused tensor blk.32.nextn.hnorm.weight (size = 10240 bytes) -- ignoring
+0.01.169.329 W model has unused tensor blk.32.nextn.shared_head_norm.weight (size = 10240 bytes) -- ignoring
+0.05.928.221 I cmn          init: llama threadpool init, n_threads = 8
+0.06.195.015 I 
+0.06.195.078 I system_info: n_threads = 8 (n_threads_batch = 8) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.06.195.496 I perplexity: saving all logits to <project>\models\variants\kld_base_q4full.bin
+0.06.195.512 I perplexity: tokenizing the input ..
+0.06.304.205 I perplexity: tokenization took 108.688 ms
+0.06.304.348 I perplexity: calculating perplexity over 12 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.15.057.011 I perplexity: 8.69 seconds per pass - ETA 2.14.725.634 I Final estimate: PPL = 7.0836 +/- 0.33517
+{
+ "time": "2026-12-10T10:34:34",
+ "label": "4B official program, stock file (build control)",
+ "model": "Qwen3.5-4B-Q4_0.gguf",
+ "tag": "q4full",
+ "extra": [],
+ "engine": "tools\\llama.cpp-b13024\\llama-perplexity.exe",
+ "env": {},
+ "chunks": 12,
+ "ctx": 512,
+ "seconds": 223,
+ "mean_kld": [
+  0.001029,
+  5.5e-05
+ ],
+ "median_kld": 0.00048,
+ "p99_kld": 0.009016,
+ "p999_kld": 0.044018,
+ "max_kld": 0.086918,
+ "same_top_p": [
+  98.268,
+  0.236
+ ],
+ "rms_dp": [
+  0.919,
+  0.093
+ ],
+ "ppl_q": [
+  7.086724,
+  0.335437
+ ],
+ "ppl_base": [
+  7.078776,
+  0.334437
+ ]
+}
+{
+ "time": "2026-12-10T10:37:36",
+ "label": "4B pruned head 65536 rows",
+ "model": "q4B-p65536.gguf",
+ "tag": "q4full",
+ "extra": [],
+ "engine": "session2\\build\\prunedq\\bin\\llama-perplexity.exe",
+ "env": {},
+ "chunks": 12,
+ "ctx": 512,
+ "seconds": 177,
+ "same_top_p": [
+  95.915,
+  0.358
+ ],
+ "rms_dp": [
+  12.425,
+  0.814
+ ],
+ "ppl_base": [
+  7.078776,
+  0.334437
+ ]
+}
+== text controls 10:37:37
+0 4b_off 2 8.91
+0 4b_off 3 7.82
+done chat20261210T103739
+== 30-question tests, 0.8B 10:43:19
+[ifeval] 10/30 done, 73.4 gen tok/s aggregate, 0.5 min
+[ifeval] 20/30 done, 69.4 gen tok/s aggregate, 1.5 min
+[ifeval] 30/30 done, 75.2 gen tok/s aggregate, 3.0 min
+[humaneval] 30/30 done, 63.2 gen tok/s aggregate, 1.3 min
+[ifeval] 10/30 done, 109.1 gen tok/s aggregate, 0.5 min
+[ifeval] 20/30 done, 111.1 gen tok/s aggregate, 1.5 min
+[ifeval] 30/30 done, 115.1 gen tok/s aggregate, 3.0 min
+[humaneval] 30/30 done, 59.3 gen tok/s aggregate, 1.2 min
+[ifeval] 10/30 done, 93.4 gen tok/s aggregate, 0.6 min
+[ifeval] 20/30 done, 87.4 gen tok/s aggregate, 1.5 min
+[ifeval] 30/30 done, 95.5 gen tok/s aggregate, 3.2 min
+[humaneval] 30/30 done, 68.8 gen tok/s aggregate, 1.0 min
+[ifeval] 10/30 done, 81.0 gen tok/s aggregate, 0.7 min
+[ifeval] 20/30 done, 77.9 gen tok/s aggregate, 1.7 min
+[ifeval] 30/30 done, 82.2 gen tok/s aggregate, 3.7 min
+[humaneval] 30/30 done, 72.6 gen tok/s aggregate, 1.2 min
+[ifeval] 10/30 done, 74.0 gen tok/s aggregate, 0.5 min
+[ifeval] 20/30 done, 104.4 gen tok/s aggregate, 1.5 min
+[ifeval] 30/30 done, 107.5 gen tok/s aggregate, 3.1 min
+== done 11:18:18
