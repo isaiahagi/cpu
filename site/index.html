@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cpu — fast local intelligence, no graphics card required</title>
+  <meta name="description" content="Open research into how fast a capable language model can write on an ordinary CPU. Every number measured on one Ryzen 7 5700G with 16 GB of RAM, with the raw data published.">
+  <meta name="theme-color" content="#0b0d10">
+  <meta property="og:title" content="cpu — fast local intelligence, no graphics card required">
+  <meta property="og:description" content="How fast can a language model write on an ordinary processor? Measured, labelled, reproducible.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="mark" href="#" aria-label="cpu, home"><span class="mark-box" aria-hidden="true"></span>cpu</a>
+      <nav aria-label="Sections">
+        <a href="#limit">the limit</a>
+        <a href="#journey">journey</a>
+        <a href="#levers">levers</a>
+        <a href="#method">method</a>
+        <a href="https://github.com/isaiahagi/cpu">github</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow">open research · cpu-only inference · one ordinary pc</p>
+      <h1 id="hero-title">How fast can a language model write<br>on a processor you already own?</h1>
+      <p class="lede">No graphics card. A Ryzen 7 5700G, 16 GB of memory, and every number measured, labelled and published with the command that produced it.</p>
+
+      <div class="readouts" role="list">
+        <div class="readout" role="listitem">
+          <span class="ro-label">qwen3.5-0.8b · real chat</span>
+          <span class="ro-value">71.5</span><span class="ro-unit">tok/s</span>
+          <span class="ro-note">trimmed head + its own draft layer · stock: 51.0</span>
+          <span class="tag measured">measured</span>
+        </div>
+        <div class="readout" role="listitem">
+          <span class="ro-label">smallthinker-4b-a0.6b · empty chat</span>
+          <span class="ro-value">64</span><span class="ro-unit">tok/s</span>
+          <span class="ro-note">unmodified, 4 threads, quiet pc</span>
+          <span class="tag measured">measured</span>
+        </div>
+        <div class="readout" role="listitem">
+          <span class="ro-label">qwen3.5-4b · real chat</span>
+          <span class="ro-value">1.89×</span><span class="ro-unit">faster</span>
+          <span class="ro-note">12.1 → 22.8 tok/s</span>
+          <span class="tag measured">measured</span>
+        </div>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/isaiahagi/cpu">read the research</a>
+        <a class="btn" href="https://github.com/isaiahagi/cpu/tree/main/papers">the papers</a>
+      </div>
+    </section>
+
+    <section id="limit" class="band" aria-labelledby="limit-title">
+      <div class="wrap two">
+        <div>
+          <p class="eyebrow">01 · the limit</p>
+          <h2 id="limit-title">Memory speed is the wall, not the math.</h2>
+          <p>To write one token, a model reads its weights from memory. This PC reads at about <strong>41.7 GB/s</strong> at best, so a model can write at most that number divided by the bytes it reads per token. Every result below is a way to read fewer bytes, read them faster, or get more than one token out of each read.</p>
+          <p class="formula" aria-label="tokens per second is at most memory read speed divided by bytes read per token"><span>tokens/s</span> ≤ <span>read speed</span> ÷ <span>bytes per token</span></p>
+          <p class="small">More threads do not mean more bandwidth here: 3 threads read 41.7 GB/s, 8 threads about 25.</p>
+        </div>
+        <figure class="chart" aria-labelledby="chart-cap">
+          <figcaption id="chart-cap">Writing speed on this PC, empty chat, tokens/s <span class="tag measured">measured</span></figcaption>
+          <ul class="bars">
+            <li style="--v:71.5"><span class="b-name">Qwen3.5-0.8B, trimmed head + MTP</span><span class="b-bar"></span><span class="b-val">71.5</span></li>
+            <li style="--v:64"><span class="b-name">SmallThinker-4B-A0.6B (MoE)</span><span class="b-bar"></span><span class="b-val">64</span></li>
+            <li style="--v:51"><span class="b-name">Qwen3.5-0.8B, stock</span><span class="b-bar"></span><span class="b-val">51.0</span></li>
+            <li style="--v:48.3"><span class="b-name">Ternary-Bonsai-2 2B</span><span class="b-bar"></span><span class="b-val">48.3</span></li>
+            <li style="--v:36.8"><span class="b-name">DeepSeek-R1-Distill-Qwen-1.5B</span><span class="b-bar"></span><span class="b-val">36.8</span></li>
+            <li style="--v:24.9"><span class="b-name">Qwen3.5-2B</span><span class="b-bar"></span><span class="b-val">24.9</span></li>
+            <li style="--v:22.8"><span class="b-name">Qwen3.5-4B, trimmed head + MTP</span><span class="b-bar"></span><span class="b-val">22.8</span></li>
+            <li style="--v:12.1"><span class="b-name">Qwen3.5-4B, stock</span><span class="b-bar"></span><span class="b-val">12.1</span></li>
+            <li style="--v:8.1"><span class="b-name">Qwen4-35B-A3B (bigger than RAM)</span><span class="b-bar"></span><span class="b-val">8.1</span></li>
+          </ul>
+          <p class="small">Chat rows are server timings of real replies; the others are <code>llama-bench</code>. Different runs; see the papers for each setup.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="journey" class="wrap" aria-labelledby="journey-title">
+      <p class="eyebrow">02 · journey</p>
+      <h2 id="journey-title">Seven papers, one PC.</h2>
+      <ol class="timeline">
+        <li>
+          <span class="t-num">01</span>
+          <div><h3>Why small models are slow on ordinary CPUs</h3>
+          <p>A memory-bandwidth study: the ceiling is read speed divided by bytes per token, and real models reach 60 to 100% of it.</p>
+          <a href="https://github.com/isaiahagi/cpu/blob/main/papers/01-memory-bandwidth-limits.md">paper 1</a></div>
+        </li>
+        <li>
+          <span class="t-num">02</span>
+          <div><h3>Eight small models, side by side</h3>
+          <p>Speed, memory and 90 test questions each. The fastest: SmallThinker-4B-A0.6B, a mixture-of-experts model that reads only 0.6B of its 4B weights per token.</p>
+          <a href="https://github.com/isaiahagi/cpu/blob/main/papers/02-eight-model-benchmark.md">paper 2</a></div>
+        </li>
+        <li>
+          <span class="t-num">03</span>
+          <div><h3>Where the time goes in a long chat</h3>
+          <p>Per-operation timing: at long context the attention step reads memory at about 7 GB/s while the weights read at 36 to 38.</p>
+          <a href="https://github.com/isaiahagi/cpu/blob/main/papers/03-context-slowdown-profiling.md">paper 3</a></div>
+        </li>
+        <li>
+          <span class="t-num">04</span>
+          <div><h3>One setting: flash attention off</h3>
+          <p>+20% at 2,048 tokens of chat and +56% at 8,192, and 7% slower with an empty chat.</p>
+          <a href="https://github.com/isaiahagi/cpu/blob/main/papers/04-flash-attention-off-speedup.md">paper 4</a></div>
+        </li>
+        <li>
+          <span class="t-num">05</span>
+          <div><h3>Our own attention kernel</h3>
+          <p>+34% at 2,048 tokens and +73% at 8,192, passing every test we ran, with answers inside the noise level.</p>
+          <a href="https://github.com/isaiahagi/cpu/blob/main/papers/05-new-attention-kernel.md">paper 5</a></div>
+        </li>
+        <li>
+          <span class="t-num">06</span>
+          <div><h3>Past 100 tokens/s, for one kind of work</h3>
+          <p>Qwen2.5-Coder-1.5B with n-gram speculation wrote 110 to 145 tokens/s on four of six code edits, but got only one edit exactly right.</p>
+          <a href="https://github.com/isaiahagi/cpu/blob/main/papers/06-qwen-coder-edit-speculation.md">paper 6</a></div>
+        </li>
+        <li class="now">
+          <span class="t-num">07</span>
+          <div><h3>Qwen past 60 in a real chat</h3>
+          <p>Qwen3.5-0.8B from 51.0 to 60.5 tokens/s with a head that kept every token of our test replies, and to 71.5 with a harder trim and its own draft layer. The 4B became 1.89 times as fast.</p>
+          <a href="https://github.com/isaiahagi/cpu/blob/main/papers/07-qwen35-past-60-in-a-real-chat.md">paper 7</a></div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="levers" class="band" aria-labelledby="levers-title">
+      <div class="wrap">
+        <p class="eyebrow">03 · levers</p>
+        <h2 id="levers-title">Every speed-up has a price. We write both down.</h2>
+        <div class="levers">
+          <article class="lever">
+            <h3>Trimmed output head</h3>
+            <p class="gain">+19% to +29%</p>
+            <p>Score only the tokens a text actually uses, byte for byte. Tokens outside the list can never be written.</p>
+          </article>
+          <article class="lever">
+            <h3>Own draft layer (MTP)</h3>
+            <p class="gain">up to 1.51× on Qwen3.5-4B</p>
+            <p>The model's own extra layer guesses ahead; the full model checks the guesses in one pass. Most replies changed wording slightly.</p>
+          </article>
+          <article class="lever">
+            <h3>New attention kernel</h3>
+            <p class="gain">+34% to +73% in long chats</p>
+            <p>A one-token attention step that reads the cache once for each group of heads. Answers inside the noise level.</p>
+          </article>
+          <article class="lever">
+            <h3>N-gram speculation</h3>
+            <p class="gain">112 to 139 tok/s</p>
+            <p>Only when the answer repeats its prompt. Free text is not faster.</p>
+          </article>
+          <article class="lever">
+            <h3>Fewer experts per token</h3>
+            <p class="gain">+13% to +26%</p>
+            <p>Fails our answer-shift rule: the top token changes for 1 token in 6 to 1 in 3.</p>
+          </article>
+          <article class="lever">
+            <h3>Many requests at once</h3>
+            <p class="gain">106 to 152 tok/s in total</p>
+            <p>Shared across 8 to 16 requests: about 10 to 15 tokens/s each.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="wrap two" aria-labelledby="method-title">
+      <div>
+        <p class="eyebrow">04 · method</p>
+        <h2 id="method-title">Measure first. Label everything.</h2>
+        <ul class="checks">
+          <li><span class="tag measured">measured</span> on this PC, from a file in the repository.</li>
+          <li><span class="tag calculated">calculated</span> arithmetic on measured numbers.</li>
+          <li><span class="tag claimed">claimed</span> by a source we cite, not checked.</li>
+        </ul>
+        <p>Speed tests run in blocks, in random order, with the machine load recorded before every launch. A gain counts as clear only if its 95% interval excludes zero and the launch ranges do not overlap. Rules are written before the data, and the raw data is published, including runs that failed their own rules.</p>
+      </div>
+      <div class="spec">
+        <h3>the machine</h3>
+        <dl>
+          <div><dt>processor</dt><dd>AMD Ryzen 7 5700G · 8 cores / 16 threads · AVX2</dd></div>
+          <div><dt>memory</dt><dd>16 GB DDR4-3200 · dual channel</dd></div>
+          <div><dt>read speed</dt><dd>41.7 GB/s at best</dd></div>
+          <div><dt>graphics</dt><dd>none used</dd></div>
+          <div><dt>software</dt><dd>llama.cpp b13024 · Windows 11</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="next-title">
+      <div class="wrap">
+        <p class="eyebrow">05 · next</p>
+        <h2 id="next-title">What we are working on</h2>
+        <ul class="next">
+          <li><strong>100 tokens/s in one ordinary chat.</strong> Reached in total with many requests and on copy-heavy answers; not yet for a single free-text chat.</li>
+          <li><strong>Bigger models on a small PC.</strong> 20B to 35B mixture-of-experts models that barely fit in 16 GB.</li>
+          <li><strong>Training on a CPU.</strong> What it takes to fine-tune and train small models with no graphics card. So far: reading and arithmetic.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>built for local intelligence.</p>
+    <p class="links"><a href="https://github.com/isaiahagi">github</a> · <a href="https://x.com/IsaiahSrc">x</a> · <a href="https://isaiahboyd.xyz">portfolio</a></p>
+    <p class="small">Papers licensed CC BY 4.0. Numbers are from one PC; your hardware will differ.</p>
+  </footer>
+</body>
+</html>
