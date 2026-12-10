@@ -104,13 +104,32 @@ By the rule written before the data (text the same in at least 7 of 8 chats, and
 program with the head switched off), the 91,349-row head is "no measured loss": 7 of 8 and 31 against 31. The
 65,536-row head costs code answers (16 to 11).
 
-## 7. Limits
+## 7. And a smart model? (pilot)
+
+Asked the same for a model that answers well, we tried the smartest model of this project that reads little per token,
+SmallThinker-4B-A0.6B (78 of 90 questions in paper 2, about as many as Qwen3.5-4B's 80). This is a pilot: one launch per
+setting, 4 prompts, no rules written for a formal run (`benchmarks/session2/exp_smart100/`). By arithmetic it cannot reach
+100: with the lossless trimmed head it still reads about 476 MB per token, about 72 tokens per second at most (a 4B dense
+model reads about 2.3 GB, at most about 16).
+
+| SmallThinker setting (pilot, real chats) | tokens/s | 30-question total |
+|---|---|---|
+| official program, stock file | 56.8 | 78 (paper 2) |
+| trimmed head, 91,349 rows (published list) | 66.1 | 73 |
+| trimmed head + 3 experts per token instead of 4 | 75.3 | 70 (instructions 24 to 19) |
+| trimmed head + Qwen3-0.6B as a draft model | 28.8 | |
+
+The trimmed head's 73 has no control in the same build (earlier runs of other builds: 75 and 78), so its 2 to 5 point gap
+is not separated from build and run noise. Three experts cost instruction answers. A smart model at 100 tokens per second
+in one chat needs a machine that reads memory several times faster than this one.
+
+## 8. Limits
 
 - One PC, one formal run, eight prompts, 256 tokens, an empty chat at the start. Longer chats will be slower.
 - 101.9 is 2% above the line: a busier PC or a long chat will fall under 100.
 - Qwen2.5-0.5B is a small, older model (2024). It is fast because it is small, not because a smart model was made fast.
 - The trimmed head drops 60,587 tokens: text that needs one comes out different (other scripts, rare words, some emoji).
 
-## 8. Reproduce
+## 9. Reproduce
 
 Scripts, configs and raw data: `benchmarks/session2/exp_100b/`.

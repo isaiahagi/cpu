@@ -1,0 +1,11 @@
+{
+  "prompts": "../exp_q35/prompts_chat.txt", "rounds": 1, "seed": 21, "port": 8104, "threads": 4, "max_tokens": 256, "warmup_tokens": 16,
+  "note": "PILOT (one launch per config, 4 prompts): SmallThinker-4B-A0.6B toward 100",
+  "configs": [
+    {"id": "st_stock",           "server": "tools/llama.cpp-b13024/llama-server.exe",     "model": "models/SmallThinker-4B-A0.6B-Instruct.Q4_0.gguf", "n_prompts": 4},
+    {"id": "st_p91",             "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_smart/st-p91.gguf", "n_prompts": 4},
+    {"id": "st_p91_fast",        "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_smart/st-p91.gguf", "n_prompts": 4, "request_extra": {"samplers": ["top_k"], "top_k": 1}, "args": ["-C", "AA", "--cpu-strict", "1", "-Cb", "AA", "--cpu-strict-batch", "1"]},
+    {"id": "st_p91_k3_fast",     "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_smart/st-p91-k3.gguf", "n_prompts": 4, "request_extra": {"samplers": ["top_k"], "top_k": 1}, "args": ["-C", "AA", "--cpu-strict", "1", "-Cb", "AA", "--cpu-strict-batch", "1"]},
+    {"id": "st_p91_draft06",     "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_smart/st-p91.gguf", "n_prompts": 4, "request_extra": {"samplers": ["top_k"], "top_k": 1}, "args": ["-md", "session2/models_100b/q3-06-noam102400.gguf", "--spec-type", "draft-simple", "--spec-draft-n-max", "3", "--no-spec-draft-backend-sampling", "-td", "4"]}
+  ]
+}
