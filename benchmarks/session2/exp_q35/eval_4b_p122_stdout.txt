@@ -1,0 +1,9 @@
+[gsm8k] 10/30 done, 19.1 gen tok/s aggregate, 2.9 min
+[gsm8k] 20/30 done, 19.1 gen tok/s aggregate, 6.1 min
+[gsm8k] 30/30 done, 21.8 gen tok/s aggregate, 9.2 min
+[humaneval] 10/30 done, 18.1 gen tok/s aggregate, 1.5 min
+[humaneval] 20/30 done, 17.6 gen tok/s aggregate, 2.7 min
+[humaneval] 30/30 done, 22.9 gen tok/s aggregate, 3.5 min
+[ifeval] 10/30 done, 12.7 gen tok/s aggregate, 1.4 min
+[ifeval] 20/30 done, 18.1 gen tok/s aggregate, 3.8 min
+[ifeval] 30/30 done, 21.8 gen tok/s aggregate, 5.8 min

@@ -192,6 +192,7 @@ method; the test server ran 6 requests at once and, like paper 2, inherited this
 | 0.8B, head 65,536 rows | 6 | 5 | 11 | **22** | 31 |
 | 0.8B, head 65,536 rows + MTP | 9 | 5 | 12 | 26 | 28 |
 | 4B, official program | 28 | 28 | 24 | 80 | 0 |
+| 4B, head 121,929 rows | 28 | 27 | 25 | **80** | 2 |
 | 4B, head 65,536 rows | 28 | 12 | 23 | **63** | 3 |
 
 Our rule, written before the data, calls a head "free" if the same top is at least 99.9% and the total is within 2 points
@@ -199,8 +200,9 @@ of stock. The 121,929-row head passes the first half. Its total is 45: 2 above t
 off, and 5 above the official program, which the rule as written ("within 2") did not foresee. We read this as no
 measured loss, inside the noise of 30 questions, and do not call it free by the letter of the rule. The
 65,536-row head is not usable: the 0.8B fell from about 40 to 22, mostly answers that ran into the length limit, and the
-4B's code score fell from 28 to 12. We did not finish the 4B test with the 121,929-row head (it was stopped to free memory
-for other work); its chat texts matched the full head in all 12 replies.
+4B's code score fell from 28 to 12. The 4B with the 121,929-row head scored 80, the same total as the official program (its
+test was paused to free memory for other work and resumed later, 14:40 to 15:05; the harness continues from finished
+items); its chat texts matched the full head in all 12 replies.
 
 **Tokens the stock model actually writes.** We re-tokenized the stock models' chat replies (round 1) and counted how many
 of their tokens each list keeps:
@@ -240,8 +242,8 @@ all three to shrink:
   A smaller head is not the way: the 65,536-row head saved 47 MB and broke the answers.
 
 The 4B will not reach 100 on this PC: it reads about 2.3 GB per token even with the trimmed head, which caps
-plain writing near 16 tokens per second; its best measured setting with the 121,929-row head (no same-top or question test for the 4B; its 12 chat texts
-matched) is 18.2 in a noisy run, about 1.9
+plain writing near 16 tokens per second; its best measured setting with the 121,929-row head (80 of 90 questions, like the official program; no same-top test for
+the 4B; its 12 chat texts matched) is 18.2 in a noisy run, about 1.9
 times stock.
 
 ## 8. Limits
@@ -253,7 +255,7 @@ times stock.
   as for the SmallThinker tiered head. The published lists leave that source out; they differ from the timed lists by
   246 ids (65,536 rows), 266 ids (98,304) and 191 / 42 ids (121,929 against 121,780).
 - MTP did not keep the plain text in most replies; see section 6. The 4B's second chat run was noisy (machine 37% busy on
-  median), and its 30-question test with the 121,929-row head was not finished.
+  median); its 30-question test with the 121,929-row head ran in two parts (paused and resumed).
 
 ## 9. Reproduce
 
