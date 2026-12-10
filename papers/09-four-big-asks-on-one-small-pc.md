@@ -101,6 +101,27 @@ has large dense layers. The expert switch helps when memory is short; it did not
 dropping experts does to its answers (the planned check was not run), and its text differed from the full model's in all
 6 replies (different programs too).
 
+### Where Qwen4's time goes (measured after the formal run)
+
+To check that reading, we ran our per-operation profiler build (paper 3; llama.cpp b13024 with `GGML_CPU_OPPROF=1`,
+official model file, all 256 experts, 6 threads, 48 tokens, the first 4 skipped). Instrumented it wrote 8.7 tokens per
+second, 109 ms per token on thread 0 (`benchmarks/session2/exp_targets/qwen4/profile/opprof_qwen4_t6.jsonl`):
+
+| part of the model | compute ms per token | share |
+|---|---|---|
+| experts (`MUL_MAT_ID`, 1.6-bit formats) | 42.6 | 39% |
+| attention weights | 22.2 | 20% |
+| shared-expert and other feed-forward weights | 9.8 | 9% |
+| output head (286 MB) | 8.7 | 8% |
+| other weights (hyper-connections, indexer) | 8.0 | 7% |
+| linear-attention steps (`GATED_DELTA_NET`) | 3.0 | 3% |
+
+The experts' part reads about 245 MB per token (calculated from the header: 8 of 256 experts in 40 layers) in 42.6 ms,
+about 6 GB/s, while the output head reads 286 MB in 8.7 ms, about 33 GB/s. So the experts are limited by unpacking their
+1.6-bit formats, not by memory. And the dense parts alone, about 1.6 GB per token, need about 43 ms at 37 GB/s: even with
+free experts, this file would stay near 20 tokens per second on this PC. A trimmed head (the vocabulary is Qwen3.5's, so the
+lossless list of paper 7 fits) would save at most about 4 ms.
+
 ## 5. Limits
 
 - One formal run per target, 2 rounds, 3 prompts for the slow models; their round means differ by up to 1.8 tokens/s.
