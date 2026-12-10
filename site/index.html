@@ -42,9 +42,9 @@
           <span class="tag measured">measured</span>
         </div>
         <div class="readout" role="listitem">
-          <span class="ro-label">smallthinker-4b-a0.6b · empty chat</span>
-          <span class="ro-value">64</span><span class="ro-unit">tok/s</span>
-          <span class="ro-note">unmodified, 4 threads, quiet pc</span>
+          <span class="ro-label">qwen2.5-0.5b · real chat</span>
+          <span class="ro-value">101.9</span><span class="ro-unit">tok/s</span>
+          <span class="ro-note">every reply over 100, same score as untrimmed · stock: 86.8</span>
           <span class="tag measured">measured</span>
         </div>
         <div class="readout" role="listitem">
@@ -73,6 +73,7 @@
         <figure class="chart" aria-labelledby="chart-cap">
           <figcaption id="chart-cap">Writing speed on this PC, empty chat, tokens/s <span class="tag measured">measured</span></figcaption>
           <ul class="bars">
+            <li style="--v:101.9"><span class="b-name">Qwen2.5-0.5B-Instruct, trimmed head (real chat)</span><span class="b-bar"></span><span class="b-val">101.9</span></li>
             <li style="--v:64.5"><span class="b-name">Qwen3.5-0.8B, trimmed head + MTP</span><span class="b-bar"></span><span class="b-val">64.5</span></li>
             <li style="--v:64"><span class="b-name">SmallThinker-4B-A0.6B (MoE)</span><span class="b-bar"></span><span class="b-val">64</span></li>
             <li style="--v:51"><span class="b-name">Qwen3.5-0.8B, stock</span><span class="b-bar"></span><span class="b-val">51.0</span></li>
@@ -81,7 +82,8 @@
             <li style="--v:24.9"><span class="b-name">Qwen3.5-2B</span><span class="b-bar"></span><span class="b-val">24.9</span></li>
             <li style="--v:18.3"><span class="b-name">Qwen3.5-4B + MTP</span><span class="b-bar"></span><span class="b-val">18.3</span></li>
             <li style="--v:12.1"><span class="b-name">Qwen3.5-4B, stock</span><span class="b-bar"></span><span class="b-val">12.1</span></li>
-            <li style="--v:8.1"><span class="b-name">Qwen4-35B-A3B (bigger than RAM)</span><span class="b-bar"></span><span class="b-val">8.1</span></li>
+            <li style="--v:12.8"><span class="b-name">gpt-oss-20b + EAGLE-3 draft</span><span class="b-bar"></span><span class="b-val">12.8</span></li>
+            <li style="--v:11.9"><span class="b-name">Qwen4-35B-A3B + MTP</span><span class="b-bar"></span><span class="b-val">11.9</span></li>
           </ul>
           <p class="small">Chat rows are server timings of real replies; the others are <code>llama-bench</code>. Different runs; see the papers for each setup.</p>
         </figure>
@@ -90,7 +92,7 @@
 
     <section id="journey" class="wrap" aria-labelledby="journey-title">
       <p class="eyebrow">02 · journey</p>
-      <h2 id="journey-title">Seven papers, one PC.</h2>
+      <h2 id="journey-title">Nine papers, one PC.</h2>
       <ol class="timeline">
         <li>
           <span class="t-num">01</span>
@@ -128,11 +130,23 @@
           <p>Qwen2.5-Coder-1.5B with n-gram speculation wrote 110 to 145 tokens/s on four of six code edits, but got only one edit exactly right.</p>
           <a href="https://github.com/isaiahagi/cpu/blob/main/papers/06-qwen-coder-edit-speculation.md">paper 6</a></div>
         </li>
-        <li class="now">
+        <li>
           <span class="t-num">07</span>
           <div><h3>Qwen past 60 in a real chat</h3>
           <p>Qwen3.5-0.8B from 51.0 to 60.5 tokens/s with a trimmed head that wrote the same text as the full head in all eight test chats, and 64.5 with its own draft layer. A harder trim was faster and broke the answers. The 4B became 1.5 to 1.6 times as fast with its draft layer.</p>
           <a href="https://github.com/isaiahagi/cpu/blob/main/papers/07-qwen35-past-60-in-a-real-chat.md">paper 7</a></div>
+        </li>
+        <li>
+          <span class="t-num">08</span>
+          <div><h3>100 tokens per second in one real chat</h3>
+          <p>Qwen2.5-0.5B-Instruct wrote 101.9 tokens/s over 24 real replies, every one above 100, with the same test score as the untrimmed model. A small model, made fast.</p>
+          <a href="https://github.com/isaiahagi/cpu/blob/main/papers/08-100-tokens-per-second-in-one-chat.md">paper 8</a></div>
+        </li>
+        <li class="now">
+          <span class="t-num">09</span>
+          <div><h3>Four big asks on one small PC</h3>
+          <p>gpt-oss-20b runs at 12.8 tokens/s with its draft model, Gemma 4 12B at 13.2, Qwen4-35B-A3B at about 12. Memory speed sets the rest.</p>
+          <a href="https://github.com/isaiahagi/cpu/blob/main/papers/09-four-big-asks-on-one-small-pc.md">paper 9</a></div>
         </li>
       </ol>
     </section>
@@ -204,7 +218,7 @@
         <p class="eyebrow">05 · next</p>
         <h2 id="next-title">What we are working on</h2>
         <ul class="next">
-          <li><strong>100 tokens/s in one ordinary chat.</strong> Reached in total with many requests and on copy-heavy answers; not yet for a single free-text chat.</li>
+          <li><strong>100 tokens/s from a smart model.</strong> Reached in one chat by a small model; the next step is a model that also answers well.</li>
           <li><strong>Bigger models on a small PC.</strong> 20B to 35B mixture-of-experts models that barely fit in 16 GB.</li>
           <li><strong>Training on a CPU.</strong> What it takes to fine-tune and train small models with no graphics card. So far: reading and arithmetic.</li>
         </ul>
