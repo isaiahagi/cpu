@@ -37,8 +37,8 @@
       <div class="readouts" role="list">
         <div class="readout" role="listitem">
           <span class="ro-label">qwen3.5-0.8b · real chat</span>
-          <span class="ro-value">71.5</span><span class="ro-unit">tok/s</span>
-          <span class="ro-note">trimmed head + its own draft layer · stock: 51.0</span>
+          <span class="ro-value">64.5</span><span class="ro-unit">tok/s</span>
+          <span class="ro-note">trimmed head + its own draft layer, same answers · stock: 51.0</span>
           <span class="tag measured">measured</span>
         </div>
         <div class="readout" role="listitem">
@@ -49,8 +49,8 @@
         </div>
         <div class="readout" role="listitem">
           <span class="ro-label">qwen3.5-4b · real chat</span>
-          <span class="ro-value">1.89×</span><span class="ro-unit">faster</span>
-          <span class="ro-note">12.1 → 22.8 tok/s</span>
+          <span class="ro-value">1.5×</span><span class="ro-unit">faster</span>
+          <span class="ro-note">its own draft layer (MTP): 12.1 → 18.3 tok/s</span>
           <span class="tag measured">measured</span>
         </div>
       </div>
@@ -73,13 +73,13 @@
         <figure class="chart" aria-labelledby="chart-cap">
           <figcaption id="chart-cap">Writing speed on this PC, empty chat, tokens/s <span class="tag measured">measured</span></figcaption>
           <ul class="bars">
-            <li style="--v:71.5"><span class="b-name">Qwen3.5-0.8B, trimmed head + MTP</span><span class="b-bar"></span><span class="b-val">71.5</span></li>
+            <li style="--v:64.5"><span class="b-name">Qwen3.5-0.8B, trimmed head + MTP</span><span class="b-bar"></span><span class="b-val">64.5</span></li>
             <li style="--v:64"><span class="b-name">SmallThinker-4B-A0.6B (MoE)</span><span class="b-bar"></span><span class="b-val">64</span></li>
             <li style="--v:51"><span class="b-name">Qwen3.5-0.8B, stock</span><span class="b-bar"></span><span class="b-val">51.0</span></li>
             <li style="--v:48.3"><span class="b-name">Ternary-Bonsai-2 2B</span><span class="b-bar"></span><span class="b-val">48.3</span></li>
             <li style="--v:36.8"><span class="b-name">DeepSeek-R1-Distill-Qwen-1.5B</span><span class="b-bar"></span><span class="b-val">36.8</span></li>
             <li style="--v:24.9"><span class="b-name">Qwen3.5-2B</span><span class="b-bar"></span><span class="b-val">24.9</span></li>
-            <li style="--v:22.8"><span class="b-name">Qwen3.5-4B, trimmed head + MTP</span><span class="b-bar"></span><span class="b-val">22.8</span></li>
+            <li style="--v:18.3"><span class="b-name">Qwen3.5-4B + MTP</span><span class="b-bar"></span><span class="b-val">18.3</span></li>
             <li style="--v:12.1"><span class="b-name">Qwen3.5-4B, stock</span><span class="b-bar"></span><span class="b-val">12.1</span></li>
             <li style="--v:8.1"><span class="b-name">Qwen4-35B-A3B (bigger than RAM)</span><span class="b-bar"></span><span class="b-val">8.1</span></li>
           </ul>
@@ -131,7 +131,7 @@
         <li class="now">
           <span class="t-num">07</span>
           <div><h3>Qwen past 60 in a real chat</h3>
-          <p>Qwen3.5-0.8B from 51.0 to 60.5 tokens/s with a head that kept every token of our test replies, and to 71.5 with a harder trim and its own draft layer. The 4B became 1.89 times as fast.</p>
+          <p>Qwen3.5-0.8B from 51.0 to 60.5 tokens/s with a trimmed head that wrote the same text as the full head in all eight test chats, and 64.5 with its own draft layer. A harder trim was faster and broke the answers. The 4B became 1.5 to 1.6 times as fast with its draft layer.</p>
           <a href="https://github.com/isaiahagi/cpu/blob/main/papers/07-qwen35-past-60-in-a-real-chat.md">paper 7</a></div>
         </li>
       </ol>
@@ -144,8 +144,8 @@
         <div class="levers">
           <article class="lever">
             <h3>Trimmed output head</h3>
-            <p class="gain">+19% to +29%</p>
-            <p>Score only the tokens a text actually uses, byte for byte. Tokens outside the list can never be written.</p>
+            <p class="gain">+19% to +22%</p>
+            <p>Score only the tokens a text actually uses, byte for byte. Tokens outside the list can never be written; trim too hard and the answers break.</p>
           </article>
           <article class="lever">
             <h3>Own draft layer (MTP)</h3>
