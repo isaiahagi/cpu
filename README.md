@@ -4,8 +4,12 @@
   <p>open research into high-speed, cpu-only language model inference.</p>
   <img alt="Research phase 3" src="https://img.shields.io/badge/research-phase%203-blue?style=flat-square">
   <img alt="CPU only" src="https://img.shields.io/badge/inference-CPU%20only-555555?style=flat-square">
-  <img alt="Plain generation speed 64 tokens per second" src="https://img.shields.io/badge/plain-64%20tok%2Fs-238636?style=flat-square">
+  <img alt="One real chat at 101.9 tokens per second: Qwen2.5-0.5B-Instruct with a trimmed output head (paper 8)" src="https://img.shields.io/badge/one%20chat-101.9%20tok%2Fs%20%28Qwen2.5--0.5B%29-238636?style=flat-square">
+  <img alt="Qwen3.5-0.8B at 64.5 tokens per second in a real chat, trimmed head and its own draft layer (paper 7)" src="https://img.shields.io/badge/Qwen3.5--0.8B-64.5%20tok%2Fs-238636?style=flat-square">
+  <img alt="SmallThinker-4B-A0.6B unmodified at 64 tokens per second, empty chat" src="https://img.shields.io/badge/SmallThinker%20plain-64%20tok%2Fs-238636?style=flat-square">
+  <img alt="gpt-oss-20b runs on the CPU at 12.8 tokens per second with its draft model (paper 9)" src="https://img.shields.io/badge/gpt--oss--20b%20on%20CPU-12.8%20tok%2Fs-1f6feb?style=flat-square">
   <img alt="Up to 139 tokens per second when the answer reproduces its prompt, with n-gram speculation" src="https://img.shields.io/badge/copy--heavy%20answers-up%20to%20139%20tok%2Fs-d29922?style=flat-square">
+  <img alt="Nine papers" src="https://img.shields.io/badge/papers-9-555555?style=flat-square">
   <img alt="Measured and calculated numbers are labelled" src="https://img.shields.io/badge/numbers-labelled-8957e5?style=flat-square">
   <p><a href="#research">research</a> · <a href="#results-so-far">results</a> · <a href="#benchmarks">benchmarks</a> · <a href="#hardware">hardware</a> · <a href="#reproduce">reproduce</a> · <a href="#roadmap">roadmap</a></p>
 </div><hr>
@@ -75,9 +79,9 @@ We look at memory bandwidth, mixture-of-experts models, sparse activation, terna
 ## benchmarks
 
 <div align="center">
-  <h1>64 tok/s</h1>
-  <p>SmallThinker-4B-A0.6B · 4 CPU threads · CPU-only · empty chat · quiet PC</p>
-  <p>and 138 tok/s when the answer reproduces its prompt (n-gram speculation in <code>llama-server</code>; one prompt where the model echoed its input; free text is not faster)</p>
+  <h1>101.9 tok/s</h1>
+  <p>Qwen2.5-0.5B-Instruct · trimmed output head · one real chat · 4 CPU threads · CPU-only (<a href="papers/08-100-tokens-per-second-in-one-chat.md">paper 8</a>)</p>
+  <p>64 tok/s for SmallThinker-4B-A0.6B unmodified (empty chat, quiet PC), and 138 tok/s when the answer reproduces its prompt (n-gram speculation in <code>llama-server</code>; one prompt where the model echoed its input; free text is not faster)</p>
 </div>
 
 Speed is tokens per second written (decode) at the best thread count for each model: the mean of 5 repeats inside one launch ([paper 2](papers/02-eight-model-benchmark.md)). Other launches differed by up to 15% (Llama) and 3% (SmallThinker), so read these as rough values. Quality is the share of the first 30 questions of each test answered correctly, so the intervals are wide.
