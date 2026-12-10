@@ -1,0 +1,38 @@
+== pilot 11:18:33 free MB 8350
+0 qwen4_t6_mtp2 0 7.17
+0 qwen4_t6_mtp2 1 10.19
+0 gptoss_t6_eagle 0 9.19
+0 gptoss_t6_eagle 1 12.09
+0 r1_q40 0 30.19
+0 r1_q40 1 31.84
+0 gptoss_t6 0 9.81
+0 gptoss_t6 1 6.59
+0 r1_q40_p65_ngm 0 33.31
+0 r1_q40_p65_ngm 1 36.22
+0 r1_iq2 0 27.67
+0 r1_iq2 1 26.69
+0 r1_iq2_p65_ngm 0 26.74
+0 r1_iq2_p65_ngm 1 27.22
+0 qwen4_t6 0 7.84
+0 qwen4_t6 1 8.22
+0 gemma12_t6_mtp 0 9.33
+0 gemma12_t6_mtp 1 12.13
+0 r1_iq2_p65 0 29.46
+0 r1_iq2_p65 1 28.14
+0 r1_q40_p91 0 32.23
+0 r1_q40_p91 1 31.81
+0 gemma12_t6 0 4.45
+0 gemma12_t6 1 4.44
+0 r1_q40_p65 0 31.23
+0 r1_q40_p65 1 32.89
+done chat20261210T111833
+== 4B 30-question tests 11:35:17
+[humaneval] 30/30 done, 20.5 gen tok/s aggregate, 3.8 min
+[ifeval] 10/30 done, 11.6 gen tok/s aggregate, 1.6 min
+[ifeval] 20/30 done, 17.0 gen tok/s aggregate, 4.3 min
+[ifeval] 30/30 done, 19.7 gen tok/s aggregate, 6.0 min
+[humaneval] 30/30 done, 18.0 gen tok/s aggregate, 4.8 min
+[ifeval] 10/30 done, 12.1 gen tok/s aggregate, 1.7 min
+[ifeval] 20/30 done, 15.7 gen tok/s aggregate, 4.3 min
+[ifeval] 30/30 done, 20.6 gen tok/s aggregate, 6.9 min
+== done 12:16:55

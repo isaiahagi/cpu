@@ -1,0 +1,17 @@
+{
+  "prompts": "../exp_q35/prompts_chat.txt", "rounds": 2, "seed": 20261215, "port": 8103, "threads": 6, "max_tokens": 200, "warmup_tokens": 32,
+  "note": "FORMAL target run (rules: README.md): 2 rounds, configs shuffled per round, 3 prompts for the slow models, 8 for R1",
+  "configs": [
+    {"id": "gptoss",           "server": "tools/llama.cpp-b13024/llama-server.exe", "model": "models/gpt-oss-20b/gpt-oss-20b-MXFP4.gguf", "n_prompts": 3, "template_kwargs": {"reasoning_effort": "low"}},
+    {"id": "gptoss_eagle3",    "server": "tools/llama.cpp-b13024/llama-server.exe", "model": "models/gpt-oss-20b/gpt-oss-20b-MXFP4.gguf", "n_prompts": 3, "template_kwargs": {"reasoning_effort": "low"}, "args": ["--spec-type", "draft-eagle3", "-md", "models/gpt-oss-20b/eagle3-gpt-oss-20b-Q8_0.gguf", "--spec-draft-n-max", "3"]},
+    {"id": "gemma12",          "server": "tools/llama.cpp-b13024/llama-server.exe", "model": "models/gemma4/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf", "n_prompts": 3},
+    {"id": "gemma12_mtp",      "server": "tools/llama.cpp-b13024/llama-server.exe", "model": "models/gemma4/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf", "n_prompts": 3, "args": ["--spec-type", "draft-mtp", "-md", "models/gemma4/mtp-gemma-4-12B-it.gguf", "--spec-draft-n-max", "3"]},
+    {"id": "qwen4_k160",       "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "models/qwen4/ranked/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf", "n_prompts": 3, "env": {"LLAMA_EXPERT_KEEP": "160"}},
+    {"id": "qwen4_k160_t12",   "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "models/qwen4/ranked/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf", "n_prompts": 3, "threads": 12, "env": {"LLAMA_EXPERT_KEEP": "160"}},
+    {"id": "qwen4_k160_mtp2",  "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "models/qwen4/ranked/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf", "n_prompts": 3, "env": {"LLAMA_EXPERT_KEEP": "160"}, "args": ["--spec-type", "draft-mtp", "--spec-draft-n-max", "2"]},
+    {"id": "qwen4_full",       "server": "tools/llama.cpp-b13024/llama-server.exe", "model": "models/qwen4/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf", "n_prompts": 3},
+    {"id": "r1_q40",           "server": "tools/llama.cpp-b13024/llama-server.exe", "model": "models/r1/deepseek-r1-distill-qwen-1.5b-q4_0.gguf", "threads": 4},
+    {"id": "r1_p91_fast",      "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_targets/r1-q40-p91349.gguf", "threads": 4, "request_extra": {"samplers": ["top_k"], "top_k": 1}, "args": ["-C", "AA", "--cpu-strict", "1", "-Cb", "AA", "--cpu-strict-batch", "1"]},
+    {"id": "r1_p91_fast_ngm",  "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_targets/r1-q40-p91349.gguf", "threads": 4, "request_extra": {"samplers": ["top_k"], "top_k": 1}, "args": ["-C", "AA", "--cpu-strict", "1", "-Cb", "AA", "--cpu-strict-batch", "1", "--spec-type", "ngram-mod"]}
+  ]
+}

@@ -1,0 +1,15 @@
+Pilot llama-bench output for Qwen3-0.6B and Qwen2.5-0.5B, copied from the console of the session that ran them (the runs
+printed to the console only; values exactly as printed, tokens/s mean +- standard deviation of the repeats).
+
+2026-12-10 about 13:00, lock held. llama-bench -p 0 -n 128 -r 3 (Qwen3-0.6B):
+q3-06_stock (official program, unsloth Q4_0)   t=3 79.40 +- 3.17   t=4 86.71 +- 0.52   t=5 86.61 +- 0.62   t=6 84.05 +- 0.98
+q3-06_p91   (session2 build, 91,349-row head) t=3 91.01 +- 2.17   t=4 97.69 +- 1.03   t=5 98.30 +- 0.55   t=6 95.41 +- 0.17
+q3-06_p65   (65,536-row head)                  t=4 104.79 +- 0.57  t=5 104.53 +- 0.68
+(same window) Qwen4 ranked file, LLAMA_EXPERT_KEEP=160, -n 32 -r 2: t=6 5.27 +- 2.36, t=8 8.10 +- 0.04, t=10 9.11 +- 0.38, t=12 9.58 +- 0.13, t=16 8.80 +- 0.11
+
+2026-12-10 about 13:05, lock held. Qwen3-0.6B p91, 4 threads, -r 3:
+n_gen=64 depth=0 96.73   n_gen=256 depth=0 91.74   n_gen=64 depth=128 89.03   n_gen=256 depth=128 85.41   n_gen=64 depth=256 82.17   n_gen=256 depth=256 80.05
+-n 128: flash attention off 87.97, on 98.26
+
+2026-12-10 about 13:08, lock held. Qwen2.5-0.5B p91 (91,349-row head), -n 128 -r 3:
+t=3 depth=0 103.66  t=3 depth=192 98.66  t=4 depth=0 113.07  t=4 depth=192 105.43  t=5 depth=0 113.84  t=5 depth=192 104.53

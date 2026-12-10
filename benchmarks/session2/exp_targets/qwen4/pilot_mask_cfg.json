@@ -1,0 +1,12 @@
+{
+  "prompts": "../../exp_q35/prompts_chat.txt", "rounds": 1, "seed": 7, "port": 8100, "threads": 6, "max_tokens": 160, "warmup_tokens": 64,
+  "note": "PILOT (one launch per config, 2 prompts): expert masking K, plain and MTP 2",
+  "configs": [
+    {"id": "q4_k256",      "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "models/qwen4/ranked/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf", "n_prompts": 2},
+    {"id": "q4_k192",      "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "models/qwen4/ranked/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf", "n_prompts": 2, "env": {"LLAMA_EXPERT_KEEP": "192"}},
+    {"id": "q4_k160",      "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "models/qwen4/ranked/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf", "n_prompts": 2, "env": {"LLAMA_EXPERT_KEEP": "160"}},
+    {"id": "q4_k128",      "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "models/qwen4/ranked/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf", "n_prompts": 2, "env": {"LLAMA_EXPERT_KEEP": "128"}},
+    {"id": "q4_k160_mtp2", "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "models/qwen4/ranked/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf", "n_prompts": 2, "env": {"LLAMA_EXPERT_KEEP": "160"}, "args": ["--spec-type", "draft-mtp", "--spec-draft-n-max", "2"]},
+    {"id": "q4_k128_mtp2", "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "models/qwen4/ranked/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf", "n_prompts": 2, "env": {"LLAMA_EXPERT_KEEP": "128"}, "args": ["--spec-type", "draft-mtp", "--spec-draft-n-max", "2"]}
+  ]
+}

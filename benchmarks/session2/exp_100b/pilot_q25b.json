@@ -1,0 +1,10 @@
+{
+  "prompts": "../exp_q35/prompts_chat.txt", "rounds": 1, "seed": 14, "port": 8101, "threads": 4, "max_tokens": 256, "warmup_tokens": 16,
+  "note": "PILOT (one launch per config, 4 prompts): Qwen2.5-0.5B-Instruct lossless head, server sampling chain and n-gram speculation",
+  "configs": [
+    {"id": "q25_p91",         "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_100b/q25-05-p91349.gguf", "n_prompts": 4},
+    {"id": "q25_p91_topk1",   "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_100b/q25-05-p91349.gguf", "n_prompts": 4, "request_extra": {"samplers": ["top_k"], "top_k": 1}},
+    {"id": "q25_p91_ngm",     "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_100b/q25-05-p91349.gguf", "n_prompts": 4, "args": ["--spec-type", "ngram-mod"]},
+    {"id": "q25_p91_topk1_ngm","server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_100b/q25-05-p91349.gguf", "n_prompts": 4, "request_extra": {"samplers": ["top_k"], "top_k": 1}, "args": ["--spec-type", "ngram-mod"]}
+  ]
+}

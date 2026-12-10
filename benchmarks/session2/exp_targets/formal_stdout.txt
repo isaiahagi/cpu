@@ -1,0 +1,14 @@
+== formal 13:35:48
+1 r1_q40 6 36.54
+1 r1_q40 7 36.84
+done chat20261210T133548
+== r1 parallel 14:16:56
+block 1 r1_q40       n= 1 load=40 tokens=6400 wall=195.2s combined=32.8 per_request=33.0
+block 1 r1_q40       n=16 load=62 tokens=6400 wall=39.6s combined=161.5 per_request=10.5
+block 1 r1_p91       n=16 load=29 tokens=6400 wall=39.2s combined=163.1 per_request=10.7
+block 1 r1_q40       n= 8 load=6 tokens=6400 wall=52.5s combined=122.0 per_request=15.8
+block 2 r1_q40       n= 1 load=3 tokens=6400 wall=195.0s combined=32.8 per_request=33.1
+block 2 r1_p91       n=16 load=23 tokens=6400 wall=39.3s combined=162.9 per_request=10.7
+block 2 r1_q40       n=16 load=4 tokens=6400 wall=38.6s combined=165.6 per_request=10.8
+block 2 r1_q40       n= 8 load=7 tokens=6400 wall=51.8s combined=123.6 per_request=16.1
+== done 14:28:20

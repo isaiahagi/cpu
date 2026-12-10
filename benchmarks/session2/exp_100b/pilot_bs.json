@@ -1,0 +1,8 @@
+{
+  "prompts": "../exp_q35/prompts_chat.txt", "rounds": 1, "seed": 12, "port": 8101, "threads": 4, "max_tokens": 256, "warmup_tokens": 16,
+  "note": "PILOT: backend (in-graph) sampling on the stock file",
+  "configs": [
+    {"id": "q06_stock_t4",    "server": "tools/llama.cpp-b13024/llama-server.exe", "model": "models/qwen3_06b/Qwen3-0.6B-Q4_0.gguf", "n_prompts": 3},
+    {"id": "q06_stock_t4_bs", "server": "tools/llama.cpp-b13024/llama-server.exe", "model": "models/qwen3_06b/Qwen3-0.6B-Q4_0.gguf", "n_prompts": 3, "args": ["-bs"]}
+  ]
+}

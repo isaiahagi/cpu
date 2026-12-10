@@ -1,0 +1,12 @@
+{
+  "prompts": "../exp_q35/prompts_chat.txt", "rounds": 1, "seed": 11, "port": 8101, "threads": 4, "max_tokens": 256, "warmup_tokens": 16,
+  "note": "PILOT (one launch per config, 3 prompts): Qwen3-0.6B, no thinking",
+  "configs": [
+    {"id": "q06_stock_t4",       "server": "tools/llama.cpp-b13024/llama-server.exe",     "model": "models/qwen3_06b/Qwen3-0.6B-Q4_0.gguf", "n_prompts": 3},
+    {"id": "q06_p91_t4",         "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_100b/q3-06-noam102400.gguf", "n_prompts": 3},
+    {"id": "q06_p91_t5",         "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_100b/q3-06-noam102400.gguf", "n_prompts": 3, "threads": 5},
+    {"id": "q06_p91_t4_poll",    "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_100b/q3-06-noam102400.gguf", "n_prompts": 3, "args": ["--poll", "100", "--prio", "2"]},
+    {"id": "q06_p65_t4",         "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_100b/q3-06-noam65536.gguf", "n_prompts": 3},
+    {"id": "q06_p65_t4_poll",    "server": "session2/build/prunedq3/bin/llama-server.exe", "model": "session2/models_100b/q3-06-noam65536.gguf", "n_prompts": 3, "args": ["--poll", "100", "--prio", "2"]}
+  ]
+}
