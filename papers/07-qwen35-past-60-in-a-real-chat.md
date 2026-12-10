@@ -201,7 +201,7 @@ off, and 5 above the official program, which the rule as written ("within 2") di
 measured loss, inside the noise of 30 questions, and do not call it free by the letter of the rule. The
 65,536-row head is not usable: the 0.8B fell from about 40 to 22, mostly answers that ran into the length limit, and the
 4B's code score fell from 28 to 12. The 4B with the 121,929-row head scored 80, the same total as the official program (its
-test was paused to free memory for other work and resumed later, 14:40 to 15:05; the harness continues from finished
+test was paused at about 12:39 to free memory for other work and resumed at about 14:37; the harness continues from finished
 items); its chat texts matched the full head in all 12 replies.
 
 **Tokens the stock model actually writes.** We re-tokenized the stock models' chat replies (round 1) and counted how many
