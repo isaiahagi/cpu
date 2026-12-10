@@ -3,7 +3,7 @@
 Status: PILOT only (one launch per setting, 4 prompts); no formal run and no rules for a formal run were written. Every number here is labelled pilot.
 
 ## Arithmetic first (CALCULATED, model ms/token = MB/37 + 1.04)
-100 tokens/s leaves about 330 MB per token. Qwen3.5-4B (80 of 90 questions, paper 7) reads about 2.3 GB per token: at most about 16 tokens/s plain. The smartest model that reads little per token in this project is SmallThinker-4B-A0.6B (78 of 90 in paper 2: 23 math, 30 code, 25 instructions), 551 MB per token; with the lossless 91,349-row head (the published AutoMapper-free v3 list `keep3noAM_102400.txt`, same token table as Qwen3-0.6B) 476 MB: about 72 tokens/s at most.
+100 tokens/s leaves about 330 MB per token. Qwen3.5-4B (80 of 90 questions, paper 7) reads about 2.3 GB per token: at most about 16 tokens/s plain. The smartest model that reads little per token in this project is SmallThinker-4B-A0.6B (78 of 90 in paper 2: 23 math, 30 code, 25 instructions), 551 MB per token; with the 91,349-row head (the published AutoMapper-free v3 list `keep3noAM_102400.txt`, same token table as Qwen3-0.6B) 476 MB: about 72 tokens/s at most.
 
 ## Pilot chats (`pilot_cfg.json`, runner `chat_bench.py`, run chat20261210T152233; 4 threads, 256 tokens, greedy, first 4 prompts of exp_q35)
 | setting | mean tokens/s | per reply |

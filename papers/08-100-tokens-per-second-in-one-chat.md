@@ -109,7 +109,7 @@ program with the head switched off), the 91,349-row head is "no measured loss": 
 Asked the same for a model that answers well, we tried the smartest model of this project that reads little per token,
 SmallThinker-4B-A0.6B (78 of 90 questions in paper 2, about as many as Qwen3.5-4B's 80). This is a pilot: one launch per
 setting, 4 prompts, no rules written for a formal run (`benchmarks/session2/exp_smart100/`). By arithmetic it cannot reach
-100: with the lossless trimmed head it still reads about 476 MB per token, about 72 tokens per second at most (a 4B dense
+100: with the 91,349-row trimmed head it still reads about 476 MB per token, about 72 tokens per second at most (a 4B dense
 model reads about 2.3 GB, at most about 16).
 
 | SmallThinker setting (pilot, real chats) | tokens/s | 30-question total |
@@ -119,8 +119,10 @@ model reads about 2.3 GB, at most about 16).
 | trimmed head + 3 experts per token instead of 4 | 75.3 | 70 (instructions 24 to 19) |
 | trimmed head + Qwen3-0.6B as a draft model | 28.8 | |
 
-The trimmed head's 73 has no control in the same build (earlier runs of other builds: 75 and 78), so its 2 to 5 point gap
-is not separated from build and run noise. Three experts cost instruction answers. A smart model at 100 tokens per second
+The trimmed head's 73 has no head-off control in the same build (earlier runs of other builds: 75 and 78), so a loss of
+2 to 5 points from the trim cannot be ruled out; we do not call this head lossless on SmallThinker until that control runs.
+Three experts per token cut the instruction score from 24 to 19 of 30, and in our earlier answer-shift test they changed
+the top token for about 1 token in 6 (README result 13). A smart model at 100 tokens per second
 in one chat needs a machine that reads memory several times faster than this one.
 
 ## 8. Limits
