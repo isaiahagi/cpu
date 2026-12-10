@@ -84,6 +84,44 @@ We look at memory bandwidth, mixture-of-experts models, sparse activation, terna
   <p>64 tok/s for SmallThinker-4B-A0.6B unmodified (empty chat, quiet PC), and 138 tok/s when the answer reproduces its prompt (n-gram speculation in <code>llama-server</code>; one prompt where the model echoed its input; free text is not faster)</p>
 </div>
 
+#### every model we ran
+
+All 24 models this project has run on this PC, roughly fastest first (numbers measured in different ways do not rank
+exactly). Tokens per second written, labelled by
+how they were measured: **bench** = `llama-bench`, empty chat, generation only; **chat** = a real `llama-server` chat reply,
+the server's own timing; **edits** = writing speed on code-edit tasks; **pilot** = one launch, a first look. "Best with
+our changes" uses our patches or settings (trimmed output head, the model's own draft layer, fewer experts, speculation),
+named in each row; it is never a different model. Test score = correct answers of 30 math (GSM8K), 30 code (HumanEval) and
+30 instruction (IFEval) questions, total of 90; "-" = not tested. Each number comes from the paper or table in the last
+column; read the notes there before comparing rows measured in different ways.
+
+| Model | Type | Plain | Best with our changes | Test score (of 90) | Source |
+|---|---|---|---|---|---|
+| Qwen2.5-0.5B-Instruct (Q4_0) | dense, 0.5B | 86.8 chat | **101.9 chat**, trimmed head (every reply over 100) | 27 official, 31 trimmed (31 untrimmed in the same program) | [paper 8](papers/08-100-tokens-per-second-in-one-chat.md) |
+| Qwen3-0.6B (Q4_0) | dense, 0.6B | 86.7 bench; 74-77 chat (pilot) | 98.3 bench, 80-83 chat (pilot), trimmed head | - | [paper 8](papers/08-100-tokens-per-second-in-one-chat.md) |
+| SmallThinker-4B-A0.6B (Q4_0) | mixture of experts, 0.6B active | 62.8 bench (quiet PC); 56.8 chat (pilot) | 66.1 chat (pilot), trimmed head; 75.3 with 3 experts (instructions 24 to 19); 112-139 on answers that copy their prompt, n-gram speculation | 78 (paper 2); 73 trimmed head, 70 with 3 experts | [paper 2](papers/02-eight-model-benchmark.md), [paper 8](papers/08-100-tokens-per-second-in-one-chat.md), result 15 above |
+| Qwen3.5-0.8B (Q4_0, with MTP layer) | dense, 0.8B | 51.0 chat | **64.5 chat**, trimmed head + its own draft layer (MTP); 60.5 head only | 40 official, 45 trimmed (43 untrimmed in the same program) | [paper 7](papers/07-qwen35-past-60-in-a-real-chat.md) |
+| Qwen2.5-Coder-1.5B (Ollama Q4_K_M) | dense, code | 27.6-28.0 edits | 110-145 edits on 4 of 6 tasks, n-gram speculation (1 of 6 edits right) | 56 | [paper 6](papers/06-qwen-coder-edit-speculation.md) |
+| Ternary-Bonsai-2 2B | ternary | 48.3 bench | - | 59 | [paper 2](papers/02-eight-model-benchmark.md) |
+| DeepSeek-R1-Distill-Qwen-1.5B (Q4_K_M; Q4_0 in paper 9) | dense, distilled | 36.8 bench; 36.4 chat | 39.1 chat, trimmed head; 161-166 total with 16 chats at once (about 10.7 each) | - | [survey](docs/MODEL_SURVEY.md), [paper 9](papers/09-four-big-asks-on-one-small-pc.md) |
+| BitNet b1.58 2B4T (community file) | ternary | 39.2 bench | - | 2 (the file prints nonsense) | [paper 2](papers/02-eight-model-benchmark.md) |
+| Ling-3.0-tiny | mixture of experts | 36.3 bench | - | 78 | [survey](docs/MODEL_SURVEY.md) |
+| LFM2.5-8B-A1B | mixture of experts | 35.9 bench | - | 71 | [survey](docs/MODEL_SURVEY.md) |
+| Qwen3.5-2B (Q4_K_M; Q4_0 in paper 7) | dense, 2B | 24.9 bench (quiet PC); 26.2 bench (Q4_0) | 32.7 bench, 65,536-row head (answer cost not measured on the 2B; this trim broke answers on the 0.8B and 4B) | 62 | [paper 2](papers/02-eight-model-benchmark.md), [paper 7](papers/07-qwen35-past-60-in-a-real-chat.md) |
+| LFM3-1.7B | dense | 32.2 bench | - | 70 | [survey](docs/MODEL_SURVEY.md) |
+| Qwen2.5-Coder-3B (Ollama Q4_K_M) | dense, code | 14.6-14.9 edits | 74-78 edits on 3 of 6 tasks, n-gram speculation (2 of 6 edits right) | - | [paper 6](papers/06-qwen-coder-edit-speculation.md) |
+| Gemma-4-E2B | dense with lookup tables | 22.9 bench | - | 79 | [survey](docs/MODEL_SURVEY.md) |
+| Ternary-Bonsai-2 4B | ternary | 21.2 bench | - | 80 | [paper 2](papers/02-eight-model-benchmark.md) |
+| Qwen3.5-4B (Q4_K_M; Q4_0 in paper 7) | dense, 4B | 10.6 bench (quiet PC); 12.1 chat (Q4_0) | 18.3 chat, its own draft layer (MTP); 18.2 with trimmed head + MTP in a noisier run (1.87 times its stock there) | 84 (paper 2); 80 official Q4_0, 80 trimmed | [paper 2](papers/02-eight-model-benchmark.md), [paper 7](papers/07-qwen35-past-60-in-a-real-chat.md) |
+| Llama-3.2-3B | dense | 17.7 bench | - | 70 | [paper 2](papers/02-eight-model-benchmark.md) |
+| Qwen3-4B-Instruct | dense | 13.5 bench | - | 81 | [paper 2](papers/02-eight-model-benchmark.md) |
+| Gemma 4 12B (QAT, UD-Q4_K_XL) | dense, 12B | 5.2 chat | 13.2 chat, its own draft model (MTP), same text | - | [paper 9](papers/09-four-big-asks-on-one-small-pc.md) |
+| gpt-oss-20b (MXFP4) | mixture of experts | 11.6 chat | 12.8 chat, its EAGLE-3 draft model | - | [paper 9](papers/09-four-big-asks-on-one-small-pc.md) |
+| Qwen4-35B-A3B (UD-IQ1_S, bigger than RAM) | mixture of experts | 8.1 bench (survey); 11.1 chat | 11.9 chat, 160 of 256 experts + its own draft layer (MTP) | 10 of 10 on a math quiz | [survey](docs/MODEL_SURVEY.md), [paper 9](papers/09-four-big-asks-on-one-small-pc.md) |
+| Inkling 2 Mini (UD-IQ2_XXS) | mixture of experts | 9.0 bench | - | 9 of 10 on a math quiz | [survey](docs/MODEL_SURVEY.md) |
+| DeepSeek-R1-0528-Qwen3-8B | dense, distilled | 7.6 bench | - | - | [survey](docs/MODEL_SURVEY.md) |
+| Ternary-Bonsai-2.5-27B | ternary | 3.8 bench | - | - | [survey](docs/MODEL_SURVEY.md) |
+
 Speed is tokens per second written (decode) at the best thread count for each model: the mean of 5 repeats inside one launch ([paper 2](papers/02-eight-model-benchmark.md)). Other launches differed by up to 15% (Llama) and 3% (SmallThinker), so read these as rough values. Quality is the share of the first 30 questions of each test answered correctly, so the intervals are wide.
 
 | Model | Type | Threads | Empty chat (paper 2) | Empty chat, quiet PC (Phase 3) | 2048-token chat (paper 2) | GSM8K (math) | HumanEval (code) | IFEval (instructions) |
